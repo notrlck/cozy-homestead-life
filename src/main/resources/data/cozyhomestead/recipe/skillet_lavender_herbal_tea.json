@@ -1,0 +1,14 @@
+{
+	"type": "cozyhomestead:skillet_cooking",
+	"ingredients": [
+		"cozyhomestead:dried_lavender",
+		"cozyhomestead:culinary_herbs",
+		"minecraft:sugar"
+	],
+	"result": {
+		"id": "cozyhomestead:lavender_herbal_tea",
+		"count": 1
+	},
+	"cook_time": 90,
+	"artisanal_eligible": true
+}

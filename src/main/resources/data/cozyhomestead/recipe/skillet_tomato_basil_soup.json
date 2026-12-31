@@ -1,0 +1,14 @@
+{
+	"type": "cozyhomestead:skillet_cooking",
+	"ingredients": [
+		"cozyhomestead:tomato",
+		"cozyhomestead:culinary_herbs",
+		"minecraft:bowl"
+	],
+	"result": {
+		"id": "cozyhomestead:tomato_basil_soup",
+		"count": 1
+	},
+	"cook_time": 100,
+	"artisanal_eligible": true
+}

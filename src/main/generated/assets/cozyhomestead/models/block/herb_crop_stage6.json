@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/crop",
+  "textures": {
+    "crop": "cozyhomestead:block/herb_crop_stage6"
+  }
+}

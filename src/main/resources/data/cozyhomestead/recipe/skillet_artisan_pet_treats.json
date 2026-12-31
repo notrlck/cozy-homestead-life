@@ -1,0 +1,14 @@
+{
+	"type": "cozyhomestead:skillet_cooking",
+	"ingredients": [
+		"minecraft:cod",
+		"minecraft:wheat",
+		"cozyhomestead:culinary_herbs"
+	],
+	"result": {
+		"id": "cozyhomestead:artisan_pet_treats",
+		"count": 4
+	},
+	"cook_time": 100,
+	"artisanal_eligible": true
+}

@@ -1,0 +1,12 @@
+.gradle/
+build/
+run/
+out/
+.idea/
+*.iml
+*.log
+src/main/generated/.cache/
+.env
+.env.*
+!.env.example
+local.properties

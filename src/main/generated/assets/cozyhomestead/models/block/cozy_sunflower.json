@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "cozyhomestead:block/cozy_sunflower"
+  }
+}

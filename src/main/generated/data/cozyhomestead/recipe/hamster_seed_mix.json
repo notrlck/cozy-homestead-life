@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:wheat_seeds",
+    "minecraft:pumpkin_seeds"
+  ],
+  "result": {
+    "count": 4,
+    "id": "cozyhomestead:hamster_seed_mix"
+  }
+}

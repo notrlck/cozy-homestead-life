@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "W": "#minecraft:wool"
+  },
+  "pattern": [
+    "W W",
+    "WWW"
+  ],
+  "result": {
+    "id": "cozyhomestead:cat_bed"
+  }
+}

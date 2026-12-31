@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "II ",
+    "IIS"
+  ],
+  "result": {
+    "id": "cozyhomestead:cooking_skillet"
+  }
+}

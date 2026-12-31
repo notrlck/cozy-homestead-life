@@ -1,0 +1,14 @@
+{
+	"type": "cozyhomestead:skillet_cooking",
+	"ingredients": [
+		"cozyhomestead:strawberry",
+		"minecraft:wheat",
+		"minecraft:sugar"
+	],
+	"result": {
+		"id": "cozyhomestead:strawberry_pastry",
+		"count": 2
+	},
+	"cook_time": 120,
+	"artisanal_eligible": true
+}

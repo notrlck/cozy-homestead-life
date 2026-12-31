@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "G": "minecraft:gold_nugget",
+    "I": "minecraft:iron_ingot",
+    "P": "#minecraft:planks"
+  },
+  "pattern": [
+    "GGG",
+    "GIG",
+    "PPP"
+  ],
+  "result": {
+    "id": "cozyhomestead:tip_register"
+  }
+}

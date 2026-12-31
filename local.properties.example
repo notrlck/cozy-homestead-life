@@ -1,0 +1,3 @@
+# Copy this file to local.properties (gitignored) and paste your personal Modrinth token.
+# Alternatively, store MODRINTH_TOKEN in your Windows User environment variables.
+MODRINTH_TOKEN=mrp_your_token_here

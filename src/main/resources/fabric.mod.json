@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "cozyhomestead",
+	"version": "${version}",
+	"name": "Cozy Homestead Life",
+	"description": "Realistic slice-of-life pet care for cats and hamsters, cozy crops and skillet cooking with food quality tiers, and player-run villager shopkeeping.",
+	"authors": [
+		"Cozy Homestead Contributors"
+	],
+	"contact": {
+		"homepage": "https://modrinth.com/mod/cozy-homestead-life",
+		"sources": "https://github.com/notrlck/cozy-homestead-life",
+		"issues": "https://github.com/notrlck/cozy-homestead-life/issues"
+	},
+	"license": "LGPL-3.0-only",
+	"icon": "assets/cozyhomestead/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"dev.cozyhomestead.CozyHomesteadMod"
+		],
+		"client": [
+			"dev.cozyhomestead.client.CozyHomesteadClient"
+		],
+		"fabric-datagen": [
+			"dev.cozyhomestead.datagen.CozyHomesteadDataGenerator"
+		]
+	},
+	"mixins": [
+		"cozyhomestead.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.19.0",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": ">=0.161.0"
+	}
+}

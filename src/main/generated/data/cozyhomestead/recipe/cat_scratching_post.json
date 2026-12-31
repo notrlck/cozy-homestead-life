@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "P": "#minecraft:planks",
+    "S": "minecraft:string",
+    "W": "#minecraft:logs"
+  },
+  "pattern": [
+    " S ",
+    " W ",
+    "PPP"
+  ],
+  "result": {
+    "id": "cozyhomestead:cat_scratching_post"
+  }
+}

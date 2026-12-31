@@ -1,0 +1,154 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+	id 'maven-publish'
+	id 'com.modrinth.minotaur' version '2.+'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+repositories {
+	// Loom automatically adds Mojang and Fabric Maven repositories.
+}
+
+loom {
+	splitEnvironmentSourceSets()
+
+	mods {
+		"cozyhomestead" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}
+
+fabricApi {
+	configureDataGeneration {
+		client = true
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+processResources {
+	def modVersion = project.version
+	inputs.property "version", modVersion
+
+	filesMatching("fabric.mod.json") {
+		expand "version": modVersion
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+	it.options.encoding = "UTF-8"
+}
+
+java {
+	withSourcesJar()
+
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+	def archiveName = project.base.archivesName.get()
+	inputs.property "archivesName", archiveName
+
+	from("LICENSE") {
+		rename { "${it}_${archiveName}" }
+	}
+	from("COPYING") {
+		rename { "${it}_${archiveName}" }
+	}
+}
+
+tasks.register("deployToPrism") {
+	group = "homestead"
+	description = "Builds the mod JAR and copies it into the directory specified by the PRISM_MODS_DIR environment variable."
+	dependsOn(tasks.named("build"))
+
+	def jarFile = tasks.named("jar", Jar).flatMap { it.archiveFile }
+	def modBaseName = project.base.archivesName
+
+	doLast {
+		def builtJar = jarFile.get().asFile
+		def targetDirEnv = System.getenv("PRISM_MODS_DIR")
+		if (targetDirEnv == null || targetDirEnv.trim().isEmpty()) {
+			logger.lifecycle("Built JAR: ./build/libs/${builtJar.name}")
+			logger.lifecycle("PRISM_MODS_DIR is not set. Set PRISM_MODS_DIR to your Prism Launcher instance mods folder, or copy manually:")
+			logger.lifecycle("  cp ./build/libs/${builtJar.name} \"<prism-instance>/minecraft/mods/\"")
+			return
+		}
+
+		def targetDir = new File(targetDirEnv)
+		if (!targetDir.exists()) {
+			targetDir.mkdirs()
+		}
+
+		def prefix = "${modBaseName.get()}-"
+		targetDir.listFiles()?.each { existing ->
+			if (existing.isFile() && existing.name.startsWith(prefix) && existing.name.endsWith(".jar")) {
+				existing.delete()
+			}
+		}
+
+		def dest = new File(targetDir, builtJar.name)
+		builtJar.withInputStream { ins -> dest.bytes = ins.bytes }
+		logger.lifecycle("Deployed ${builtJar.name} -> ${dest.name} inside PRISM_MODS_DIR.")
+	}
+}
+
+def resolveModrinthToken = {
+	def envToken = System.getenv("MODRINTH_TOKEN")
+	if (envToken != null && !envToken.trim().isEmpty()) {
+		return envToken.trim()
+	}
+	for (String fileName : ["local.properties", ".env.local"]) {
+		def localFile = rootProject.file(fileName)
+		if (localFile.exists()) {
+			def props = new Properties()
+			localFile.withInputStream { props.load(it) }
+			def fileToken = props.getProperty("MODRINTH_TOKEN")
+			if (fileToken != null && !fileToken.trim().isEmpty()) {
+				return fileToken.trim().replaceAll('^["\']|["\']$', '')
+			}
+		}
+	}
+	return ""
+}
+
+modrinth {
+	token = resolveModrinthToken()
+	projectId = "cozy-homestead-life"
+	versionNumber = project.version.toString()
+	versionName = "Cozy Homestead Life ${project.version}"
+	versionType = "alpha"
+	uploadFile = tasks.named("jar")
+	gameVersions = ["26.2"]
+	loaders = ["fabric"]
+	changelog = rootProject.file("CHANGELOG.md").exists() ? rootProject.file("CHANGELOG.md").text : ""
+	syncBodyFrom = file("MODRINTH.md").text
+	dependencies {
+		required.project "fabric-api"
+	}
+}
+
+publishing {
+	publications {
+		create("mavenJava", MavenPublication) {
+			from components.java
+		}
+	}
+
+	repositories {
+	}
+}

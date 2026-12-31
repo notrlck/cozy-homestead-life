@@ -1,0 +1,14 @@
+{
+	"type": "cozyhomestead:skillet_cooking",
+	"ingredients": [
+		"cozyhomestead:tomato",
+		"minecraft:potato",
+		"minecraft:carrot"
+	],
+	"result": {
+		"id": "cozyhomestead:homestead_stew",
+		"count": 1
+	},
+	"cook_time": 140,
+	"artisanal_eligible": true
+}

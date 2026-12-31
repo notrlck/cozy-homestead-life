@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "F": "minecraft:feather",
+    "P": "minecraft:stick",
+    "S": "minecraft:string"
+  },
+  "pattern": [
+    "  F",
+    " S ",
+    "P  "
+  ],
+  "result": {
+    "id": "cozyhomestead:cat_brush"
+  }
+}
