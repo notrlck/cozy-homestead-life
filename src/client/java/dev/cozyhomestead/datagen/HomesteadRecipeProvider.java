@@ -90,6 +90,15 @@ public class HomesteadRecipeProvider extends FabricRecipeProvider {
 						.unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
 						.save(output);
 
+				// Zero-mining surface alternative: fired riverbank brick scoop
+				shaped(RecipeCategory.TOOLS, HomesteadItems.LITTER_SCOOP)
+						.pattern(" B ")
+						.pattern(" S ")
+						.define('B', Items.BRICK)
+						.define('S', Items.STICK)
+						.unlockedBy(getHasName(Items.BRICK), has(Items.BRICK))
+						.save(output, "cozyhomestead:litter_scoop_brick");
+
 				shapeless(RecipeCategory.MISC, HomesteadItems.CLEAN_LITTER, 4)
 						.requires(Items.SAND)
 						.requires(Items.CLAY_BALL)
@@ -165,12 +174,17 @@ public class HomesteadRecipeProvider extends FabricRecipeProvider {
 						.unlockedBy(getHasName(HomesteadItems.STRAWBERRY), has(HomesteadItems.STRAWBERRY))
 						.save(output);
 
+				shapeless(RecipeCategory.MISC, HomesteadItems.HERB_SEEDS, 2)
+						.requires(HomesteadItems.CULINARY_HERBS)
+						.unlockedBy(getHasName(HomesteadItems.CULINARY_HERBS), has(HomesteadItems.CULINARY_HERBS))
+						.save(output);
+
 				shapeless(RecipeCategory.MISC, HomesteadItems.DRIED_LAVENDER, 2)
 						.requires(HomesteadBlocks.LAVENDER)
 						.unlockedBy(getHasName(HomesteadBlocks.LAVENDER), has(HomesteadBlocks.LAVENDER))
 						.save(output);
 
-				// Cooking Skillet
+				// Cooking Skillet (iron + zero-mining terracotta/brick & copper alternatives)
 				shaped(RecipeCategory.DECORATIONS, HomesteadBlocks.COOKING_SKILLET)
 						.pattern("II ")
 						.pattern("IIS")
@@ -179,7 +193,23 @@ public class HomesteadRecipeProvider extends FabricRecipeProvider {
 						.unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
 						.save(output);
 
-				// Shopkeeping
+				shaped(RecipeCategory.DECORATIONS, HomesteadBlocks.COOKING_SKILLET)
+						.pattern("BB ")
+						.pattern("BBS")
+						.define('B', Items.BRICK)
+						.define('S', Items.STICK)
+						.unlockedBy(getHasName(Items.BRICK), has(Items.BRICK))
+						.save(output, "cozyhomestead:cooking_skillet_brick");
+
+				shaped(RecipeCategory.DECORATIONS, HomesteadBlocks.COOKING_SKILLET)
+						.pattern("CC ")
+						.pattern("CCS")
+						.define('C', Items.COPPER_INGOT)
+						.define('S', Items.STICK)
+						.unlockedBy(getHasName(Items.COPPER_INGOT), has(Items.COPPER_INGOT))
+						.save(output, "cozyhomestead:cooking_skillet_copper");
+
+				// Shopkeeping (ore + zero-mining surface & Homestead Coin alternatives)
 				shaped(RecipeCategory.DECORATIONS, HomesteadBlocks.MARKET_STALL)
 						.pattern("WWW")
 						.pattern("P P")
@@ -199,6 +229,26 @@ public class HomesteadRecipeProvider extends FabricRecipeProvider {
 						.unlockedBy(getHasName(Items.GOLD_NUGGET), has(Items.GOLD_NUGGET))
 						.save(output);
 
+				shaped(RecipeCategory.DECORATIONS, HomesteadBlocks.TIP_REGISTER)
+						.pattern(" G ")
+						.pattern("GBG")
+						.pattern("PPP")
+						.define('G', Items.GLASS)
+						.define('B', Items.BRICK)
+						.define('P', ItemTags.PLANKS)
+						.unlockedBy(getHasName(Items.GLASS), has(Items.GLASS))
+						.save(output, "cozyhomestead:tip_register_surface");
+
+				shaped(RecipeCategory.DECORATIONS, HomesteadBlocks.TIP_REGISTER)
+						.pattern(" G ")
+						.pattern("GCG")
+						.pattern("PPP")
+						.define('G', Items.GLASS)
+						.define('C', HomesteadItems.HOMESTEAD_COIN)
+						.define('P', ItemTags.PLANKS)
+						.unlockedBy(getHasName(HomesteadItems.HOMESTEAD_COIN), has(HomesteadItems.HOMESTEAD_COIN))
+						.save(output, "cozyhomestead:tip_register_coins");
+
 				shaped(RecipeCategory.DECORATIONS, HomesteadBlocks.SHOP_SIGN)
 						.pattern("PPP")
 						.pattern("PBP")
@@ -209,9 +259,38 @@ public class HomesteadRecipeProvider extends FabricRecipeProvider {
 						.unlockedBy(getHasName(Items.GOLD_NUGGET), has(Items.GOLD_NUGGET))
 						.save(output);
 
+				shaped(RecipeCategory.DECORATIONS, HomesteadBlocks.SHOP_SIGN)
+						.pattern("PPP")
+						.pattern("PTP")
+						.pattern(" S ")
+						.define('P', ItemTags.PLANKS)
+						.define('T', Items.STRING)
+						.define('S', Items.STICK)
+						.unlockedBy(getHasName(Items.STRING), has(Items.STRING))
+						.save(output, "cozyhomestead:shop_sign_surface");
+
 				shapeless(RecipeCategory.TOOLS, HomesteadItems.SHOP_LEDGER)
 						.requires(Items.BOOK)
 						.requires(Items.GOLD_NUGGET)
+						.unlockedBy(getHasName(Items.BOOK), has(Items.BOOK))
+						.save(output);
+
+				shapeless(RecipeCategory.TOOLS, HomesteadItems.SHOP_LEDGER)
+						.requires(Items.BOOK)
+						.requires(Items.INK_SAC)
+						.requires(Items.FEATHER)
+						.unlockedBy(getHasName(Items.INK_SAC), has(Items.INK_SAC))
+						.save(output, "cozyhomestead:shop_ledger_surface");
+
+				shapeless(RecipeCategory.TOOLS, HomesteadItems.SHOP_LEDGER)
+						.requires(Items.BOOK)
+						.requires(HomesteadItems.HOMESTEAD_COIN)
+						.unlockedBy(getHasName(HomesteadItems.HOMESTEAD_COIN), has(HomesteadItems.HOMESTEAD_COIN))
+						.save(output, "cozyhomestead:shop_ledger_coins");
+
+				shapeless(RecipeCategory.TOOLS, HomesteadItems.HOMESTEAD_GUIDE)
+						.requires(Items.BOOK)
+						.requires(Items.WHEAT_SEEDS)
 						.unlockedBy(getHasName(Items.BOOK), has(Items.BOOK))
 						.save(output);
 			}

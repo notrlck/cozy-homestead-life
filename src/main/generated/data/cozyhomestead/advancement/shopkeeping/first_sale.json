@@ -1,0 +1,26 @@
+{
+  "parent": "cozyhomestead:shopkeeping/open_shop",
+  "criteria": {
+    "achieved": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.cozyhomestead.shopkeeping.first_sale.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "cozyhomestead:homestead_coin"
+    },
+    "title": {
+      "translate": "advancement.cozyhomestead.shopkeeping.first_sale.title"
+    }
+  },
+  "requirements": [
+    [
+      "achieved"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

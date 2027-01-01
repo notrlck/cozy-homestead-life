@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "cozyhomestead:item/lavender_herbal_tea",
+    "layer1": "cozyhomestead:item/quality_badge_cozy"
+  }
+}

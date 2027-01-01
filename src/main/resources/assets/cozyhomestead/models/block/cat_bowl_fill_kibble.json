@@ -1,0 +1,15 @@
+{
+  "textures": {
+    "particle": "cozyhomestead:block/cat_bowl_kibble",
+    "fill": "cozyhomestead:block/cat_bowl_kibble"
+  },
+  "elements": [
+    {
+      "from": [5, 1, 5],
+      "to": [11, 2.5, 11],
+      "faces": {
+        "up": { "texture": "#fill" }
+      }
+    }
+  ]
+}

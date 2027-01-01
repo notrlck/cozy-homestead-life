@@ -1,0 +1,14 @@
+{
+  "type": "cozyhomestead:skillet_cooking",
+  "ingredients": [
+    "minecraft:cod",
+    "cozyhomestead:culinary_herbs",
+    "cozyhomestead:tomato"
+  ],
+  "result": {
+    "id": "cozyhomestead:herb_basted_fish",
+    "count": 1
+  },
+  "cook_time": 110,
+  "artisanal_eligible": true
+}

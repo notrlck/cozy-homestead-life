@@ -1,0 +1,25 @@
+{
+  "parent": "cozyhomestead:root",
+  "criteria": {
+    "achieved": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.cozyhomestead.homestead_kitchen.first_cook.description"
+    },
+    "icon": {
+      "id": "cozyhomestead:cooking_skillet"
+    },
+    "title": {
+      "translate": "advancement.cozyhomestead.homestead_kitchen.first_cook.title"
+    }
+  },
+  "requirements": [
+    [
+      "achieved"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

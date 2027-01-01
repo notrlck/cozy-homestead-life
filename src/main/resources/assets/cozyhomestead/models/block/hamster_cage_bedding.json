@@ -1,0 +1,15 @@
+{
+  "textures": {
+    "particle": "cozyhomestead:block/hamster_cage_bedding",
+    "bedding": "cozyhomestead:block/hamster_cage_bedding"
+  },
+  "elements": [
+    {
+      "from": [2, 2, 2],
+      "to": [14, 3.3, 14],
+      "faces": {
+        "up": { "texture": "#bedding" }
+      }
+    }
+  ]
+}

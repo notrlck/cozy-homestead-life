@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "cozyhomestead:item/tomato_basil_soup",
+    "layer1": "cozyhomestead:item/quality_badge_cozy"
+  }
+}

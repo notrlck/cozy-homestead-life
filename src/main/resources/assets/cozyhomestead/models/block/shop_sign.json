@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "cozyhomestead:block/shop_sign",
+    "wood": "cozyhomestead:block/market_stall",
+    "plaque": "cozyhomestead:block/shop_sign"
+  },
+  "elements": [
+    {
+      "from": [7, 0, 7],
+      "to": [9, 6, 9],
+      "faces": {
+        "down": { "texture": "#wood", "cullface": "down" },
+        "north": { "texture": "#wood" },
+        "south": { "texture": "#wood" },
+        "west": { "texture": "#wood" },
+        "east": { "texture": "#wood" }
+      }
+    },
+    {
+      "from": [2, 6, 7],
+      "to": [14, 14, 9],
+      "faces": {
+        "up": { "texture": "#wood" },
+        "down": { "texture": "#wood" },
+        "north": { "texture": "#plaque" },
+        "south": { "texture": "#plaque" },
+        "west": { "texture": "#wood" },
+        "east": { "texture": "#wood" }
+      }
+    }
+  ]
+}

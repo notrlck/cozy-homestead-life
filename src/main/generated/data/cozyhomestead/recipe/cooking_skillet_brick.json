@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "minecraft:brick",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "BB ",
+    "BBS"
+  ],
+  "result": {
+    "id": "cozyhomestead:cooking_skillet"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "parent": "cozyhomestead:shopkeeping/first_sale",
+  "criteria": {
+    "achieved": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.cozyhomestead.shopkeeping.dusk_summary.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "cozyhomestead:shop_ledger"
+    },
+    "title": {
+      "translate": "advancement.cozyhomestead.shopkeeping.dusk_summary.title"
+    }
+  },
+  "requirements": [
+    [
+      "achieved"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

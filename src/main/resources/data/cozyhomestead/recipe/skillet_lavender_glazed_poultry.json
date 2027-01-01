@@ -1,0 +1,14 @@
+{
+  "type": "cozyhomestead:skillet_cooking",
+  "ingredients": [
+    "minecraft:chicken",
+    "cozyhomestead:dried_lavender",
+    "cozyhomestead:tomato"
+  ],
+  "result": {
+    "id": "cozyhomestead:lavender_glazed_poultry",
+    "count": 1
+  },
+  "cook_time": 120,
+  "artisanal_eligible": true
+}

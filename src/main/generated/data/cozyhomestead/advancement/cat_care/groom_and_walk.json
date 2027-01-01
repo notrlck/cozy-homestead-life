@@ -1,0 +1,25 @@
+{
+  "parent": "cozyhomestead:cat_care/first_setup",
+  "criteria": {
+    "achieved": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.cozyhomestead.cat_care.groom_and_walk.description"
+    },
+    "icon": {
+      "id": "cozyhomestead:cat_brush"
+    },
+    "title": {
+      "translate": "advancement.cozyhomestead.cat_care.groom_and_walk.title"
+    }
+  },
+  "requirements": [
+    [
+      "achieved"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

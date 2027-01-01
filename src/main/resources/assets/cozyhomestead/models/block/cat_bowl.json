@@ -1,0 +1,61 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "cozyhomestead:block/cat_bowl",
+    "ceramic": "cozyhomestead:block/cat_bowl"
+  },
+  "elements": [
+    {
+      "from": [4, 0, 4],
+      "to": [12, 1, 12],
+      "faces": {
+        "down": { "texture": "#ceramic", "cullface": "down" },
+        "up": { "texture": "#ceramic" },
+        "north": { "texture": "#ceramic" },
+        "south": { "texture": "#ceramic" },
+        "west": { "texture": "#ceramic" },
+        "east": { "texture": "#ceramic" }
+      }
+    },
+    {
+      "from": [4, 1, 4],
+      "to": [12, 3, 5],
+      "faces": {
+        "up": { "texture": "#ceramic" },
+        "north": { "texture": "#ceramic" },
+        "south": { "texture": "#ceramic" },
+        "west": { "texture": "#ceramic" },
+        "east": { "texture": "#ceramic" }
+      }
+    },
+    {
+      "from": [4, 1, 11],
+      "to": [12, 3, 12],
+      "faces": {
+        "up": { "texture": "#ceramic" },
+        "north": { "texture": "#ceramic" },
+        "south": { "texture": "#ceramic" },
+        "west": { "texture": "#ceramic" },
+        "east": { "texture": "#ceramic" }
+      }
+    },
+    {
+      "from": [4, 1, 5],
+      "to": [5, 3, 11],
+      "faces": {
+        "up": { "texture": "#ceramic" },
+        "west": { "texture": "#ceramic" },
+        "east": { "texture": "#ceramic" }
+      }
+    },
+    {
+      "from": [11, 1, 5],
+      "to": [12, 3, 11],
+      "faces": {
+        "up": { "texture": "#ceramic" },
+        "west": { "texture": "#ceramic" },
+        "east": { "texture": "#ceramic" }
+      }
+    }
+  ]
+}

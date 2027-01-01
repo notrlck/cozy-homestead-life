@@ -1,8 +1,10 @@
 package dev.cozyhomestead.pet.hamster;
 
+import dev.cozyhomestead.HomesteadAdvancements;
 import dev.cozyhomestead.HomesteadBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
@@ -61,6 +63,9 @@ public class HamsterWheelBlock extends Block implements EntityBlock {
 		if (!level.isClientSide() && level.getBlockEntity(pos) instanceof HamsterWheelBlockEntity wheel) {
 			wheel.activateSpin(60);
 			player.sendOverlayMessage(Component.translatable("message.cozyhomestead.hamster_wheel.spun"));
+			if (player instanceof ServerPlayer serverPlayer) {
+				HomesteadAdvancements.grant(serverPlayer, HomesteadAdvancements.HAMSTER_CAGE_AND_WHEEL);
+			}
 		}
 		return InteractionResult.SUCCESS;
 	}

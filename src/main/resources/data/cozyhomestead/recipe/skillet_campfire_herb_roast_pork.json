@@ -1,0 +1,14 @@
+{
+  "type": "cozyhomestead:skillet_cooking",
+  "ingredients": [
+    "minecraft:porkchop",
+    "cozyhomestead:culinary_herbs",
+    "minecraft:potato"
+  ],
+  "result": {
+    "id": "cozyhomestead:campfire_herb_roast",
+    "count": 1
+  },
+  "cook_time": 140,
+  "artisanal_eligible": true
+}

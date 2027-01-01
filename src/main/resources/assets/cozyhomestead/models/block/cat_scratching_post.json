@@ -1,0 +1,45 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "cozyhomestead:block/cat_scratching_post",
+    "sisal": "cozyhomestead:block/cat_scratching_post",
+    "wood": "cozyhomestead:block/litter_box",
+    "plush": "cozyhomestead:block/cat_bed"
+  },
+  "elements": [
+    {
+      "from": [3, 0, 3],
+      "to": [13, 2, 13],
+      "faces": {
+        "down": { "texture": "#wood", "cullface": "down" },
+        "up": { "texture": "#wood" },
+        "north": { "texture": "#wood" },
+        "south": { "texture": "#wood" },
+        "west": { "texture": "#wood" },
+        "east": { "texture": "#wood" }
+      }
+    },
+    {
+      "from": [6, 2, 6],
+      "to": [10, 14, 10],
+      "faces": {
+        "north": { "texture": "#sisal" },
+        "south": { "texture": "#sisal" },
+        "west": { "texture": "#sisal" },
+        "east": { "texture": "#sisal" }
+      }
+    },
+    {
+      "from": [4, 14, 4],
+      "to": [12, 16, 12],
+      "faces": {
+        "down": { "texture": "#wood" },
+        "up": { "texture": "#plush" },
+        "north": { "texture": "#plush" },
+        "south": { "texture": "#plush" },
+        "west": { "texture": "#plush" },
+        "east": { "texture": "#plush" }
+      }
+    }
+  ]
+}

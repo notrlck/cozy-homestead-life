@@ -1,11 +1,13 @@
 package dev.cozyhomestead.pet.hamster;
 
+import dev.cozyhomestead.HomesteadAdvancements;
 import dev.cozyhomestead.HomesteadComponents;
 import dev.cozyhomestead.HomesteadEntities;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -48,6 +50,9 @@ public class CarryPouchItem extends Item {
 			player.level().playSound(null, hamster.blockPosition(), SoundEvents.WOOL_PLACE, SoundSource.PLAYERS, 0.8f, 1.25f);
 			hamster.discard();
 			player.sendOverlayMessage(Component.translatable("message.cozyhomestead.carry_pouch.picked_up", hamster.getDisplayName()));
+			if (player instanceof ServerPlayer serverPlayer) {
+				HomesteadAdvancements.grant(serverPlayer, HomesteadAdvancements.HAMSTER_CARRY_POUCH);
+			}
 		}
 		return InteractionResult.SUCCESS;
 	}

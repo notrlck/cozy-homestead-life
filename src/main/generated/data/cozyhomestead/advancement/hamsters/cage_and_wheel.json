@@ -1,0 +1,26 @@
+{
+  "parent": "cozyhomestead:hamsters/carry_pouch",
+  "criteria": {
+    "achieved": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.cozyhomestead.hamsters.cage_and_wheel.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "cozyhomestead:hamster_cage"
+    },
+    "title": {
+      "translate": "advancement.cozyhomestead.hamsters.cage_and_wheel.title"
+    }
+  },
+  "requirements": [
+    [
+      "achieved"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,27 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:component",
+    "component": "cozyhomestead:food_quality",
+    "cases": [
+      {
+        "when": "cozy",
+        "model": {
+          "type": "minecraft:model",
+          "model": "cozyhomestead:item/lavender_herbal_tea_cozy"
+        }
+      },
+      {
+        "when": "artisanal",
+        "model": {
+          "type": "minecraft:model",
+          "model": "cozyhomestead:item/lavender_herbal_tea_artisanal"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "cozyhomestead:item/lavender_herbal_tea"
+    }
+  }
+}

@@ -12,6 +12,7 @@ public class CozyHomesteadDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(HomesteadLootTableProvider::new);
 		pack.addProvider(HomesteadModelProvider::new);
 		pack.addProvider(HomesteadRecipeProvider::new);
+		pack.addProvider(HomesteadAdvancementProvider::new);
 		pack.addProvider(HomesteadLangProvider::new);
 	}
 }

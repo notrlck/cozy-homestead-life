@@ -1,0 +1,14 @@
+{
+  "type": "cozyhomestead:skillet_cooking",
+  "ingredients": [
+    "minecraft:mutton",
+    "cozyhomestead:culinary_herbs",
+    "cozyhomestead:tomato"
+  ],
+  "result": {
+    "id": "cozyhomestead:woodland_hunters_stew",
+    "count": 1
+  },
+  "cook_time": 140,
+  "artisanal_eligible": true
+}

@@ -1,0 +1,25 @@
+{
+  "parent": "cozyhomestead:root",
+  "criteria": {
+    "achieved": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.cozyhomestead.hamsters.first_tame.description"
+    },
+    "icon": {
+      "id": "cozyhomestead:hamster_seed_mix"
+    },
+    "title": {
+      "translate": "advancement.cozyhomestead.hamsters.first_tame.title"
+    }
+  },
+  "requirements": [
+    [
+      "achieved"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

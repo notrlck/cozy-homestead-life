@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "open=false": {
+      "model": "cozyhomestead:block/shop_sign"
+    },
+    "open=true": {
+      "model": "cozyhomestead:block/shop_sign_open"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "textures": {
+    "particle": "cozyhomestead:block/cooking_skillet_simmer",
+    "simmer": "cozyhomestead:block/cooking_skillet_simmer"
+  },
+  "elements": [
+    {
+      "name": "simmer_broth_core",
+      "from": [3, 1.0, 2.7],
+      "to": [13, 2.35, 13.3],
+      "faces": {
+        "up": { "uv": [2, 2, 14, 14], "texture": "#simmer" }
+      }
+    },
+    {
+      "name": "simmer_broth_sides",
+      "from": [2.7, 1.0, 3],
+      "to": [13.3, 2.35, 13],
+      "faces": {
+        "up": { "uv": [2, 2, 14, 14], "texture": "#simmer" }
+      }
+    }
+  ]
+}

@@ -1,15 +1,23 @@
 package dev.cozyhomestead.pet.cat;
 
+import dev.cozyhomestead.HomesteadAdvancements;
 import dev.cozyhomestead.HomesteadAttachments;
+import dev.cozyhomestead.HomesteadItems;
+import dev.cozyhomestead.cooking.CozyMealItem;
+import dev.cozyhomestead.cooking.FoodQuality;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.animal.feline.Cat;
 import net.minecraft.world.entity.animal.feline.CatSoundVariants;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.AABB;
 
 import java.util.List;
@@ -97,6 +105,12 @@ public final class CatCareHelper {
 			player.addEffect(new MobEffectInstance(MobEffects.LUCK, 20 * 25, 0, true, false, true));
 		}
 		walker.sendOverlayMessage(Component.translatable("message.cozyhomestead.cat.cozy_walk", cat.getDisplayName()));
+		if (walker instanceof ServerPlayer serverPlayer) {
+			HomesteadAdvancements.grant(serverPlayer, HomesteadAdvancements.CAT_GROOM_AND_WALK);
+			if (getState(cat).affection() >= 75) {
+				HomesteadAdvancements.grant(serverPlayer, HomesteadAdvancements.CAT_COZY_BOND);
+			}
+		}
 	}
 
 	public static void onFedFromBowl(Cat cat, CatBowlBlock.FoodType foodType) {
@@ -148,6 +162,75 @@ public final class CatCareHelper {
 		}
 	}
 
+	public static boolean isFreshCookedFish(ItemStack stack) {
+		return stack.is(Items.COOKED_COD)
+				|| stack.is(Items.COOKED_SALMON)
+				|| stack.is(HomesteadItems.HERB_BASTED_FISH);
+	}
+
+	/**
+	 * Lightweight Cat Care bonus when hand-feeding a tamed cat fresh cooked fish or Herb-Basted Fish.
+	 */
+	public static InteractionResult tryFeedFreshCookedFish(Cat cat, Player player, ItemStack stack) {
+		if (!cat.isTame() || !isFreshCookedFish(stack)) {
+			return InteractionResult.PASS;
+		}
+		if (cat.level().isClientSide()) {
+			return InteractionResult.SUCCESS;
+		}
+
+		int hungerBonus = 34;
+		int happinessBonus = 18;
+		int affectionBonus = 9;
+		if (stack.is(HomesteadItems.HERB_BASTED_FISH)) {
+			FoodQuality quality = CozyMealItem.getQuality(stack);
+			hungerBonus = 46;
+			happinessBonus = switch (quality) {
+				case ARTISANAL -> 34;
+				case COZY -> 28;
+				case NORMAL -> 24;
+			};
+			affectionBonus = switch (quality) {
+				case ARTISANAL -> 18;
+				case COZY -> 14;
+				case NORMAL -> 12;
+			};
+		}
+
+		CatCareState state = getState(cat);
+		CatCareState updated = new CatCareState(
+				state.hunger() + hungerBonus,
+				state.happiness() + happinessBonus,
+				state.cleanliness(),
+				state.affection() + affectionBonus,
+				state.walkCooldown(),
+				state.walkTicks()
+		);
+		setState(cat, updated);
+		cat.heal(4.0f);
+		if (!player.getAbilities().instabuild) {
+			stack.shrink(1);
+		}
+
+		cat.playSound(SoundEvents.CAT_SOUNDS.get(CatSoundVariants.SoundSet.CLASSIC).adultSounds().eatSound().value(), 0.85f, 1.08f);
+		cat.playSound(SoundEvents.CAT_SOUNDS.get(CatSoundVariants.SoundSet.CLASSIC).adultSounds().purrSound().value(), 0.8f, 1.05f);
+		if (cat.level() instanceof ServerLevel serverLevel) {
+			serverLevel.sendParticles(ParticleTypes.HEART, cat.getX(), cat.getY() + 0.65, cat.getZ(), 6, 0.28, 0.22, 0.28, 0.02);
+			serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER, cat.getX(), cat.getY() + 0.55, cat.getZ(), 4, 0.25, 0.18, 0.25, 0.02);
+		}
+
+		player.sendOverlayMessage(Component.translatable(
+				"message.cozyhomestead.cat.fed_cooked_fish",
+				cat.getDisplayName(),
+				happinessBonus,
+				affectionBonus
+		));
+		if (player instanceof ServerPlayer serverPlayer && updated.affection() >= 75) {
+			HomesteadAdvancements.grant(serverPlayer, HomesteadAdvancements.CAT_COZY_BOND);
+		}
+		return InteractionResult.SUCCESS;
+	}
+
 	public static void onBrushed(Cat cat, Player player) {
 		CatCareState state = getState(cat);
 		CatCareState updated = new CatCareState(
@@ -169,5 +252,11 @@ public final class CatCareHelper {
 				updated.cleanliness(),
 				updated.affection()
 		));
+		if (player instanceof ServerPlayer serverPlayer) {
+			HomesteadAdvancements.grant(serverPlayer, HomesteadAdvancements.CAT_GROOM_AND_WALK);
+			if (updated.affection() >= 75) {
+				HomesteadAdvancements.grant(serverPlayer, HomesteadAdvancements.CAT_COZY_BOND);
+			}
+		}
 	}
 }

@@ -1,14 +1,17 @@
 package dev.cozyhomestead.pet.cat;
 
+import dev.cozyhomestead.HomesteadAdvancements;
 import dev.cozyhomestead.HomesteadBlockEntities;
 import dev.cozyhomestead.HomesteadItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -51,6 +54,14 @@ public class CatBowlBlock extends Block implements EntityBlock {
 	@Override
 	public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
 		return new CatBowlBlockEntity(pos, state);
+	}
+
+	@Override
+	public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
+		super.setPlacedBy(level, pos, state, placer, stack);
+		if (placer instanceof ServerPlayer serverPlayer) {
+			HomesteadAdvancements.grant(serverPlayer, HomesteadAdvancements.CAT_FIRST_SETUP);
+		}
 	}
 
 	@Override
@@ -118,7 +129,9 @@ public class CatBowlBlock extends Block implements EntityBlock {
 		if (stack.is(HomesteadItems.DRY_KIBBLE)) {
 			return FoodType.DRY_KIBBLE;
 		}
-		if (stack.is(HomesteadItems.WET_CAT_FOOD) || stack.is(HomesteadItems.ARTISAN_PET_TREATS)) {
+		if (stack.is(HomesteadItems.WET_CAT_FOOD)
+				|| stack.is(HomesteadItems.ARTISAN_PET_TREATS)
+				|| CatCareHelper.isFreshCookedFish(stack)) {
 			return FoodType.WET_FOOD;
 		}
 		if (stack.is(Items.MILK_BUCKET)) {

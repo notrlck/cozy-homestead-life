@@ -1,10 +1,12 @@
 package dev.cozyhomestead.pet.hamster;
 
+import dev.cozyhomestead.HomesteadAdvancements;
 import dev.cozyhomestead.HomesteadBlockEntities;
 import dev.cozyhomestead.HomesteadComponents;
 import dev.cozyhomestead.HomesteadItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -92,6 +94,9 @@ public class HamsterCageBlock extends Block implements EntityBlock {
 				stack.remove(HomesteadComponents.HAMSTER_STATE);
 				level.playSound(null, pos, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, 0.7f, 1.2f);
 				player.sendOverlayMessage(Component.translatable("message.cozyhomestead.hamster_cage.placed"));
+				if (player instanceof ServerPlayer serverPlayer) {
+					HomesteadAdvancements.grant(serverPlayer, HomesteadAdvancements.HAMSTER_CAGE_AND_WHEEL);
+				}
 				return InteractionResult.SUCCESS;
 			} else if (inPouch == null && cage.isOccupied()) {
 				HamsterState removed = cage.removeOccupant();

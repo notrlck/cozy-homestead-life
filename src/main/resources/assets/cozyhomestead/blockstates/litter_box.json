@@ -1,0 +1,25 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "cozyhomestead:block/litter_box"
+      }
+    },
+    {
+      "when": {
+        "waste_level": "1|2|3|4"
+      },
+      "apply": {
+        "model": "cozyhomestead:block/litter_box_waste_low"
+      }
+    },
+    {
+      "when": {
+        "waste_level": "3|4"
+      },
+      "apply": {
+        "model": "cozyhomestead:block/litter_box_waste_high"
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "parent": "cozyhomestead:root",
+  "criteria": {
+    "achieved": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.cozyhomestead.shopkeeping.open_shop.description"
+    },
+    "icon": {
+      "id": "cozyhomestead:shop_sign"
+    },
+    "title": {
+      "translate": "advancement.cozyhomestead.shopkeeping.open_shop.title"
+    }
+  },
+  "requirements": [
+    [
+      "achieved"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -9,6 +9,11 @@ import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.world.level.block.CropBlock;
 
+/**
+ * Generates blockstates & models for flowers, crops, and standard flat items.
+ * Sculpted 3D interactive stations and component-dispatched items (food quality tiers,
+ * occupied carry pouch) live under {@code src/main/resources/assets/cozyhomestead/}.
+ */
 public class HomesteadModelProvider extends FabricModelProvider {
 	public HomesteadModelProvider(FabricPackOutput output) {
 		super(output);
@@ -16,18 +21,6 @@ public class HomesteadModelProvider extends FabricModelProvider {
 
 	@Override
 	public void generateBlockStateModels(BlockModelGenerators blockModels) {
-		// Interactive stations & furniture (placeholder trivial cubes; ready to swap with custom JSON models)
-		blockModels.createTrivialCube(HomesteadBlocks.CAT_BOWL);
-		blockModels.createTrivialCube(HomesteadBlocks.LITTER_BOX);
-		blockModels.createTrivialCube(HomesteadBlocks.CAT_SCRATCHING_POST);
-		blockModels.createTrivialCube(HomesteadBlocks.CAT_BED);
-		blockModels.createTrivialCube(HomesteadBlocks.HAMSTER_CAGE);
-		blockModels.createTrivialCube(HomesteadBlocks.HAMSTER_WHEEL);
-		blockModels.createTrivialCube(HomesteadBlocks.COOKING_SKILLET);
-		blockModels.createTrivialCube(HomesteadBlocks.MARKET_STALL);
-		blockModels.createTrivialCube(HomesteadBlocks.TIP_REGISTER);
-		blockModels.createTrivialCube(HomesteadBlocks.SHOP_SIGN);
-
 		// Cozy flowers
 		blockModels.createCrossBlockWithDefaultItem(HomesteadBlocks.LAVENDER, BlockModelGenerators.PlantType.NOT_TINTED);
 		blockModels.createCrossBlockWithDefaultItem(HomesteadBlocks.COZY_SUNFLOWER, BlockModelGenerators.PlantType.NOT_TINTED);
@@ -49,10 +42,9 @@ public class HomesteadModelProvider extends FabricModelProvider {
 		itemModels.generateFlatItem(HomesteadItems.LITTER_SCOOP, ModelTemplates.FLAT_ITEM);
 		itemModels.generateFlatItem(HomesteadItems.CLEAN_LITTER, ModelTemplates.FLAT_ITEM);
 
-		// Hamsters
+		// Hamsters (carry_pouch uses custom component-dispatched model in resources)
 		itemModels.generateFlatItem(HomesteadItems.HAMSTER_SEED_MIX, ModelTemplates.FLAT_ITEM);
 		itemModels.generateFlatItem(HomesteadItems.VEGGIE_TREATS, ModelTemplates.FLAT_ITEM);
-		itemModels.generateFlatItem(HomesteadItems.CARRY_POUCH, ModelTemplates.FLAT_ITEM);
 		itemModels.generateFlatItem(HomesteadItems.HAMSTER_BEDDING, ModelTemplates.FLAT_ITEM);
 		itemModels.generateFlatItem(HomesteadItems.HAMSTER_SPAWN_EGG, ModelTemplates.FLAT_ITEM);
 
@@ -62,15 +54,9 @@ public class HomesteadModelProvider extends FabricModelProvider {
 		itemModels.generateFlatItem(HomesteadItems.CULINARY_HERBS, ModelTemplates.FLAT_ITEM);
 		itemModels.generateFlatItem(HomesteadItems.DRIED_LAVENDER, ModelTemplates.FLAT_ITEM);
 
-		// Cooked meals
-		itemModels.generateFlatItem(HomesteadItems.TOMATO_BASIL_SOUP, ModelTemplates.FLAT_ITEM);
-		itemModels.generateFlatItem(HomesteadItems.HOMESTEAD_STEW, ModelTemplates.FLAT_ITEM);
-		itemModels.generateFlatItem(HomesteadItems.STRAWBERRY_PASTRY, ModelTemplates.FLAT_ITEM);
-		itemModels.generateFlatItem(HomesteadItems.LAVENDER_HERBAL_TEA, ModelTemplates.FLAT_ITEM);
-		itemModels.generateFlatItem(HomesteadItems.ARTISAN_PET_TREATS, ModelTemplates.FLAT_ITEM);
-
-		// Shopkeeping
+		// Shopkeeping & Guide (cooked meals use custom FoodQuality tier models in resources)
 		itemModels.generateFlatItem(HomesteadItems.HOMESTEAD_COIN, ModelTemplates.FLAT_ITEM);
 		itemModels.generateFlatItem(HomesteadItems.SHOP_LEDGER, ModelTemplates.FLAT_ITEM);
+		itemModels.generateFlatItem(HomesteadItems.HOMESTEAD_GUIDE, ModelTemplates.FLAT_ITEM);
 	}
 }

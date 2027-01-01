@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "cozyhomestead:homestead_coin",
+    "G": "minecraft:glass",
+    "P": "#minecraft:planks"
+  },
+  "pattern": [
+    " G ",
+    "GCG",
+    "PPP"
+  ],
+  "result": {
+    "id": "cozyhomestead:tip_register"
+  }
+}

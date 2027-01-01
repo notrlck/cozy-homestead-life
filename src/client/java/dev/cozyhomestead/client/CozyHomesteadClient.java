@@ -1,8 +1,10 @@
 package dev.cozyhomestead.client;
 
+import dev.cozyhomestead.HomesteadBlockEntities;
 import dev.cozyhomestead.HomesteadConstants;
 import dev.cozyhomestead.HomesteadEntities;
 import dev.cozyhomestead.network.DailySalesSummaryPayload;
+import dev.cozyhomestead.network.OpenGuidePayload;
 import dev.cozyhomestead.network.OpenMarketStallPayload;
 import dev.cozyhomestead.network.OpenPetInspectPayload;
 import net.fabricmc.api.ClientModInitializer;
@@ -14,6 +16,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.toasts.SystemToast;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.network.chat.Component;
 
 public class CozyHomesteadClient implements ClientModInitializer {
@@ -24,6 +27,9 @@ public class CozyHomesteadClient implements ClientModInitializer {
 		// Hamster model & entity renderer
 		ModelLayerRegistry.registerModelLayer(HamsterModel.LAYER_LOCATION, HamsterModel::createBodyLayer);
 		EntityRendererRegistry.register(HomesteadEntities.HAMSTER, HamsterRenderer::new);
+
+		// Live 3D Cast-Iron Skillet ingredient & plated dish renderer
+		BlockEntityRenderers.register(HomesteadBlockEntities.SKILLET, SkilletBlockEntityRenderer::new);
 
 		// Compact Blaze3D sneaking Pet Care HUD overlay
 		HudElementRegistry.attachElementBefore(
@@ -41,6 +47,9 @@ public class CozyHomesteadClient implements ClientModInitializer {
 
 		ClientPlayNetworking.registerGlobalReceiver(DailySalesSummaryPayload.TYPE, (payload, context) ->
 				context.client().execute(() -> showDailySalesSummary(context.client(), payload)));
+
+		ClientPlayNetworking.registerGlobalReceiver(OpenGuidePayload.TYPE, (payload, context) ->
+				context.client().execute(() -> context.client().gui.setScreen(new HomesteadGuideScreen(payload.initialTab()))));
 
 		HomesteadConstants.LOGGER.info("Cozy Homestead Life client initialized");
 	}

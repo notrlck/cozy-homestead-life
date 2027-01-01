@@ -1,5 +1,6 @@
 package dev.cozyhomestead.network;
 
+import dev.cozyhomestead.HomesteadAdvancements;
 import dev.cozyhomestead.shop.MarketStallBlockEntity;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -14,6 +15,7 @@ public final class HomesteadNetworking {
 		PayloadTypeRegistry.clientboundPlay().register(OpenPetInspectPayload.TYPE, OpenPetInspectPayload.STREAM_CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(OpenMarketStallPayload.TYPE, OpenMarketStallPayload.STREAM_CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(DailySalesSummaryPayload.TYPE, DailySalesSummaryPayload.STREAM_CODEC);
+		PayloadTypeRegistry.clientboundPlay().register(OpenGuidePayload.TYPE, OpenGuidePayload.STREAM_CODEC);
 
 		// Client -> Server
 		PayloadTypeRegistry.serverboundPlay().register(SetStallPricePayload.TYPE, SetStallPricePayload.STREAM_CODEC);
@@ -41,6 +43,9 @@ public final class HomesteadNetworking {
 				}
 				if (player.level().getBlockEntity(payload.pos()) instanceof MarketStallBlockEntity stall) {
 					stall.setOpen(payload.open());
+					if (payload.open()) {
+						HomesteadAdvancements.grant(player, HomesteadAdvancements.SHOP_OPEN_SHOP);
+					}
 				}
 			});
 		});

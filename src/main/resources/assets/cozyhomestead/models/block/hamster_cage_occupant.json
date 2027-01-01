@@ -1,0 +1,19 @@
+{
+  "textures": {
+    "particle": "cozyhomestead:block/hamster_cage_occupant",
+    "fur": "cozyhomestead:block/hamster_cage_occupant"
+  },
+  "elements": [
+    {
+      "from": [6.0, 3.3, 5.5],
+      "to": [10.0, 6.0, 10.0],
+      "faces": {
+        "up": { "texture": "#fur" },
+        "north": { "texture": "#fur" },
+        "south": { "texture": "#fur" },
+        "west": { "texture": "#fur" },
+        "east": { "texture": "#fur" }
+      }
+    }
+  ]
+}

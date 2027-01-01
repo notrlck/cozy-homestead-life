@@ -20,6 +20,9 @@ public final class HomesteadCreativeTab {
 					.title(Component.translatable("itemGroup.cozyhomestead.main"))
 					.icon(() -> new ItemStack(HomesteadItems.TOMATO_BASIL_SOUP))
 					.displayItems((params, output) -> {
+						// Guide
+						output.accept(HomesteadItems.HOMESTEAD_GUIDE);
+
 						// Cat Care
 						output.accept(HomesteadBlocks.CAT_BOWL);
 						output.accept(HomesteadBlocks.LITTER_BOX);
@@ -60,6 +63,10 @@ public final class HomesteadCreativeTab {
 						output.accept(HomesteadItems.STRAWBERRY_PASTRY);
 						output.accept(HomesteadItems.LAVENDER_HERBAL_TEA);
 						output.accept(HomesteadItems.ARTISAN_PET_TREATS);
+						output.accept(HomesteadItems.HERB_BASTED_FISH);
+						output.accept(HomesteadItems.WOODLAND_HUNTERS_STEW);
+						output.accept(HomesteadItems.LAVENDER_GLAZED_POULTRY);
+						output.accept(HomesteadItems.CAMPFIRE_HERB_ROAST);
 
 						// Shopkeeping
 						output.accept(HomesteadBlocks.MARKET_STALL);

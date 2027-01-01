@@ -1,0 +1,37 @@
+{
+  "criteria": {
+    "has_guide": {
+      "conditions": {
+        "items": [
+          {
+            "items": "cozyhomestead:homestead_guide"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "triggered": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "background": "minecraft:block/oak_planks",
+    "description": {
+      "translate": "advancement.cozyhomestead.root.description"
+    },
+    "icon": {
+      "id": "cozyhomestead:homestead_guide"
+    },
+    "title": {
+      "translate": "advancement.cozyhomestead.root.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_guide",
+      "triggered"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

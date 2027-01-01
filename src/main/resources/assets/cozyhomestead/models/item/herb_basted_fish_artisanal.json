@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "cozyhomestead:item/herb_basted_fish",
+    "layer1": "cozyhomestead:item/quality_badge_artisanal"
+  }
+}

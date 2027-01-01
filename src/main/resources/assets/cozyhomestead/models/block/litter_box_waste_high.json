@@ -1,0 +1,19 @@
+{
+  "textures": {
+    "particle": "cozyhomestead:block/litter_box_waste",
+    "clump": "cozyhomestead:block/litter_box_waste"
+  },
+  "elements": [
+    {
+      "from": [9.0, 2.8, 8.0],
+      "to": [11.5, 4.3, 10.5],
+      "faces": {
+        "up": { "texture": "#clump" },
+        "north": { "texture": "#clump" },
+        "south": { "texture": "#clump" },
+        "west": { "texture": "#clump" },
+        "east": { "texture": "#clump" }
+      }
+    }
+  ]
+}

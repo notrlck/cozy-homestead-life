@@ -1,0 +1,27 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:component",
+    "component": "cozyhomestead:food_quality",
+    "cases": [
+      {
+        "when": "cozy",
+        "model": {
+          "type": "minecraft:model",
+          "model": "cozyhomestead:item/campfire_herb_roast_cozy"
+        }
+      },
+      {
+        "when": "artisanal",
+        "model": {
+          "type": "minecraft:model",
+          "model": "cozyhomestead:item/campfire_herb_roast_artisanal"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "cozyhomestead:item/campfire_herb_roast"
+    }
+  }
+}

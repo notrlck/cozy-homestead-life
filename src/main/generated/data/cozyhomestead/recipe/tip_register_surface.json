@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "minecraft:brick",
+    "G": "minecraft:glass",
+    "P": "#minecraft:planks"
+  },
+  "pattern": [
+    " G ",
+    "GBG",
+    "PPP"
+  ],
+  "result": {
+    "id": "cozyhomestead:tip_register"
+  }
+}

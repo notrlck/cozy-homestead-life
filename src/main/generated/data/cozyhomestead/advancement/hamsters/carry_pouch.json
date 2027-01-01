@@ -1,0 +1,25 @@
+{
+  "parent": "cozyhomestead:hamsters/first_tame",
+  "criteria": {
+    "achieved": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.cozyhomestead.hamsters.carry_pouch.description"
+    },
+    "icon": {
+      "id": "cozyhomestead:carry_pouch"
+    },
+    "title": {
+      "translate": "advancement.cozyhomestead.hamsters.carry_pouch.title"
+    }
+  },
+  "requirements": [
+    [
+      "achieved"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

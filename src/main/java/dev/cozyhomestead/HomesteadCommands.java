@@ -37,7 +37,11 @@ public final class HomesteadCommands {
 						.then(Commands.literal("hungry_cats")
 								.executes(ctx -> makeNearbyCatsNeedCare(ctx.getSource())))
 						.then(Commands.literal("trigger_dusk_summary")
-								.executes(ctx -> triggerTestSummary(ctx.getSource())))));
+								.executes(ctx -> triggerTestSummary(ctx.getSource())))
+						.then(Commands.literal("grant_advancements")
+								.executes(ctx -> grantAllAdvancements(ctx.getSource())))
+						.then(Commands.literal("revoke_advancements")
+								.executes(ctx -> revokeAllAdvancements(ctx.getSource())))));
 	}
 
 	private static int giveStarterKit(CommandSourceStack source) {
@@ -46,6 +50,7 @@ public final class HomesteadCommands {
 			return 0;
 		}
 		List<ItemStack> kit = List.of(
+				new ItemStack(HomesteadItems.HOMESTEAD_GUIDE, 1),
 				new ItemStack(HomesteadBlocks.CAT_BOWL, 1),
 				new ItemStack(HomesteadItems.DRY_KIBBLE, 16),
 				new ItemStack(HomesteadBlocks.LITTER_BOX, 1),
@@ -100,7 +105,30 @@ public final class HomesteadCommands {
 		}
 		long day = Math.floorDiv(player.level().getDefaultClockTime(), 24000L) + 1;
 		ServerPlayNetworking.send(player, new DailySalesSummaryPayload(day, 6, 42, "Tomato Basil Soup"));
+		HomesteadAdvancements.grant(player, HomesteadAdvancements.SHOP_DUSK_SUMMARY);
 		source.sendSuccess(() -> Component.literal("Sent test Daily Sales Summary toast/chat report."), false);
 		return 1;
+	}
+
+	private static int grantAllAdvancements(CommandSourceStack source) {
+		ServerPlayer player = source.getPlayer();
+		if (player == null) {
+			return 0;
+		}
+		int awarded = HomesteadAdvancements.grantAll(player);
+		source.sendSuccess(() -> Component.literal(
+				"Granted " + awarded + " Cozy Homestead advancement(s) (" + HomesteadAdvancements.ALL.size() + " total)."
+		), false);
+		return awarded;
+	}
+
+	private static int revokeAllAdvancements(CommandSourceStack source) {
+		ServerPlayer player = source.getPlayer();
+		if (player == null) {
+			return 0;
+		}
+		int revoked = HomesteadAdvancements.revokeAll(player);
+		source.sendSuccess(() -> Component.literal("Revoked " + revoked + " Cozy Homestead advancement(s)."), false);
+		return revoked;
 	}
 }

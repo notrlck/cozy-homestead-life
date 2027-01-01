@@ -2,6 +2,9 @@
   "values": [
     "cozyhomestead:dry_kibble",
     "cozyhomestead:wet_cat_food",
-    "cozyhomestead:artisan_pet_treats"
+    "cozyhomestead:artisan_pet_treats",
+    "cozyhomestead:herb_basted_fish",
+    "minecraft:cooked_cod",
+    "minecraft:cooked_salmon"
   ]
 }

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "open=false": {
+      "model": "cozyhomestead:block/market_stall"
+    },
+    "open=true": {
+      "model": "cozyhomestead:block/market_stall_open"
+    }
+  }
+}

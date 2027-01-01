@@ -1,0 +1,11 @@
+{
+  "multipart": [
+    { "when": { "facing": "north" }, "apply": { "model": "cozyhomestead:block/cooking_skillet" } },
+    { "when": { "facing": "east" }, "apply": { "model": "cozyhomestead:block/cooking_skillet", "y": 90 } },
+    { "when": { "facing": "south" }, "apply": { "model": "cozyhomestead:block/cooking_skillet", "y": 180 } },
+    { "when": { "facing": "west" }, "apply": { "model": "cozyhomestead:block/cooking_skillet", "y": 270 } },
+
+    { "when": { "cooking": "true" }, "apply": { "model": "cozyhomestead:block/cooking_skillet_simmer_layer" } },
+    { "when": { "cooking": "false", "ready": "true" }, "apply": { "model": "cozyhomestead:block/cooking_skillet_ready_layer" } }
+  ]
+}

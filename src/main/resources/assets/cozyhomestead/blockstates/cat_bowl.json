@@ -1,0 +1,33 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "cozyhomestead:block/cat_bowl"
+      }
+    },
+    {
+      "when": {
+        "food_type": "dry_kibble"
+      },
+      "apply": {
+        "model": "cozyhomestead:block/cat_bowl_fill_kibble"
+      }
+    },
+    {
+      "when": {
+        "food_type": "wet_food"
+      },
+      "apply": {
+        "model": "cozyhomestead:block/cat_bowl_fill_wet"
+      }
+    },
+    {
+      "when": {
+        "food_type": "milk"
+      },
+      "apply": {
+        "model": "cozyhomestead:block/cat_bowl_fill_milk"
+      }
+    }
+  ]
+}

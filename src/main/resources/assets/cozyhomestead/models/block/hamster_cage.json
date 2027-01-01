@@ -1,0 +1,122 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "cozyhomestead:block/hamster_cage",
+    "glass": "cozyhomestead:block/hamster_cage",
+    "wood": "cozyhomestead:block/litter_box",
+    "bottle": "cozyhomestead:block/hamster_bottle",
+    "dish": "cozyhomestead:block/cat_bowl_kibble"
+  },
+  "elements": [
+    {
+      "from": [1, 0, 1],
+      "to": [15, 2, 15],
+      "faces": {
+        "down": { "texture": "#wood", "cullface": "down" },
+        "up": { "texture": "#wood" },
+        "north": { "texture": "#wood" },
+        "south": { "texture": "#wood" },
+        "west": { "texture": "#wood" },
+        "east": { "texture": "#wood" }
+      }
+    },
+    {
+      "from": [1, 2, 1],
+      "to": [2, 12, 2],
+      "faces": {
+        "north": { "texture": "#wood" },
+        "south": { "texture": "#wood" },
+        "west": { "texture": "#wood" },
+        "east": { "texture": "#wood" },
+        "up": { "texture": "#wood" }
+      }
+    },
+    {
+      "from": [14, 2, 1],
+      "to": [15, 12, 2],
+      "faces": {
+        "north": { "texture": "#wood" },
+        "south": { "texture": "#wood" },
+        "west": { "texture": "#wood" },
+        "east": { "texture": "#wood" },
+        "up": { "texture": "#wood" }
+      }
+    },
+    {
+      "from": [1, 2, 14],
+      "to": [2, 12, 15],
+      "faces": {
+        "north": { "texture": "#wood" },
+        "south": { "texture": "#wood" },
+        "west": { "texture": "#wood" },
+        "east": { "texture": "#wood" },
+        "up": { "texture": "#wood" }
+      }
+    },
+    {
+      "from": [14, 2, 14],
+      "to": [15, 12, 15],
+      "faces": {
+        "north": { "texture": "#wood" },
+        "south": { "texture": "#wood" },
+        "west": { "texture": "#wood" },
+        "east": { "texture": "#wood" },
+        "up": { "texture": "#wood" }
+      }
+    },
+    {
+      "from": [1.5, 2, 1.5],
+      "to": [14.5, 11.5, 14.5],
+      "faces": {
+        "north": { "texture": "#glass" },
+        "south": { "texture": "#glass" },
+        "west": { "texture": "#glass" },
+        "east": { "texture": "#glass" },
+        "up": { "texture": "#glass" }
+      }
+    },
+    {
+      "from": [2, 11, 1],
+      "to": [14, 12, 2],
+      "faces": { "up": { "texture": "#wood" }, "north": { "texture": "#wood" }, "south": { "texture": "#wood" } }
+    },
+    {
+      "from": [2, 11, 14],
+      "to": [14, 12, 15],
+      "faces": { "up": { "texture": "#wood" }, "north": { "texture": "#wood" }, "south": { "texture": "#wood" } }
+    },
+    {
+      "from": [1, 11, 2],
+      "to": [2, 12, 14],
+      "faces": { "up": { "texture": "#wood" }, "west": { "texture": "#wood" }, "east": { "texture": "#wood" } }
+    },
+    {
+      "from": [14, 11, 2],
+      "to": [15, 12, 14],
+      "faces": { "up": { "texture": "#wood" }, "west": { "texture": "#wood" }, "east": { "texture": "#wood" } }
+    },
+    {
+      "from": [11.5, 4, 2.5],
+      "to": [13.5, 9.5, 4.5],
+      "faces": {
+        "up": { "texture": "#bottle" },
+        "down": { "texture": "#bottle" },
+        "north": { "texture": "#bottle" },
+        "south": { "texture": "#bottle" },
+        "west": { "texture": "#bottle" },
+        "east": { "texture": "#bottle" }
+      }
+    },
+    {
+      "from": [3, 2, 10],
+      "to": [6, 3.2, 13],
+      "faces": {
+        "up": { "texture": "#dish" },
+        "north": { "texture": "#wood" },
+        "south": { "texture": "#wood" },
+        "west": { "texture": "#wood" },
+        "east": { "texture": "#wood" }
+      }
+    }
+  ]
+}

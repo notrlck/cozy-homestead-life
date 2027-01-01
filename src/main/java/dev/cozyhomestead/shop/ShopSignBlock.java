@@ -1,7 +1,9 @@
 package dev.cozyhomestead.shop;
 
+import dev.cozyhomestead.HomesteadAdvancements;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
@@ -60,6 +62,9 @@ public class ShopSignBlock extends Block {
 					nextOpen ? "message.cozyhomestead.shop_sign.opened" : "message.cozyhomestead.shop_sign.closed",
 					updatedStalls
 			));
+			if (nextOpen && player instanceof ServerPlayer serverPlayer) {
+				HomesteadAdvancements.grant(serverPlayer, HomesteadAdvancements.SHOP_OPEN_SHOP);
+			}
 		}
 		return InteractionResult.SUCCESS;
 	}

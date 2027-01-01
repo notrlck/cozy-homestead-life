@@ -60,8 +60,13 @@ public class HomesteadLangProvider extends FabricLanguageProvider {
 		t.add(HomesteadItems.STRAWBERRY_PASTRY, "Strawberry Pastry");
 		t.add(HomesteadItems.LAVENDER_HERBAL_TEA, "Lavender Herbal Tea");
 		t.add(HomesteadItems.ARTISAN_PET_TREATS, "Artisan Pet Treats");
+		t.add(HomesteadItems.HERB_BASTED_FISH, "Herb-Basted Fish");
+		t.add(HomesteadItems.WOODLAND_HUNTERS_STEW, "Woodland Hunter's Stew");
+		t.add(HomesteadItems.LAVENDER_GLAZED_POULTRY, "Lavender-Glazed Poultry");
+		t.add(HomesteadItems.CAMPFIRE_HERB_ROAST, "Campfire Herb Roast");
 		t.add(HomesteadItems.HOMESTEAD_COIN, "Homestead Coin");
 		t.add(HomesteadItems.SHOP_LEDGER, "Shopkeeper's Ledger");
+		t.add(HomesteadItems.HOMESTEAD_GUIDE, "Homestead Field Guide");
 
 		// Entity
 		t.add(HomesteadEntities.HAMSTER, "Hamster");
@@ -90,6 +95,43 @@ public class HomesteadLangProvider extends FabricLanguageProvider {
 		t.add("tooltip.cozyhomestead.hamster_seed_mix", "Wholesome seed mix for taming and feeding hamsters.");
 		t.add("tooltip.cozyhomestead.veggie_treats", "Crunchy treats that boost hamster happiness and enclosure bond.");
 		t.add("tooltip.cozyhomestead.shop_ledger", "View daily sales. Sneak + use with Emerald/Coins in offhand to exchange.");
+		t.add("tooltip.cozyhomestead.homestead_guide", "Right-click to open the Cozy Homestead Life Field Guide.");
+
+		// Guide Screen
+		t.add("screen.cozyhomestead.guide.title", "Cozy Homestead Field Guide");
+		t.add("screen.cozyhomestead.guide.tab.cat_care", "Cat Care");
+		t.add("screen.cozyhomestead.guide.tab.hamsters", "Hamsters");
+		t.add("screen.cozyhomestead.guide.tab.kitchen", "Kitchen");
+		t.add("screen.cozyhomestead.guide.tab.shopkeeping", "Shop");
+		t.add("screen.cozyhomestead.guide.tab.commands", "Commands");
+
+		// Advancements
+		t.add("advancement.cozyhomestead.root.title", "Cozy Homestead Life");
+		t.add("advancement.cozyhomestead.root.description", "Begin your cozy homestead journey with pets, skillet cooking, and a neighborhood shop.");
+		t.add("advancement.cozyhomestead.cat_care.first_setup.title", "Home Sweet Kitty");
+		t.add("advancement.cozyhomestead.cat_care.first_setup.description", "Place a Cat Bowl or Cat Litter Box for your feline companion.");
+		t.add("advancement.cozyhomestead.cat_care.groom_and_walk.title", "Purrs & Pavements");
+		t.add("advancement.cozyhomestead.cat_care.groom_and_walk.description", "Brush a cat or take one on a cozy harness walk.");
+		t.add("advancement.cozyhomestead.cat_care.cozy_bond.title", "Inseparable Companion");
+		t.add("advancement.cozyhomestead.cat_care.cozy_bond.description", "Reach 75+ Affection with a well-cared-for cat.");
+		t.add("advancement.cozyhomestead.hamsters.first_tame.title", "Pocket-Sized Pal");
+		t.add("advancement.cozyhomestead.hamsters.first_tame.description", "Tame a wild Hamster with Seed Mix or Veggie Treats.");
+		t.add("advancement.cozyhomestead.hamsters.carry_pouch.title", "Snug As a Bug");
+		t.add("advancement.cozyhomestead.hamsters.carry_pouch.description", "Scoop a Hamster safely into a Carry Pouch.");
+		t.add("advancement.cozyhomestead.hamsters.cage_and_wheel.title", "Wheel of Fortune");
+		t.add("advancement.cozyhomestead.hamsters.cage_and_wheel.description", "House a Hamster in a Cage or spin a Hamster Wheel.");
+		t.add("advancement.cozyhomestead.homestead_kitchen.first_cook.title", "Cast-Iron Comfort");
+		t.add("advancement.cozyhomestead.homestead_kitchen.first_cook.description", "Cook and serve your first dish from a Cast-Iron Skillet.");
+		t.add("advancement.cozyhomestead.homestead_kitchen.cozy_dish.title", "Home-Cooked Warmth");
+		t.add("advancement.cozyhomestead.homestead_kitchen.cozy_dish.description", "Serve a Cozy-tier dish from the Cast-Iron Skillet.");
+		t.add("advancement.cozyhomestead.homestead_kitchen.artisanal_dish.title", "Artisan Chef");
+		t.add("advancement.cozyhomestead.homestead_kitchen.artisanal_dish.description", "Combine cozy heat and herbs to craft an Artisanal-tier dish.");
+		t.add("advancement.cozyhomestead.shopkeeping.open_shop.title", "Open for Business");
+		t.add("advancement.cozyhomestead.shopkeeping.open_shop.description", "Open a Market Stall or flip a Shop Sign to OPEN.");
+		t.add("advancement.cozyhomestead.shopkeeping.first_sale.title", "First Customer");
+		t.add("advancement.cozyhomestead.shopkeeping.first_sale.description", "Complete your first daytime sale to a browsing villager.");
+		t.add("advancement.cozyhomestead.shopkeeping.dusk_summary.title", "Closing the Ledger");
+		t.add("advancement.cozyhomestead.shopkeeping.dusk_summary.description", "Receive a Dusk Daily Sales Summary after a day of shopkeeping.");
 
 		// Screens & Toasts
 		t.add("screen.cozyhomestead.pet_journal.title", "Pet Care Journal");
@@ -102,7 +144,7 @@ public class HomesteadLangProvider extends FabricLanguageProvider {
 		t.add("chat.cozyhomestead.daily_sales.report", "[Cozy Homestead] Dusk Report (Day %s): Sold %s item(s) for %s Homestead Coins. Featured item: %s.");
 
 		// Gameplay actionbar messages
-		t.add("message.cozyhomestead.cat_bowl.empty", "The cat bowl is empty. Fill with Dry Kibble, Wet Food, or Milk.");
+		t.add("message.cozyhomestead.cat_bowl.empty", "The cat bowl is empty. Fill with Kibble, Wet Food, Cooked Fish, or Milk.");
 		t.add("message.cozyhomestead.cat_bowl.full", "The cat bowl is already full or holds another food type.");
 		t.add("message.cozyhomestead.cat_bowl.filled", "Filled Cat Bowl with %s (%s/4 servings).");
 		t.add("message.cozyhomestead.cat_bowl.status", "Cat Bowl: %s (%s/4 servings remaining).");
@@ -115,6 +157,7 @@ public class HomesteadLangProvider extends FabricLanguageProvider {
 		t.add("message.cozyhomestead.cat_bed.info", "Cozy Cat Bed - nearby cats nap here and wander less.");
 		t.add("message.cozyhomestead.cat.cozy_walk", "Walking %s feels cozy! Affection increased.");
 		t.add("message.cozyhomestead.cat.brushed", "Brushed %s (Cleanliness %s%%, Affection %s%%).");
+		t.add("message.cozyhomestead.cat.fed_cooked_fish", "%s savored the fresh cooked fish! (+%s Happiness, +%s Affection)");
 		t.add("message.cozyhomestead.cat_harness.clipped", "Clipped walking harness onto %s.");
 		t.add("message.cozyhomestead.cat_harness.unclipped", "Unclipped walking harness from %s.");
 		t.add("message.cozyhomestead.pet_journal.none_nearby", "No cat or hamster nearby to inspect.");

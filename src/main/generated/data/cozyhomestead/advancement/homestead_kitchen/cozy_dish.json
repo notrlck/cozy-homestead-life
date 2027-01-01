@@ -1,0 +1,26 @@
+{
+  "parent": "cozyhomestead:homestead_kitchen/first_cook",
+  "criteria": {
+    "achieved": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.cozyhomestead.homestead_kitchen.cozy_dish.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "cozyhomestead:tomato_basil_soup"
+    },
+    "title": {
+      "translate": "advancement.cozyhomestead.homestead_kitchen.cozy_dish.title"
+    }
+  },
+  "requirements": [
+    [
+      "achieved"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

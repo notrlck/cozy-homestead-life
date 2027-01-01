@@ -54,7 +54,8 @@ public class SkilletBlockEntity extends BlockEntity {
 	public ItemStack takeOutput() {
 		ItemStack out = items.get(OUTPUT_SLOT);
 		items.set(OUTPUT_SLOT, ItemStack.EMPTY);
-		setChanged();
+		syncVisualState(false, false);
+		syncToClient();
 		return out;
 	}
 
@@ -66,7 +67,7 @@ public class SkilletBlockEntity extends BlockEntity {
 			if (items.get(i).isEmpty()) {
 				items.set(i, source.copyWithCount(1));
 				cookProgress = 0;
-				setChanged();
+				syncToClient();
 				return true;
 			}
 		}
@@ -79,11 +80,27 @@ public class SkilletBlockEntity extends BlockEntity {
 				ItemStack removed = items.get(i);
 				items.set(i, ItemStack.EMPTY);
 				cookProgress = 0;
-				setChanged();
+				syncVisualState(false, false);
+				syncToClient();
 				return removed;
 			}
 		}
 		return ItemStack.EMPTY;
+	}
+
+	public List<ItemStack> getRenderIngredients() {
+		List<ItemStack> result = new ArrayList<>(INGREDIENT_SLOTS);
+		for (int i = 0; i < INGREDIENT_SLOTS; i++) {
+			ItemStack stack = items.get(i);
+			if (!stack.isEmpty()) {
+				result.add(stack);
+			}
+		}
+		return result;
+	}
+
+	public ItemStack getFinishedDish() {
+		return items.get(OUTPUT_SLOT);
 	}
 
 	public int getIngredientCount() {
@@ -131,7 +148,7 @@ public class SkilletBlockEntity extends BlockEntity {
 		return below.is(Blocks.CAMPFIRE) || below.is(Blocks.SOUL_CAMPFIRE) || below.is(Blocks.SMOKER);
 	}
 
-	private boolean hasAromaticIngredient() {
+	public boolean hasAromaticIngredient() {
 		for (int i = 0; i < INGREDIENT_SLOTS; i++) {
 			ItemStack stack = items.get(i);
 			if (stack.is(HomesteadItems.CULINARY_HERBS) || stack.is(HomesteadItems.DRIED_LAVENDER)) {
@@ -145,12 +162,20 @@ public class SkilletBlockEntity extends BlockEntity {
 		if (!(level instanceof ServerLevel serverLevel)) {
 			return;
 		}
-		if (skillet.hasFinishedDish() || skillet.getIngredientCount() == 0 || !skillet.isHeated(level)) {
+		if (skillet.hasFinishedDish()) {
 			if (skillet.cookProgress > 0) {
 				skillet.cookProgress = 0;
 				skillet.setChanged();
 			}
-			skillet.syncCookingState(false);
+			skillet.syncVisualState(false, true);
+			return;
+		}
+		if (skillet.getIngredientCount() == 0 || !skillet.isHeated(level)) {
+			if (skillet.cookProgress > 0) {
+				skillet.cookProgress = 0;
+				skillet.setChanged();
+			}
+			skillet.syncVisualState(false, false);
 			return;
 		}
 
@@ -164,17 +189,17 @@ public class SkilletBlockEntity extends BlockEntity {
 
 		if (match.isEmpty()) {
 			skillet.cookProgress = 0;
-			skillet.syncCookingState(false);
+			skillet.syncVisualState(false, false);
 			return;
 		}
 
 		SkilletRecipe recipe = match.get().value();
 		skillet.cookTotalTime = Math.max(20, recipe.cookTime());
 		skillet.cookProgress++;
-		skillet.syncCookingState(true);
+		skillet.syncVisualState(true, false);
 
-		if (skillet.cookProgress % 12 == 0) {
-			serverLevel.sendParticles(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 0.3, pos.getZ() + 0.5, 2, 0.15, 0.05, 0.15, 0.01);
+		if (skillet.cookProgress % 16 == 0) {
+			serverLevel.sendParticles(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 0.3, pos.getZ() + 0.5, 2, 0.14, 0.05, 0.14, 0.01);
 		}
 		if (skillet.cookProgress % 40 == 0) {
 			serverLevel.playSound(null, pos, SoundEvents.CAMPFIRE_CRACKLE, SoundSource.BLOCKS, 0.45f, 1.3f);
@@ -190,10 +215,10 @@ public class SkilletBlockEntity extends BlockEntity {
 			}
 			skillet.items.set(OUTPUT_SLOT, result);
 			skillet.cookProgress = 0;
-			skillet.setChanged();
-			skillet.syncCookingState(false);
+			skillet.syncVisualState(false, true);
+			skillet.syncToClient();
 
-			serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 0.45, pos.getZ() + 0.5, 5, 0.2, 0.15, 0.2, 0.02);
+			serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 0.45, pos.getZ() + 0.5, 6, 0.22, 0.16, 0.22, 0.02);
 			serverLevel.playSound(null, pos, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.BLOCKS, 0.6f, 1.25f);
 		}
 	}
@@ -218,12 +243,25 @@ public class SkilletBlockEntity extends BlockEntity {
 		return FoodQuality.NORMAL;
 	}
 
-	private void syncCookingState(boolean cooking) {
+	private void syncVisualState(boolean cooking, boolean ready) {
 		if (level != null) {
 			BlockState state = getBlockState();
-			if (state.getBlock() instanceof SkilletBlock && state.getValue(SkilletBlock.COOKING) != cooking) {
-				level.setBlock(worldPosition, state.setValue(SkilletBlock.COOKING, cooking), Block.UPDATE_ALL);
+			if (state.getBlock() instanceof SkilletBlock
+					&& (state.getValue(SkilletBlock.COOKING) != cooking || state.getValue(SkilletBlock.READY) != ready)) {
+				level.setBlock(
+						worldPosition,
+						state.setValue(SkilletBlock.COOKING, cooking).setValue(SkilletBlock.READY, ready),
+						Block.UPDATE_ALL
+				);
 			}
+		}
+	}
+
+	private void syncToClient() {
+		setChanged();
+		if (level != null && !level.isClientSide()) {
+			BlockState state = getBlockState();
+			level.sendBlockUpdated(worldPosition, state, state, Block.UPDATE_ALL);
 		}
 	}
 

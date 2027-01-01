@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "cozyhomestead:item/woodland_hunters_stew",
+    "layer1": "cozyhomestead:item/quality_badge_artisanal"
+  }
+}

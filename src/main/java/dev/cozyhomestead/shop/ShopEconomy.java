@@ -1,5 +1,6 @@
 package dev.cozyhomestead.shop;
 
+import dev.cozyhomestead.HomesteadAdvancements;
 import dev.cozyhomestead.HomesteadAttachments;
 import dev.cozyhomestead.network.DailySalesSummaryPayload;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -175,6 +176,7 @@ public final class ShopEconomy {
 						HomesteadAttachments.SHOP_LEDGER,
 						current.recordSale(1, totalPaid, bought.getHoverName().getString())
 				);
+				HomesteadAdvancements.grant(owner, HomesteadAdvancements.SHOP_FIRST_SALE);
 			}
 		}
 	}
@@ -203,6 +205,7 @@ public final class ShopEconomy {
 						ledger.lastBestSeller()
 				));
 				player.setAttached(HomesteadAttachments.SHOP_LEDGER, ledger.completeDaySummary(dayNumber));
+				HomesteadAdvancements.grant(player, HomesteadAdvancements.SHOP_DUSK_SUMMARY);
 			}
 		}
 	}

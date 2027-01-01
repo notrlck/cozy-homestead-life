@@ -39,10 +39,15 @@ public final class HomesteadItemIds {
 	public static final ResourceKey<Item> STRAWBERRY_PASTRY = create("strawberry_pastry");
 	public static final ResourceKey<Item> LAVENDER_HERBAL_TEA = create("lavender_herbal_tea");
 	public static final ResourceKey<Item> ARTISAN_PET_TREATS = create("artisan_pet_treats");
+	public static final ResourceKey<Item> HERB_BASTED_FISH = create("herb_basted_fish");
+	public static final ResourceKey<Item> WOODLAND_HUNTERS_STEW = create("woodland_hunters_stew");
+	public static final ResourceKey<Item> LAVENDER_GLAZED_POULTRY = create("lavender_glazed_poultry");
+	public static final ResourceKey<Item> CAMPFIRE_HERB_ROAST = create("campfire_herb_roast");
 
-	// Shopkeeping
+	// Shopkeeping & Guide
 	public static final ResourceKey<Item> HOMESTEAD_COIN = create("homestead_coin");
 	public static final ResourceKey<Item> SHOP_LEDGER = create("shop_ledger");
+	public static final ResourceKey<Item> HOMESTEAD_GUIDE = create("homestead_guide");
 
 	private HomesteadItemIds() {
 	}

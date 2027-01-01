@@ -1,5 +1,6 @@
 package dev.cozyhomestead.pet.hamster;
 
+import dev.cozyhomestead.HomesteadAdvancements;
 import dev.cozyhomestead.HomesteadEntities;
 import dev.cozyhomestead.HomesteadItems;
 import dev.cozyhomestead.HomesteadTags;
@@ -10,6 +11,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
@@ -129,6 +131,9 @@ public class HamsterEntity extends TamableAnimal {
 						this.navigation.stop();
 						this.level().broadcastEntityEvent(this, (byte) 7);
 						player.sendOverlayMessage(Component.translatable("message.cozyhomestead.hamster.tamed"));
+						if (player instanceof ServerPlayer serverPlayer) {
+							HomesteadAdvancements.grant(serverPlayer, HomesteadAdvancements.HAMSTER_FIRST_TAME);
+						}
 					} else {
 						this.level().broadcastEntityEvent(this, (byte) 6);
 					}

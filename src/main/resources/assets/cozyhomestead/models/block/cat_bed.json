@@ -1,0 +1,62 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "cozyhomestead:block/cat_bed",
+    "bolster": "cozyhomestead:block/cat_bed",
+    "cushion": "cozyhomestead:block/cat_bed_cushion"
+  },
+  "elements": [
+    {
+      "from": [1, 0, 1],
+      "to": [15, 2, 15],
+      "faces": {
+        "down": { "texture": "#bolster", "cullface": "down" },
+        "up": { "texture": "#cushion" },
+        "north": { "texture": "#bolster" },
+        "south": { "texture": "#bolster" },
+        "west": { "texture": "#bolster" },
+        "east": { "texture": "#bolster" }
+      }
+    },
+    {
+      "from": [1, 2, 1],
+      "to": [15, 4, 3],
+      "faces": {
+        "up": { "texture": "#bolster" },
+        "north": { "texture": "#bolster" },
+        "south": { "texture": "#bolster" },
+        "west": { "texture": "#bolster" },
+        "east": { "texture": "#bolster" }
+      }
+    },
+    {
+      "from": [1, 2, 13],
+      "to": [15, 4, 15],
+      "faces": {
+        "up": { "texture": "#bolster" },
+        "north": { "texture": "#bolster" },
+        "south": { "texture": "#bolster" },
+        "west": { "texture": "#bolster" },
+        "east": { "texture": "#bolster" }
+      }
+    },
+    {
+      "from": [1, 2, 3],
+      "to": [3, 4, 13],
+      "faces": {
+        "up": { "texture": "#bolster" },
+        "west": { "texture": "#bolster" },
+        "east": { "texture": "#bolster" }
+      }
+    },
+    {
+      "from": [13, 2, 3],
+      "to": [15, 4, 13],
+      "faces": {
+        "up": { "texture": "#bolster" },
+        "west": { "texture": "#bolster" },
+        "east": { "texture": "#bolster" }
+      }
+    }
+  ]
+}

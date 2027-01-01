@@ -1,0 +1,24 @@
+{
+  "textures": {
+    "particle": "cozyhomestead:block/cooking_skillet_ready",
+    "glaze": "cozyhomestead:block/cooking_skillet_ready"
+  },
+  "elements": [
+    {
+      "name": "ready_glaze_core",
+      "from": [3, 1.0, 2.7],
+      "to": [13, 2.15, 13.3],
+      "faces": {
+        "up": { "uv": [2, 2, 14, 14], "texture": "#glaze" }
+      }
+    },
+    {
+      "name": "ready_glaze_sides",
+      "from": [2.7, 1.0, 3],
+      "to": [13.3, 2.15, 13],
+      "faces": {
+        "up": { "uv": [2, 2, 14, 14], "texture": "#glaze" }
+      }
+    }
+  ]
+}

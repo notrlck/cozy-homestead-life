@@ -27,7 +27,14 @@ public class HomesteadItemTagProvider extends FabricTagsProvider.ItemTagsProvide
 	@Override
 	protected void addTags(HolderLookup.Provider registries) {
 		builder(HomesteadTags.Items.CAT_FOOD)
-				.add(HomesteadItemIds.DRY_KIBBLE, HomesteadItemIds.WET_CAT_FOOD, HomesteadItemIds.ARTISAN_PET_TREATS);
+				.add(
+						HomesteadItemIds.DRY_KIBBLE,
+						HomesteadItemIds.WET_CAT_FOOD,
+						HomesteadItemIds.ARTISAN_PET_TREATS,
+						HomesteadItemIds.HERB_BASTED_FISH,
+						ItemIds.COOKED_COD,
+						ItemIds.COOKED_SALMON
+				);
 
 		builder(HomesteadTags.Items.HAMSTER_FOOD)
 				.add(HomesteadItemIds.HAMSTER_SEED_MIX, HomesteadItemIds.VEGGIE_TREATS, HomesteadItemIds.ARTISAN_PET_TREATS)
@@ -42,7 +49,15 @@ public class HomesteadItemTagProvider extends FabricTagsProvider.ItemTagsProvide
 				.add(HomesteadItemIds.TOMATO, HomesteadItemIds.STRAWBERRY, HomesteadItemIds.CULINARY_HERBS);
 
 		builder(HomesteadTags.Items.SHOP_MEALS)
-				.add(HomesteadItemIds.TOMATO_BASIL_SOUP, HomesteadItemIds.HOMESTEAD_STEW, HomesteadItemIds.LAVENDER_HERBAL_TEA);
+				.add(
+						HomesteadItemIds.TOMATO_BASIL_SOUP,
+						HomesteadItemIds.HOMESTEAD_STEW,
+						HomesteadItemIds.LAVENDER_HERBAL_TEA,
+						HomesteadItemIds.HERB_BASTED_FISH,
+						HomesteadItemIds.WOODLAND_HUNTERS_STEW,
+						HomesteadItemIds.LAVENDER_GLAZED_POULTRY,
+						HomesteadItemIds.CAMPFIRE_HERB_ROAST
+				);
 
 		builder(HomesteadTags.Items.SHOP_PASTRIES)
 				.add(HomesteadItemIds.STRAWBERRY_PASTRY);
@@ -54,6 +69,35 @@ public class HomesteadItemTagProvider extends FabricTagsProvider.ItemTagsProvide
 						HomesteadItemIds.HAMSTER_SEED_MIX,
 						HomesteadItemIds.VEGGIE_TREATS,
 						HomesteadItemIds.ARTISAN_PET_TREATS
+				);
+
+		builder(HomesteadTags.Items.SHOP_FISH)
+				.add(
+						ItemIds.COD,
+						ItemIds.SALMON,
+						ItemIds.TROPICAL_FISH,
+						ItemIds.COOKED_COD,
+						ItemIds.COOKED_SALMON,
+						HomesteadItemIds.HERB_BASTED_FISH
+				);
+
+		builder(HomesteadTags.Items.SHOP_HUNTING_GOODS)
+				.add(
+						ItemIds.LEATHER,
+						ItemIds.RABBIT_HIDE,
+						ItemIds.RABBIT_FOOT,
+						ItemIds.FEATHER,
+						ItemIds.BONE,
+						ItemIds.BEEF,
+						ItemIds.COOKED_BEEF,
+						ItemIds.MUTTON,
+						ItemIds.COOKED_MUTTON,
+						ItemIds.RABBIT,
+						ItemIds.COOKED_RABBIT,
+						ItemIds.CHICKEN,
+						ItemIds.COOKED_CHICKEN,
+						ItemIds.PORKCHOP,
+						ItemIds.COOKED_PORKCHOP
 				);
 
 		builder(ItemTags.BEE_FOOD)

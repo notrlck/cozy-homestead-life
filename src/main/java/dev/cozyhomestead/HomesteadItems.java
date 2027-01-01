@@ -103,10 +103,31 @@ public final class HomesteadItems {
 			props -> new CozyMealItem(props, MobEffects.LUCK, 6),
 			mealProperties(2, 0.3f)
 	);
+	public static final CozyMealItem HERB_BASTED_FISH = register(
+			HomesteadItemIds.HERB_BASTED_FISH,
+			props -> new CozyMealItem(props, MobEffects.LUCK, 10),
+			mealProperties(9, 0.85f)
+	);
+	public static final CozyMealItem WOODLAND_HUNTERS_STEW = register(
+			HomesteadItemIds.WOODLAND_HUNTERS_STEW,
+			props -> new CozyMealItem(props, MobEffects.SPEED, 12),
+			mealProperties(11, 0.9f)
+	);
+	public static final CozyMealItem LAVENDER_GLAZED_POULTRY = register(
+			HomesteadItemIds.LAVENDER_GLAZED_POULTRY,
+			props -> new CozyMealItem(props, MobEffects.REGENERATION, 11),
+			mealProperties(10, 0.85f)
+	);
+	public static final CozyMealItem CAMPFIRE_HERB_ROAST = register(
+			HomesteadItemIds.CAMPFIRE_HERB_ROAST,
+			props -> new CozyMealItem(props, MobEffects.RESISTANCE, 12),
+			mealProperties(11, 0.9f)
+	);
 
-	// Shopkeeping
+	// Shopkeeping & Guide
 	public static final Item HOMESTEAD_COIN = register(HomesteadItemIds.HOMESTEAD_COIN, Item::new, new Item.Properties());
 	public static final ShopLedgerItem SHOP_LEDGER = register(HomesteadItemIds.SHOP_LEDGER, ShopLedgerItem::new, new Item.Properties().stacksTo(1));
+	public static final HomesteadGuideItem HOMESTEAD_GUIDE = register(HomesteadItemIds.HOMESTEAD_GUIDE, HomesteadGuideItem::new, new Item.Properties().stacksTo(1));
 
 	private HomesteadItems() {
 	}

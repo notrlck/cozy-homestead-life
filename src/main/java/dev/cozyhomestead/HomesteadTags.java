@@ -27,6 +27,8 @@ public final class HomesteadTags {
 		public static final TagKey<Item> SHOP_MEALS = create("shop_meals");
 		public static final TagKey<Item> SHOP_PASTRIES = create("shop_pastries");
 		public static final TagKey<Item> SHOP_PET_GOODS = create("shop_pet_goods");
+		public static final TagKey<Item> SHOP_FISH = create("shop_fish");
+		public static final TagKey<Item> SHOP_HUNTING_GOODS = create("shop_hunting_goods");
 
 		private Items() {
 		}
