@@ -67,6 +67,40 @@ public class HomesteadRecipeProvider extends FabricRecipeProvider {
 						.unlockedBy(getHasName(Items.FEATHER), has(Items.FEATHER))
 						.save(output);
 
+				shaped(RecipeCategory.TOOLS, HomesteadItems.FEATHER_WAND)
+						.pattern("  F")
+						.pattern(" PS")
+						.pattern("P  ")
+						.define('F', Items.FEATHER)
+						.define('S', Items.STRING)
+						.define('P', Items.STICK)
+						.unlockedBy(getHasName(Items.STRING), has(Items.STRING))
+						.save(output);
+
+				shapeless(RecipeCategory.TOOLS, HomesteadItems.FETCH_BALL)
+						.requires(Items.LEATHER)
+						.requires(Items.STRING)
+						.requires(ItemTags.WOOL)
+						.unlockedBy(getHasName(Items.LEATHER), has(Items.LEATHER))
+						.save(output);
+
+				shaped(RecipeCategory.DECORATIONS, HomesteadBlocks.YARN_BALL)
+						.pattern(" S ")
+						.pattern("SWS")
+						.pattern(" S ")
+						.define('S', Items.STRING)
+						.define('W', ItemTags.WOOL)
+						.unlockedBy(getHasName(Items.STRING), has(Items.STRING))
+						.save(output);
+
+				shaped(RecipeCategory.DECORATIONS, HomesteadBlocks.CATNIP_MOUSE)
+						.pattern("SWH")
+						.define('S', Items.STRING)
+						.define('W', ItemTags.WOOL)
+						.define('H', HomesteadItems.CULINARY_HERBS)
+						.unlockedBy(getHasName(HomesteadItems.CULINARY_HERBS), has(HomesteadItems.CULINARY_HERBS))
+						.save(output);
+
 				shaped(RecipeCategory.TOOLS, HomesteadItems.CAT_HARNESS)
 						.pattern("L L")
 						.pattern(" S ")
@@ -75,6 +109,25 @@ public class HomesteadRecipeProvider extends FabricRecipeProvider {
 						.define('S', Items.STRING)
 						.unlockedBy(getHasName(Items.LEATHER), has(Items.LEATHER))
 						.save(output);
+
+				shaped(RecipeCategory.TOOLS, HomesteadItems.CAT_COLLAR)
+						.pattern("LSL")
+						.pattern(" T ")
+						.define('L', Items.LEATHER)
+						.define('S', Items.STRING)
+						.define('T', Items.IRON_NUGGET)
+						.unlockedBy(getHasName(Items.LEATHER), has(Items.LEATHER))
+						.save(output);
+
+				// Zero-mining surface alternative: fired clay name tag
+				shaped(RecipeCategory.TOOLS, HomesteadItems.CAT_COLLAR)
+						.pattern("LSL")
+						.pattern(" T ")
+						.define('L', Items.LEATHER)
+						.define('S', Items.STRING)
+						.define('T', Items.BRICK)
+						.unlockedBy(getHasName(Items.BRICK), has(Items.BRICK))
+						.save(output, "cozyhomestead:cat_collar_brick");
 
 				shapeless(RecipeCategory.TOOLS, HomesteadItems.PET_JOURNAL)
 						.requires(Items.BOOK)
@@ -134,6 +187,15 @@ public class HomesteadRecipeProvider extends FabricRecipeProvider {
 						.define('S', Items.STICK)
 						.define('P', ItemTags.PLANKS)
 						.unlockedBy(getHasName(Items.STICK), has(Items.STICK))
+						.save(output);
+
+				shaped(RecipeCategory.DECORATIONS, HomesteadBlocks.HAMSTER_TUNNEL, 4)
+						.pattern("GGG")
+						.pattern("P P")
+						.pattern("GGG")
+						.define('G', Items.GLASS_PANE)
+						.define('P', ItemTags.PLANKS)
+						.unlockedBy(getHasName(HomesteadBlocks.HAMSTER_CAGE), has(HomesteadBlocks.HAMSTER_CAGE))
 						.save(output);
 
 				shaped(RecipeCategory.TOOLS, HomesteadItems.CARRY_POUCH)
@@ -208,6 +270,16 @@ public class HomesteadRecipeProvider extends FabricRecipeProvider {
 						.define('S', Items.STICK)
 						.unlockedBy(getHasName(Items.COPPER_INGOT), has(Items.COPPER_INGOT))
 						.save(output, "cozyhomestead:cooking_skillet_copper");
+
+				// Cozy Stove (zero-mining bricks + campfire/coal)
+				shaped(RecipeCategory.DECORATIONS, HomesteadBlocks.COZY_STOVE)
+						.pattern("BBB")
+						.pattern("BCB")
+						.pattern("BBB")
+						.define('B', Items.BRICK)
+						.define('C', Items.CAMPFIRE)
+						.unlockedBy(getHasName(Items.BRICK), has(Items.BRICK))
+						.save(output);
 
 				// Shopkeeping (ore + zero-mining surface & Homestead Coin alternatives)
 				shaped(RecipeCategory.DECORATIONS, HomesteadBlocks.MARKET_STALL)
@@ -287,6 +359,194 @@ public class HomesteadRecipeProvider extends FabricRecipeProvider {
 						.requires(HomesteadItems.HOMESTEAD_COIN)
 						.unlockedBy(getHasName(HomesteadItems.HOMESTEAD_COIN), has(HomesteadItems.HOMESTEAD_COIN))
 						.save(output, "cozyhomestead:shop_ledger_coins");
+
+				// Villager-run shop counters, bathroom fixtures & vet supplies (all zero-mining)
+				shaped(RecipeCategory.DECORATIONS, HomesteadBlocks.STORE_COUNTER)
+						.pattern("WWW")
+						.pattern("PBP")
+						.pattern("PPP")
+						.define('W', ItemTags.WOOL)
+						.define('P', ItemTags.PLANKS)
+						.define('B', Items.BARREL)
+						.unlockedBy(getHasName(Items.BARREL), has(Items.BARREL))
+						.save(output);
+
+				shaped(RecipeCategory.DECORATIONS, HomesteadBlocks.ADOPTION_COUNTER)
+						.pattern("WWW")
+						.pattern("PFP")
+						.pattern("PPP")
+						.define('W', ItemTags.WOOL)
+						.define('P', ItemTags.PLANKS)
+						.define('F', Items.COD)
+						.unlockedBy(getHasName(Items.COD), has(Items.COD))
+						.save(output);
+
+				shaped(RecipeCategory.DECORATIONS, HomesteadBlocks.VET_COUNTER)
+						.pattern("WWW")
+						.pattern("PHP")
+						.pattern("PPP")
+						.define('W', ItemTags.WOOL)
+						.define('P', ItemTags.PLANKS)
+						.define('H', HomesteadItems.CULINARY_HERBS)
+						.unlockedBy(getHasName(HomesteadItems.CULINARY_HERBS), has(HomesteadItems.CULINARY_HERBS))
+						.save(output);
+
+				shaped(RecipeCategory.DECORATIONS, HomesteadBlocks.CAT_WATER_FOUNTAIN)
+						.pattern(" C ")
+						.pattern("CWC")
+						.pattern("CCC")
+						.define('C', Items.CLAY_BALL)
+						.define('W', Items.GLASS)
+						.unlockedBy(getHasName(Items.CLAY_BALL), has(Items.CLAY_BALL))
+						.save(output);
+
+				shaped(RecipeCategory.DECORATIONS, HomesteadBlocks.KITCHEN_SINK)
+						.pattern("B B")
+						.pattern("PBP")
+						.pattern("PPP")
+						.define('B', Items.BRICK)
+						.define('P', ItemTags.PLANKS)
+						.unlockedBy(getHasName(Items.BRICK), has(Items.BRICK))
+						.save(output);
+
+				shaped(RecipeCategory.DECORATIONS, HomesteadBlocks.BATHTUB)
+						.pattern("B B")
+						.pattern("BBB")
+						.define('B', Items.BRICK)
+						.unlockedBy(getHasName(Items.BRICK), has(Items.BRICK))
+						.save(output);
+
+				shaped(RecipeCategory.DECORATIONS, HomesteadBlocks.TOILET)
+						.pattern("  B")
+						.pattern("BBB")
+						.pattern(" B ")
+						.define('B', Items.BRICK)
+						.unlockedBy(getHasName(Items.BRICK), has(Items.BRICK))
+						.save(output);
+
+				// Home furniture & decor (zero-mining)
+				shaped(RecipeCategory.DECORATIONS, HomesteadBlocks.COZY_CHAIR)
+						.pattern("P  ")
+						.pattern("PPP")
+						.pattern("S S")
+						.define('P', ItemTags.PLANKS)
+						.define('S', Items.STICK)
+						.unlockedBy("has_planks", has(ItemTags.PLANKS))
+						.save(output);
+
+				shaped(RecipeCategory.DECORATIONS, HomesteadBlocks.DINING_TABLE)
+						.pattern("PPP")
+						.pattern("S S")
+						.pattern("S S")
+						.define('P', ItemTags.PLANKS)
+						.define('S', Items.STICK)
+						.unlockedBy("has_planks", has(ItemTags.PLANKS))
+						.save(output);
+
+				shaped(RecipeCategory.DECORATIONS, HomesteadBlocks.COZY_SOFA)
+						.pattern("W W")
+						.pattern("WWW")
+						.pattern("S S")
+						.define('W', ItemTags.WOOL)
+						.define('S', Items.STICK)
+						.unlockedBy("has_wool", has(ItemTags.WOOL))
+						.save(output);
+
+				shaped(RecipeCategory.DECORATIONS, HomesteadBlocks.COZY_RUG, 4)
+						.pattern("CCC")
+						.pattern("CFC")
+						.pattern("CCC")
+						.define('C', ItemTags.WOOL_CARPETS)
+						.define('F', HomesteadBlocks.COZY_SUNFLOWER)
+						.unlockedBy("has_carpet", has(ItemTags.WOOL_CARPETS))
+						.save(output);
+
+				shaped(RecipeCategory.DECORATIONS, HomesteadBlocks.COZY_LAMP)
+						.pattern("WWW")
+						.pattern("WTW")
+						.pattern(" S ")
+						.define('W', ItemTags.WOOL)
+						.define('T', Items.TORCH)
+						.define('S', Items.STICK)
+						.unlockedBy("has_wool", has(ItemTags.WOOL))
+						.save(output);
+
+				shaped(RecipeCategory.DECORATIONS, HomesteadBlocks.COZY_BOOKSHELF)
+						.pattern("PPP")
+						.pattern("BBB")
+						.pattern("PPP")
+						.define('P', ItemTags.WOODEN_SLABS)
+						.define('B', Items.BOOK)
+						.unlockedBy(getHasName(Items.BOOK), has(Items.BOOK))
+						.save(output);
+
+				shaped(RecipeCategory.DECORATIONS, HomesteadBlocks.POTTED_PLANT)
+						.pattern("L")
+						.pattern("F")
+						.define('L', ItemTags.SAPLINGS)
+						.define('F', Items.FLOWER_POT)
+						.unlockedBy(getHasName(Items.FLOWER_POT), has(Items.FLOWER_POT))
+						.save(output);
+
+				shaped(RecipeCategory.DECORATIONS, HomesteadBlocks.WINDOW_CURTAINS, 2)
+						.pattern("SSS")
+						.pattern("W W")
+						.pattern("W W")
+						.define('S', Items.STICK)
+						.define('W', ItemTags.WOOL)
+						.unlockedBy("has_wool", has(ItemTags.WOOL))
+						.save(output);
+
+				shaped(RecipeCategory.DECORATIONS, HomesteadBlocks.WALL_CLOCK)
+						.pattern(" P ")
+						.pattern("PSP")
+						.pattern(" P ")
+						.define('P', ItemTags.PLANKS)
+						.define('S', HomesteadBlocks.COZY_SUNFLOWER)
+						.unlockedBy(getHasName(HomesteadBlocks.COZY_SUNFLOWER), has(HomesteadBlocks.COZY_SUNFLOWER))
+						.save(output);
+
+				shaped(RecipeCategory.DECORATIONS, HomesteadBlocks.DOORMAT)
+						.pattern("WWW")
+						.define('W', Items.WHEAT)
+						.unlockedBy(getHasName(Items.WHEAT), has(Items.WHEAT))
+						.save(output);
+
+				shaped(RecipeCategory.DECORATIONS, HomesteadBlocks.PHOTO_FRAME)
+						.pattern("SSS")
+						.pattern("SPS")
+						.pattern("SSS")
+						.define('S', Items.STICK)
+						.define('P', Items.PAPER)
+						.unlockedBy(getHasName(Items.PAPER), has(Items.PAPER))
+						.save(output);
+
+				shaped(RecipeCategory.DECORATIONS, HomesteadBlocks.SEASONAL_WREATH)
+						.pattern(" L ")
+						.pattern("LSL")
+						.pattern(" L ")
+						.define('L', ItemTags.LEAVES)
+						.define('S', Items.STRING)
+						.unlockedBy(getHasName(Items.STRING), has(Items.STRING))
+						.save(output);
+
+				shaped(RecipeCategory.DECORATIONS, HomesteadBlocks.NOTICE_BOARD)
+						.pattern("PPP")
+						.pattern("PAP")
+						.pattern("S S")
+						.define('P', ItemTags.PLANKS)
+						.define('A', Items.PAPER)
+						.define('S', Items.STICK)
+						.unlockedBy(getHasName(Items.PAPER), has(Items.PAPER))
+						.save(output);
+
+				shapeless(RecipeCategory.MISC, HomesteadItems.PET_FIRST_AID_KIT)
+						.requires(Items.PAPER)
+						.requires(Items.STRING)
+						.requires(HomesteadItems.CULINARY_HERBS)
+						.requires(HomesteadItems.DRIED_LAVENDER)
+						.unlockedBy(getHasName(HomesteadItems.CULINARY_HERBS), has(HomesteadItems.CULINARY_HERBS))
+						.save(output);
 
 				shapeless(RecipeCategory.TOOLS, HomesteadItems.HOMESTEAD_GUIDE)
 						.requires(Items.BOOK)

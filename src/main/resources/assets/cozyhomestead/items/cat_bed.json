@@ -1,6 +1,41 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "cozyhomestead:block/cat_bed"
+    "type": "minecraft:select",
+    "property": "minecraft:block_state",
+    "block_state_property": "color",
+    "cases": [
+      {
+        "when": "sage",
+        "model": {
+          "type": "minecraft:model",
+          "model": "cozyhomestead:block/cat_bed_sage"
+        }
+      },
+      {
+        "when": "rose",
+        "model": {
+          "type": "minecraft:model",
+          "model": "cozyhomestead:block/cat_bed_rose"
+        }
+      },
+      {
+        "when": "sky",
+        "model": {
+          "type": "minecraft:model",
+          "model": "cozyhomestead:block/cat_bed_sky"
+        }
+      },
+      {
+        "when": "lavender",
+        "model": {
+          "type": "minecraft:model",
+          "model": "cozyhomestead:block/cat_bed_lavender"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "cozyhomestead:block/cat_bed"
+    }
   }
 }

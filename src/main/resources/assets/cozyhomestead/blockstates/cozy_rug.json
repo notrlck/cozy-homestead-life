@@ -1,0 +1,79 @@
+{
+  "variants": {
+    "color=classic,facing=north": {
+      "model": "cozyhomestead:block/cozy_rug"
+    },
+    "color=classic,facing=east": {
+      "model": "cozyhomestead:block/cozy_rug",
+      "y": 90
+    },
+    "color=classic,facing=south": {
+      "model": "cozyhomestead:block/cozy_rug",
+      "y": 180
+    },
+    "color=classic,facing=west": {
+      "model": "cozyhomestead:block/cozy_rug",
+      "y": 270
+    },
+    "color=sage,facing=north": {
+      "model": "cozyhomestead:block/cozy_rug_sage"
+    },
+    "color=sage,facing=east": {
+      "model": "cozyhomestead:block/cozy_rug_sage",
+      "y": 90
+    },
+    "color=sage,facing=south": {
+      "model": "cozyhomestead:block/cozy_rug_sage",
+      "y": 180
+    },
+    "color=sage,facing=west": {
+      "model": "cozyhomestead:block/cozy_rug_sage",
+      "y": 270
+    },
+    "color=rose,facing=north": {
+      "model": "cozyhomestead:block/cozy_rug_rose"
+    },
+    "color=rose,facing=east": {
+      "model": "cozyhomestead:block/cozy_rug_rose",
+      "y": 90
+    },
+    "color=rose,facing=south": {
+      "model": "cozyhomestead:block/cozy_rug_rose",
+      "y": 180
+    },
+    "color=rose,facing=west": {
+      "model": "cozyhomestead:block/cozy_rug_rose",
+      "y": 270
+    },
+    "color=sky,facing=north": {
+      "model": "cozyhomestead:block/cozy_rug_sky"
+    },
+    "color=sky,facing=east": {
+      "model": "cozyhomestead:block/cozy_rug_sky",
+      "y": 90
+    },
+    "color=sky,facing=south": {
+      "model": "cozyhomestead:block/cozy_rug_sky",
+      "y": 180
+    },
+    "color=sky,facing=west": {
+      "model": "cozyhomestead:block/cozy_rug_sky",
+      "y": 270
+    },
+    "color=lavender,facing=north": {
+      "model": "cozyhomestead:block/cozy_rug_lavender"
+    },
+    "color=lavender,facing=east": {
+      "model": "cozyhomestead:block/cozy_rug_lavender",
+      "y": 90
+    },
+    "color=lavender,facing=south": {
+      "model": "cozyhomestead:block/cozy_rug_lavender",
+      "y": 180
+    },
+    "color=lavender,facing=west": {
+      "model": "cozyhomestead:block/cozy_rug_lavender",
+      "y": 270
+    }
+  }
+}

@@ -11,6 +11,7 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.util.Mth;
 import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -164,7 +165,7 @@ public class MarketStallBlockEntity extends BlockEntity {
 		return amount;
 	}
 
-	public OpenMarketStallPayload toOpenPayload(BlockPos pos) {
+	public OpenMarketStallPayload toOpenPayload(BlockPos pos, DemandCategory featured) {
 		List<String> names = new ArrayList<>(SLOT_COUNT);
 		List<Integer> counts = new ArrayList<>(SLOT_COUNT);
 		List<Integer> prices = new ArrayList<>(SLOT_COUNT);
@@ -174,7 +175,20 @@ public class MarketStallBlockEntity extends BlockEntity {
 			counts.add(stack.getCount());
 			prices.add(slotPrices[i]);
 		}
-		return new OpenMarketStallPayload(pos, open, names, counts, prices, fallbackCoins);
+		return new OpenMarketStallPayload(pos, open, names, counts, prices, fallbackCoins, featured.ordinal());
+	}
+
+	/** Breaking the stall must not lose its stock or drawer coins. */
+	@Override
+	public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+		super.preRemoveSideEffects(pos, state);
+		if (level != null) {
+			for (ItemStack stack : displaySlots) {
+				Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, stack);
+			}
+			displaySlots.clear();
+			CoinPurse.spill(level, pos, withdrawFallbackCoins());
+		}
 	}
 
 	@Override

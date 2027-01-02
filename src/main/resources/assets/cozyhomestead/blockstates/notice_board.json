@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "cozyhomestead:block/notice_board"
+    },
+    "facing=east": {
+      "model": "cozyhomestead:block/notice_board",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "cozyhomestead:block/notice_board",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "cozyhomestead:block/notice_board",
+      "y": 270
+    }
+  }
+}

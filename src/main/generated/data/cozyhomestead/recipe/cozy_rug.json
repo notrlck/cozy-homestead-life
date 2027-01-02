@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "#minecraft:wool_carpets",
+    "F": "cozyhomestead:cozy_sunflower"
+  },
+  "pattern": [
+    "CCC",
+    "CFC",
+    "CCC"
+  ],
+  "result": {
+    "count": 4,
+    "id": "cozyhomestead:cozy_rug"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "parent": "cozyhomestead:cat_care/first_setup",
+  "criteria": {
+    "achieved": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.cozyhomestead.cat_care.first_fetch.description"
+    },
+    "icon": {
+      "id": "cozyhomestead:fetch_ball"
+    },
+    "title": {
+      "translate": "advancement.cozyhomestead.cat_care.first_fetch.title"
+    }
+  },
+  "requirements": [
+    [
+      "achieved"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

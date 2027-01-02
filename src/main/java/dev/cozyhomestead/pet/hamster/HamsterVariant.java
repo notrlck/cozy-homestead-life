@@ -20,6 +20,9 @@ public enum HamsterVariant implements StringRepresentable {
 			HamsterVariant::id
 	);
 
+	/** Price of a hamster at the Pet Store. */
+	public static final int ADOPTION_PRICE = 20;
+
 	private final int id;
 	private final String name;
 	private final int tintColor;
@@ -41,6 +44,10 @@ public enum HamsterVariant implements StringRepresentable {
 	@Override
 	public String getSerializedName() {
 		return name;
+	}
+
+	public String translationKey() {
+		return "hamster_coat.cozyhomestead." + name;
 	}
 
 	public static HamsterVariant byId(int id) {

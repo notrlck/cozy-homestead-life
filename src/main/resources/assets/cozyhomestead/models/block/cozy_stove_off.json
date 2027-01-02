@@ -1,0 +1,6 @@
+{
+  "parent": "cozyhomestead:block/cozy_stove",
+  "textures": {
+    "front": "cozyhomestead:block/cozy_stove_front_off"
+  }
+}

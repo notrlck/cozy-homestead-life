@@ -28,7 +28,7 @@ import org.jetbrains.annotations.Nullable;
  */
 public class HamsterWheelBlock extends Block implements EntityBlock {
 	public static final BooleanProperty SPINNING = BooleanProperty.create("spinning");
-	private static final VoxelShape SHAPE = Block.box(3.0, 0.0, 3.0, 13.0, 11.0, 13.0);
+	private static final VoxelShape SHAPE = Block.box(3.0, 0.0, 1.0, 13.0, 15.5, 15.0);
 
 	public HamsterWheelBlock(Properties properties) {
 		super(properties);

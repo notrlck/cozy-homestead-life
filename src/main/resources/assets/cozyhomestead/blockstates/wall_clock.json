@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "cozyhomestead:block/wall_clock"
+    },
+    "facing=east": {
+      "model": "cozyhomestead:block/wall_clock",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "cozyhomestead:block/wall_clock",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "cozyhomestead:block/wall_clock",
+      "y": 270
+    }
+  }
+}

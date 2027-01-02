@@ -1,0 +1,14 @@
+{
+	"type": "cozyhomestead:skillet_cooking",
+	"ingredients": [
+		"#minecraft:eggs",
+		"cozyhomestead:culinary_herbs",
+		"cozyhomestead:tomato"
+	],
+	"result": {
+		"id": "cozyhomestead:garden_omelette",
+		"count": 1
+	},
+	"cook_time": 100,
+	"artisanal_eligible": true
+}

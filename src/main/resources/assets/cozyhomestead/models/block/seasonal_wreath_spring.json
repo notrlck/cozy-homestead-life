@@ -1,0 +1,7 @@
+{
+  "parent": "cozyhomestead:block/seasonal_wreath",
+  "textures": {
+    "particle": "cozyhomestead:block/seasonal_wreath_spring",
+    "wreath": "cozyhomestead:block/seasonal_wreath_spring"
+  }
+}

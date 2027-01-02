@@ -6,11 +6,9 @@ import dev.cozyhomestead.network.OpenMarketStallPayload;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
@@ -127,10 +125,7 @@ public class MarketStallBlock extends Block implements EntityBlock {
 
 		int coins = stall.withdrawFallbackCoins();
 		if (coins > 0) {
-			ItemStack coinStack = new ItemStack(HomesteadItems.HOMESTEAD_COIN, coins);
-			if (!player.getInventory().add(coinStack)) {
-				player.drop(coinStack, false);
-			}
+			CoinPurse.deposit(player, coins);
 			level.playSound(null, pos, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.BLOCKS, 0.7f, 1.2f);
 			player.sendOverlayMessage(Component.translatable("message.cozyhomestead.market_stall.collected_coins", coins));
 			return InteractionResult.SUCCESS;
@@ -152,24 +147,6 @@ public class MarketStallBlock extends Block implements EntityBlock {
 	}
 
 	private static void openStallScreen(ServerPlayer player, BlockPos pos, MarketStallBlockEntity stall) {
-		ServerPlayNetworking.send(player, stall.toOpenPayload(pos));
-	}
-
-	@Override
-	protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
-		if (level.getBlockEntity(pos) instanceof MarketStallBlockEntity stall) {
-			for (int i = 0; i < MarketStallBlockEntity.SLOT_COUNT; i++) {
-				ItemStack stack = stall.getSlot(i);
-				if (!stack.isEmpty()) {
-					Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, stack);
-				}
-			}
-			int coins = stall.withdrawFallbackCoins();
-			if (coins > 0) {
-				Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
-						new ItemStack(HomesteadItems.HOMESTEAD_COIN, coins));
-			}
-		}
-		super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
+		ServerPlayNetworking.send(player, stall.toOpenPayload(pos, MarketDemand.featured(player.level().getServer())));
 	}
 }

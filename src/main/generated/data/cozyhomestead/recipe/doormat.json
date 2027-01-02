@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "W": "minecraft:wheat"
+  },
+  "pattern": [
+    "WWW"
+  ],
+  "result": {
+    "id": "cozyhomestead:doormat"
+  }
+}

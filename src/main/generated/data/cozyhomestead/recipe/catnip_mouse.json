@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "H": "cozyhomestead:culinary_herbs",
+    "S": "minecraft:string",
+    "W": "#minecraft:wool"
+  },
+  "pattern": [
+    "SWH"
+  ],
+  "result": {
+    "id": "cozyhomestead:catnip_mouse"
+  }
+}

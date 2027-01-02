@@ -8,6 +8,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.PlacementInfo;
 import net.minecraft.world.item.crafting.Recipe;
@@ -21,27 +22,31 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Shapeless 1-to-3 ingredient skillet cooking recipe loaded from {@code data/cozyhomestead/recipe/*.json}.
+ * Shapeless 1-to-3 ingredient cooking recipe loaded from {@code data/cozyhomestead/recipe/*.json}.
+ * Recipes with {@code oven} are baked in the Cozy Stove, all others are made in the skillet.
  */
 public record SkilletRecipe(
 		List<Ingredient> ingredients,
-		ItemStack result,
+		ItemStackTemplate result,
 		int cookTime,
-		boolean artisanalEligible
+		boolean artisanalEligible,
+		boolean oven
 ) implements Recipe<SkilletRecipeInput> {
 
 	public static final MapCodec<SkilletRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
 			Ingredient.CODEC.listOf(1, 3).fieldOf("ingredients").forGetter(SkilletRecipe::ingredients),
-			ItemStack.CODEC.fieldOf("result").forGetter(SkilletRecipe::result),
+			ItemStackTemplate.CODEC.fieldOf("result").forGetter(SkilletRecipe::result),
 			Codec.INT.optionalFieldOf("cook_time", 120).forGetter(SkilletRecipe::cookTime),
-			Codec.BOOL.optionalFieldOf("artisanal_eligible", true).forGetter(SkilletRecipe::artisanalEligible)
+			Codec.BOOL.optionalFieldOf("artisanal_eligible", true).forGetter(SkilletRecipe::artisanalEligible),
+			Codec.BOOL.optionalFieldOf("oven", false).forGetter(SkilletRecipe::oven)
 	).apply(instance, SkilletRecipe::new));
 
 	public static final StreamCodec<RegistryFriendlyByteBuf, SkilletRecipe> STREAM_CODEC = StreamCodec.composite(
 			Ingredient.CONTENTS_STREAM_CODEC.apply(ByteBufCodecs.list()), SkilletRecipe::ingredients,
-			ItemStack.STREAM_CODEC, SkilletRecipe::result,
+			ItemStackTemplate.STREAM_CODEC, SkilletRecipe::result,
 			ByteBufCodecs.VAR_INT, SkilletRecipe::cookTime,
 			ByteBufCodecs.BOOL, SkilletRecipe::artisanalEligible,
+			ByteBufCodecs.BOOL, SkilletRecipe::oven,
 			SkilletRecipe::new
 	);
 
@@ -49,6 +54,9 @@ public record SkilletRecipe(
 
 	@Override
 	public boolean matches(SkilletRecipeInput input, Level level) {
+		if (input.oven() != oven) {
+			return false;
+		}
 		List<ItemStack> present = new ArrayList<>();
 		for (int i = 0; i < input.size(); i++) {
 			ItemStack stack = input.getItem(i);
@@ -78,7 +86,7 @@ public record SkilletRecipe(
 
 	@Override
 	public ItemStack assemble(SkilletRecipeInput input) {
-		return result.copy();
+		return result.create();
 	}
 
 	@Override

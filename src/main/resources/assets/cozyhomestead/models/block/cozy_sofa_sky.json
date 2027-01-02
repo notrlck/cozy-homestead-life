@@ -1,0 +1,7 @@
+{
+  "parent": "cozyhomestead:block/cozy_sofa",
+  "textures": {
+    "particle": "cozyhomestead:block/cozy_cushion_sky",
+    "fab": "cozyhomestead:block/cozy_cushion_sky"
+  }
+}

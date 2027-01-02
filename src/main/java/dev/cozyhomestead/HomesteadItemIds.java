@@ -12,10 +12,17 @@ public final class HomesteadItemIds {
 	public static final ResourceKey<Item> DRY_KIBBLE = create("dry_kibble");
 	public static final ResourceKey<Item> WET_CAT_FOOD = create("wet_cat_food");
 	public static final ResourceKey<Item> CAT_BRUSH = create("cat_brush");
+	public static final ResourceKey<Item> FEATHER_WAND = create("feather_wand");
 	public static final ResourceKey<Item> CAT_HARNESS = create("cat_harness");
+	public static final ResourceKey<Item> FETCH_BALL = create("fetch_ball");
+	public static final ResourceKey<Item> CAT_COLLAR = create("cat_collar");
 	public static final ResourceKey<Item> PET_JOURNAL = create("pet_journal");
 	public static final ResourceKey<Item> LITTER_SCOOP = create("litter_scoop");
 	public static final ResourceKey<Item> CLEAN_LITTER = create("clean_litter");
+	public static final ResourceKey<Item> CAT_COLD_DROPS = create("cat_cold_drops");
+	public static final ResourceKey<Item> CAT_TUMMY_TONIC = create("cat_tummy_tonic");
+	public static final ResourceKey<Item> CAT_VITAMIN_PASTE = create("cat_vitamin_paste");
+	public static final ResourceKey<Item> PET_FIRST_AID_KIT = create("pet_first_aid_kit");
 
 	// Hamster items
 	public static final ResourceKey<Item> HAMSTER_SEED_MIX = create("hamster_seed_mix");
@@ -43,6 +50,13 @@ public final class HomesteadItemIds {
 	public static final ResourceKey<Item> WOODLAND_HUNTERS_STEW = create("woodland_hunters_stew");
 	public static final ResourceKey<Item> LAVENDER_GLAZED_POULTRY = create("lavender_glazed_poultry");
 	public static final ResourceKey<Item> CAMPFIRE_HERB_ROAST = create("campfire_herb_roast");
+
+	public static final ResourceKey<Item> FLUFFY_PANCAKES = create("fluffy_pancakes");
+	public static final ResourceKey<Item> GARDEN_OMELETTE = create("garden_omelette");
+	public static final ResourceKey<Item> BERRY_OATMEAL = create("berry_oatmeal");
+	public static final ResourceKey<Item> HERB_BREAD = create("herb_bread");
+	public static final ResourceKey<Item> LAVENDER_COOKIES = create("lavender_cookies");
+	public static final ResourceKey<Item> STRAWBERRY_PIE = create("strawberry_pie");
 
 	// Shopkeeping & Guide
 	public static final ResourceKey<Item> HOMESTEAD_COIN = create("homestead_coin");

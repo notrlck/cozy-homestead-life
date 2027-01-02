@@ -1,0 +1,41 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:block_state",
+    "block_state_property": "color",
+    "cases": [
+      {
+        "when": "sage",
+        "model": {
+          "type": "minecraft:model",
+          "model": "cozyhomestead:block/cozy_sofa_sage"
+        }
+      },
+      {
+        "when": "rose",
+        "model": {
+          "type": "minecraft:model",
+          "model": "cozyhomestead:block/cozy_sofa_rose"
+        }
+      },
+      {
+        "when": "sky",
+        "model": {
+          "type": "minecraft:model",
+          "model": "cozyhomestead:block/cozy_sofa_sky"
+        }
+      },
+      {
+        "when": "lavender",
+        "model": {
+          "type": "minecraft:model",
+          "model": "cozyhomestead:block/cozy_sofa_lavender"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "cozyhomestead:block/cozy_sofa"
+    }
+  }
+}

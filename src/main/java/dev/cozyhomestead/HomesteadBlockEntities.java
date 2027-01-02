@@ -1,6 +1,9 @@
 package dev.cozyhomestead;
 
+import dev.cozyhomestead.cooking.CozyStoveBlockEntity;
 import dev.cozyhomestead.cooking.SkilletBlockEntity;
+import dev.cozyhomestead.home.PhotoFrameBlockEntity;
+import dev.cozyhomestead.home.WallClockBlockEntity;
 import dev.cozyhomestead.pet.cat.CatBowlBlockEntity;
 import dev.cozyhomestead.pet.cat.LitterBoxBlockEntity;
 import dev.cozyhomestead.pet.hamster.HamsterCageBlockEntity;
@@ -41,6 +44,19 @@ public final class HomesteadBlockEntities {
 	public static final BlockEntityType<RegisterBlockEntity> TIP_REGISTER = register(
 			"tip_register",
 			FabricBlockEntityTypeBuilder.create(RegisterBlockEntity::new, HomesteadBlocks.TIP_REGISTER).build()
+	);
+
+	public static final BlockEntityType<CozyStoveBlockEntity> COZY_STOVE = register(
+			"cozy_stove",
+			FabricBlockEntityTypeBuilder.create(CozyStoveBlockEntity::new, HomesteadBlocks.COZY_STOVE).build()
+	);
+	public static final BlockEntityType<WallClockBlockEntity> WALL_CLOCK = register(
+			"wall_clock",
+			FabricBlockEntityTypeBuilder.create(WallClockBlockEntity::new, HomesteadBlocks.WALL_CLOCK).build()
+	);
+	public static final BlockEntityType<PhotoFrameBlockEntity> PHOTO_FRAME = register(
+			"photo_frame",
+			FabricBlockEntityTypeBuilder.create(PhotoFrameBlockEntity::new, HomesteadBlocks.PHOTO_FRAME).build()
 	);
 
 	private HomesteadBlockEntities() {

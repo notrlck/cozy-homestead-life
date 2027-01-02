@@ -15,7 +15,8 @@ public record OpenMarketStallPayload(
 		List<String> slotNames,
 		List<Integer> slotCounts,
 		List<Integer> slotPrices,
-		int storedCoins
+		int storedCoins,
+		int featured
 ) implements CustomPacketPayload {
 
 	public static final Type<OpenMarketStallPayload> TYPE = new Type<>(HomesteadConstants.id("open_market_stall"));
@@ -27,6 +28,7 @@ public record OpenMarketStallPayload(
 			ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list()), OpenMarketStallPayload::slotCounts,
 			ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list()), OpenMarketStallPayload::slotPrices,
 			ByteBufCodecs.VAR_INT, OpenMarketStallPayload::storedCoins,
+			ByteBufCodecs.VAR_INT, OpenMarketStallPayload::featured,
 			OpenMarketStallPayload::new
 	);
 

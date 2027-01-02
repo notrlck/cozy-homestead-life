@@ -4,6 +4,7 @@ import dev.cozyhomestead.HomesteadAdvancements;
 import dev.cozyhomestead.HomesteadBlockEntities;
 import dev.cozyhomestead.HomesteadItems;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -15,6 +16,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -92,9 +95,15 @@ public class CatBowlBlock extends Block implements EntityBlock {
 			return InteractionResult.CONSUME;
 		}
 
+		if (stack.is(Items.WATER_BUCKET)) {
+			bowl.tryFill(offered);
+		}
+
 		if (!player.getAbilities().instabuild) {
-			if (stack.is(Items.MILK_BUCKET)) {
+			if (stack.is(Items.MILK_BUCKET) || stack.is(Items.WATER_BUCKET)) {
 				player.setItemInHand(hand, new ItemStack(Items.BUCKET));
+			} else if (stack.is(Items.POTION)) {
+				player.setItemInHand(hand, new ItemStack(Items.GLASS_BOTTLE));
 			} else {
 				stack.shrink(1);
 			}
@@ -137,25 +146,36 @@ public class CatBowlBlock extends Block implements EntityBlock {
 		if (stack.is(Items.MILK_BUCKET)) {
 			return FoodType.MILK;
 		}
+		if (stack.is(Items.WATER_BUCKET) || isWaterBottle(stack)) {
+			return FoodType.WATER;
+		}
 		return FoodType.EMPTY;
 	}
 
+	private static boolean isWaterBottle(ItemStack stack) {
+		return stack.is(Items.POTION)
+				&& stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY).is(Potions.WATER);
+	}
+
 	public enum FoodType implements StringRepresentable {
-		EMPTY("empty", 0, 0, 0),
-		DRY_KIBBLE("dry_kibble", 28, 8, 2),
-		WET_FOOD("wet_food", 42, 16, 5),
-		MILK("milk", 20, 14, 4);
+		EMPTY("empty", 0, 0, 0, 0),
+		DRY_KIBBLE("dry_kibble", 28, 8, 2, 0),
+		WET_FOOD("wet_food", 42, 16, 5, 10),
+		MILK("milk", 20, 14, 4, 30),
+		WATER("water", 0, 0, 0, 50);
 
 		private final String name;
 		private final int hungerGain;
 		private final int happinessGain;
 		private final int affectionGain;
+		private final int thirstGain;
 
-		FoodType(String name, int hungerGain, int happinessGain, int affectionGain) {
+		FoodType(String name, int hungerGain, int happinessGain, int affectionGain, int thirstGain) {
 			this.name = name;
 			this.hungerGain = hungerGain;
 			this.happinessGain = happinessGain;
 			this.affectionGain = affectionGain;
+			this.thirstGain = thirstGain;
 		}
 
 		public int hungerGain() {
@@ -168,6 +188,10 @@ public class CatBowlBlock extends Block implements EntityBlock {
 
 		public int affectionGain() {
 			return affectionGain;
+		}
+
+		public int thirstGain() {
+			return thirstGain;
 		}
 
 		@Override

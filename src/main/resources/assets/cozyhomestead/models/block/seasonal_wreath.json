@@ -1,0 +1,73 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "cozyhomestead:block/seasonal_wreath_spring",
+    "wreath": "cozyhomestead:block/seasonal_wreath_spring"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        1,
+        15.1
+      ],
+      "to": [
+        15,
+        15,
+        15.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wreath",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#wreath",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        1,
+        15.6
+      ],
+      "to": [
+        15,
+        15,
+        15.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wreath",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#wreath",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

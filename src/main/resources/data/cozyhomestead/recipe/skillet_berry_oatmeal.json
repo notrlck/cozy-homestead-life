@@ -1,0 +1,18 @@
+{
+	"type": "cozyhomestead:skillet_cooking",
+	"ingredients": [
+		"minecraft:wheat",
+		"minecraft:wheat_seeds",
+		[
+			"cozyhomestead:strawberry",
+			"minecraft:sweet_berries",
+			"minecraft:glow_berries"
+		]
+	],
+	"result": {
+		"id": "cozyhomestead:berry_oatmeal",
+		"count": 1
+	},
+	"cook_time": 100,
+	"artisanal_eligible": true
+}

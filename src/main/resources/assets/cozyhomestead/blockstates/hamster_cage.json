@@ -1,25 +1,17 @@
 {
-  "multipart": [
-    {
-      "apply": {
-        "model": "cozyhomestead:block/hamster_cage"
-      }
-    },
-    {
-      "when": {
-        "has_bedding": "true"
-      },
-      "apply": {
-        "model": "cozyhomestead:block/hamster_cage_bedding"
-      }
-    },
-    {
-      "when": {
-        "occupied": "true"
-      },
-      "apply": {
-        "model": "cozyhomestead:block/hamster_cage_occupant"
-      }
-    }
-  ]
+	"multipart": [
+		{
+			"apply": {
+				"model": "cozyhomestead:block/hamster_cage"
+			}
+		},
+		{
+			"when": {
+				"has_bedding": "true"
+			},
+			"apply": {
+				"model": "cozyhomestead:block/hamster_cage_bedding"
+			}
+		}
+	]
 }

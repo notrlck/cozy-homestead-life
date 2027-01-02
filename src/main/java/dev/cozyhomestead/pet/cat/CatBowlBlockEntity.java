@@ -28,6 +28,14 @@ public class CatBowlBlockEntity extends BlockEntity {
 		return servings <= 0 || foodType == CatBowlBlock.FoodType.EMPTY;
 	}
 
+	public boolean hasFood() {
+		return !isEmpty() && foodType != CatBowlBlock.FoodType.WATER;
+	}
+
+	public boolean hasWater() {
+		return !isEmpty() && foodType == CatBowlBlock.FoodType.WATER;
+	}
+
 	public int getServings() {
 		return servings;
 	}

@@ -1,0 +1,25 @@
+{
+  "textures": {
+    "particle": "cozyhomestead:block/cat_bowl_water",
+    "fill": "cozyhomestead:block/cat_bowl_water"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        1,
+        5
+      ],
+      "to": [
+        11,
+        2.3,
+        11
+      ],
+      "faces": {
+        "up": {
+          "texture": "#fill"
+        }
+      }
+    }
+  ]
+}

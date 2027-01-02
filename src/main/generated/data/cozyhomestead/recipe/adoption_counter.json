@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "F": "minecraft:cod",
+    "P": "#minecraft:planks",
+    "W": "#minecraft:wool"
+  },
+  "pattern": [
+    "WWW",
+    "PFP",
+    "PPP"
+  ],
+  "result": {
+    "id": "cozyhomestead:adoption_counter"
+  }
+}

@@ -10,7 +10,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -194,18 +193,7 @@ public class SkilletBlock extends Block implements EntityBlock {
 		}
 
 		if (skillet.hasFinishedDish()) {
-			ItemStack dish = skillet.takeOutput();
-			if (!player.getInventory().add(dish)) {
-				player.drop(dish, false);
-			}
-			FoodQuality quality = CozyMealItem.getQuality(dish);
-			level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.6f, 1.1f);
-			player.sendOverlayMessage(Component.translatable(
-					"message.cozyhomestead.skillet.collected",
-					dish.getHoverName(),
-					quality.displayBadge()
-			));
-			awardKitchenAdvancements(player, quality);
+			serve(level, pos, player, skillet);
 			return InteractionResult.SUCCESS;
 		}
 
@@ -235,18 +223,7 @@ public class SkilletBlock extends Block implements EntityBlock {
 		}
 
 		if (skillet.hasFinishedDish()) {
-			ItemStack dish = skillet.takeOutput();
-			if (!player.getInventory().add(dish)) {
-				player.drop(dish, false);
-			}
-			FoodQuality quality = CozyMealItem.getQuality(dish);
-			level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.6f, 1.1f);
-			player.sendOverlayMessage(Component.translatable(
-					"message.cozyhomestead.skillet.collected",
-					dish.getHoverName(),
-					quality.displayBadge()
-			));
-			awardKitchenAdvancements(player, quality);
+			serve(level, pos, player, skillet);
 			return InteractionResult.SUCCESS;
 		}
 
@@ -269,6 +246,22 @@ public class SkilletBlock extends Block implements EntityBlock {
 		return InteractionResult.SUCCESS;
 	}
 
+	/** Hands the finished dish to the player. */
+	static void serve(Level level, BlockPos pos, Player player, SkilletBlockEntity skillet) {
+		ItemStack dish = skillet.takeOutput();
+		if (!player.getInventory().add(dish)) {
+			player.drop(dish, false);
+		}
+		FoodQuality quality = CozyMealItem.getQuality(dish);
+		level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.6f, 1.1f);
+		player.sendOverlayMessage(Component.translatable(
+				"message.cozyhomestead.skillet.collected",
+				dish.getHoverName(),
+				quality.displayBadge()
+		));
+		awardKitchenAdvancements(player, quality);
+	}
+
 	private static void awardKitchenAdvancements(Player player, FoodQuality quality) {
 		if (!(player instanceof ServerPlayer serverPlayer)) {
 			return;
@@ -280,17 +273,5 @@ public class SkilletBlock extends Block implements EntityBlock {
 		if (quality == FoodQuality.ARTISANAL) {
 			HomesteadAdvancements.grant(serverPlayer, HomesteadAdvancements.KITCHEN_ARTISANAL_DISH);
 		}
-	}
-
-	@Override
-	protected void affectNeighborsAfterRemoval(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, boolean movedByPiston) {
-		if (level.getBlockEntity(pos) instanceof SkilletBlockEntity skillet) {
-			for (ItemStack stack : skillet.drainAllItems()) {
-				if (!stack.isEmpty()) {
-					Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, stack);
-				}
-			}
-		}
-		super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
 	}
 }

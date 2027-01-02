@@ -44,6 +44,15 @@ public class RegisterBlockEntity extends BlockEntity {
 		return out;
 	}
 
+	/** Breaking the register must not lose the coins inside. */
+	@Override
+	public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+		super.preRemoveSideEffects(pos, state);
+		if (level != null) {
+			CoinPurse.spill(level, pos, withdrawAll());
+		}
+	}
+
 	@Override
 	protected void saveAdditional(ValueOutput output) {
 		super.saveAdditional(output);

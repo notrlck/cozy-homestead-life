@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "minecraft:clay_ball",
+    "W": "minecraft:glass"
+  },
+  "pattern": [
+    " C ",
+    "CWC",
+    "CCC"
+  ],
+  "result": {
+    "id": "cozyhomestead:cat_water_fountain"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "cozyhomestead:item/berry_oatmeal",
+    "layer1": "cozyhomestead:item/quality_badge_artisanal"
+  }
+}

@@ -5,7 +5,7 @@ import net.minecraft.world.item.crafting.RecipeInput;
 
 import java.util.List;
 
-public record SkilletRecipeInput(List<ItemStack> items) implements RecipeInput {
+public record SkilletRecipeInput(List<ItemStack> items, boolean oven) implements RecipeInput {
 	@Override
 	public ItemStack getItem(int index) {
 		if (index < 0 || index >= items.size()) {

@@ -1,12 +1,13 @@
 package dev.cozyhomestead.shop;
 
 import dev.cozyhomestead.HomesteadItems;
+import dev.cozyhomestead.network.OpenRegisterPayload;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -63,10 +64,7 @@ public class RegisterBlock extends Block implements EntityBlock {
 				if (!player.getAbilities().instabuild) {
 					stack.shrink(1);
 				}
-				ItemStack coins = new ItemStack(HomesteadItems.HOMESTEAD_COIN, ShopEconomy.COINS_PER_EMERALD);
-				if (!player.getInventory().add(coins)) {
-					player.drop(coins, false);
-				}
+				CoinPurse.deposit(player, ShopEconomy.COINS_PER_EMERALD);
 				level.playSound(null, pos, SoundEvents.VILLAGER_TRADE, SoundSource.BLOCKS, 0.8f, 1.1f);
 				player.sendOverlayMessage(Component.translatable(
 						"message.cozyhomestead.register.emerald_to_coins",
@@ -110,38 +108,13 @@ public class RegisterBlock extends Block implements EntityBlock {
 		if (!level.isClientSide() && level.getBlockEntity(pos) instanceof RegisterBlockEntity register) {
 			int withdrawn = register.withdrawAll();
 			if (withdrawn > 0) {
-				int remaining = withdrawn;
-				while (remaining > 0) {
-					int batch = Math.min(64, remaining);
-					ItemStack coins = new ItemStack(HomesteadItems.HOMESTEAD_COIN, batch);
-					if (!player.getInventory().add(coins)) {
-						player.drop(coins, false);
-					}
-					remaining -= batch;
-				}
+				CoinPurse.deposit(player, withdrawn);
 				level.playSound(null, pos, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.BLOCKS, 0.8f, 1.15f);
-				player.sendOverlayMessage(Component.translatable("message.cozyhomestead.register.withdrawn", withdrawn));
-			} else {
-				player.sendOverlayMessage(Component.translatable(
-						"message.cozyhomestead.register.empty",
-						register.getTipsCollected()
-				));
+			}
+			if (player instanceof ServerPlayer serverPlayer) {
+				ServerPlayNetworking.send(serverPlayer, new OpenRegisterPayload(withdrawn, register.getTipsCollected()));
 			}
 		}
 		return InteractionResult.SUCCESS;
-	}
-
-	@Override
-	protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
-		if (level.getBlockEntity(pos) instanceof RegisterBlockEntity register) {
-			int coins = register.withdrawAll();
-			while (coins > 0) {
-				int batch = Math.min(64, coins);
-				Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
-						new ItemStack(HomesteadItems.HOMESTEAD_COIN, batch));
-				coins -= batch;
-			}
-		}
-		super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
 	}
 }

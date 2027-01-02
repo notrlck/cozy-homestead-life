@@ -1,0 +1,14 @@
+{
+	"type": "cozyhomestead:skillet_cooking",
+	"ingredients": [
+		"#minecraft:eggs",
+		"minecraft:wheat",
+		"cozyhomestead:strawberry"
+	],
+	"result": {
+		"id": "cozyhomestead:fluffy_pancakes",
+		"count": 2
+	},
+	"cook_time": 100,
+	"artisanal_eligible": true
+}

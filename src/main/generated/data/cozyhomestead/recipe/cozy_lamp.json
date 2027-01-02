@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "S": "minecraft:stick",
+    "T": "minecraft:torch",
+    "W": "#minecraft:wool"
+  },
+  "pattern": [
+    "WWW",
+    "WTW",
+    " S "
+  ],
+  "result": {
+    "id": "cozyhomestead:cozy_lamp"
+  }
+}

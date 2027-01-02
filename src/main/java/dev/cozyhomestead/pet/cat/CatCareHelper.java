@@ -5,11 +5,15 @@ import dev.cozyhomestead.HomesteadAttachments;
 import dev.cozyhomestead.HomesteadItems;
 import dev.cozyhomestead.cooking.CozyMealItem;
 import dev.cozyhomestead.cooking.FoodQuality;
+import dev.cozyhomestead.pet.PetBonds;
+import dev.cozyhomestead.season.Season;
+import dev.cozyhomestead.season.Seasons;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -19,14 +23,16 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 
 public final class CatCareHelper {
-	private static final int CARE_DECAY_INTERVAL = 600;
+	public static final int CARE_DECAY_INTERVAL = 600;
 	private static final int WALK_REWARD_INTERVAL = 100;
 	private static final int WALK_SESSION_CAP = 400;
 	private static final int WALK_COOLDOWN_TICKS = 2400;
+	private static final int BREED_RECORD_INTERVAL = 200;
 
 	private CatCareHelper() {
 	}
@@ -39,28 +45,47 @@ public final class CatCareHelper {
 		cat.setAttached(HomesteadAttachments.CAT_CARE, state);
 	}
 
+	/** Cats get thirsty half again as fast in summer. */
+	private static int thirstLoss(Cat cat) {
+		boolean extra = cat.tickCount % (CARE_DECAY_INTERVAL * 2) == 0 && Seasons.is(cat.level(), Season.SUMMER);
+		return extra ? -2 : -1;
+	}
+
 	public static void tickCatCare(Cat cat) {
 		if (!(cat.level() instanceof ServerLevel serverLevel) || !cat.isAlive()) {
 			return;
 		}
 
+		PetBonds.tick(cat);
 		CatCareState state = getState(cat);
 		boolean changed = false;
 
 		// Periodic realistic needs decay
 		if (cat.tickCount > 0 && cat.tickCount % CARE_DECAY_INTERVAL == 0) {
-			int hungerDelta = -1;
-			int cleanlinessDelta = -1;
-			int happinessDelta = (state.hunger() < 35 || state.cleanliness() < 35) ? -2 : -1;
-			state = new CatCareState(
-					state.hunger() + hungerDelta,
-					state.happiness() + happinessDelta,
-					state.cleanliness() + cleanlinessDelta,
-					state.affection(),
-					state.walkCooldown(),
-					state.walkTicks()
-			);
+			boolean unhappy = state.hunger() < 35 || state.cleanliness() < 35 || state.thirst() < 35 || state.isSick();
+			// Kittens have small tummies and get hungry half as fast
+			int appetite = cat.isBaby() && cat.tickCount % (CARE_DECAY_INTERVAL * 2) != 0 ? 0 : -1;
+			state = state.adjust(appetite, unhappy ? -2 : -1, -1, 0).adjustWater(thirstLoss(cat), -2);
+			if (cat.isTame()) {
+				if (state.bladder() == 0) {
+					// No litter box in reach: a small, recoverable accident instead of a lasting penalty
+					state = state.adjust(0, -5, -15, 0).adjustWater(0, CatCareState.MAX_STAT);
+				}
+				CatAilment ailment = CatHealth.rollAilment(cat, serverLevel, state);
+				if (ailment != state.ailment()) {
+					state = state.withAilment(ailment);
+					CatHealth.announce(cat, ailment);
+				}
+				CatGifts.tryBringGift(cat, serverLevel, state);
+			}
 			changed = true;
+		}
+
+		CatHealth.tickSymptoms(cat, serverLevel, state.ailment());
+		CatBreeding.tickGrowth(cat, state);
+		CatCollars.tick(cat);
+		if (cat.tickCount % BREED_RECORD_INTERVAL == 0 && cat.getOwner() instanceof ServerPlayer owner) {
+			CatBreeds.collect(owner, cat);
 		}
 
 		// Tick down walk cooldown
@@ -75,11 +100,7 @@ public final class CatCareHelper {
 			if (horizontalSpeedSq > 0.0015) {
 				int nextWalkTicks = state.walkTicks() + 1;
 				if (nextWalkTicks % WALK_REWARD_INTERVAL == 0) {
-					state = new CatCareState(
-							state.hunger(),
-							state.happiness() + 6,
-							state.cleanliness(),
-							state.affection() + 4,
+					state = state.adjust(0, 6, 0, 4).withWalkProgress(
 							nextWalkTicks >= WALK_SESSION_CAP ? WALK_COOLDOWN_TICKS : 0,
 							nextWalkTicks >= WALK_SESSION_CAP ? 0 : nextWalkTicks
 					);
@@ -118,14 +139,9 @@ public final class CatCareHelper {
 			return;
 		}
 		CatCareState state = getState(cat);
-		setState(cat, new CatCareState(
-				state.hunger() + foodType.hungerGain(),
-				state.happiness() + foodType.happinessGain(),
-				state.cleanliness(),
-				state.affection() + foodType.affectionGain(),
-				state.walkCooldown(),
-				state.walkTicks()
-		));
+		setState(cat, state
+				.adjust(foodType.hungerGain(), foodType.happinessGain(), 0, foodType.affectionGain())
+				.adjustWater(foodType.thirstGain(), -8));
 		cat.heal(2.0f);
 		cat.playSound(SoundEvents.CAT_SOUNDS.get(CatSoundVariants.SoundSet.CLASSIC).adultSounds().eatSound().value(), 0.7f, 1.0f);
 		if (cat.level() instanceof ServerLevel serverLevel) {
@@ -133,29 +149,22 @@ public final class CatCareHelper {
 		}
 	}
 
+	public static void onDrank(Cat cat) {
+		setState(cat, getState(cat).adjust(0, 4, 0, 0).adjustWater(50, -12));
+		cat.playSound(SoundEvents.GENERIC_DRINK.value(), 0.5f, 1.5f);
+		if (cat.level() instanceof ServerLevel serverLevel) {
+			serverLevel.sendParticles(ParticleTypes.SPLASH, cat.getX(), cat.getY() + 0.4, cat.getZ(), 8, 0.2, 0.1, 0.2, 0.02);
+		}
+	}
+
 	public static void onUsedLitterBox(Cat cat) {
 		CatCareState state = getState(cat);
-		setState(cat, new CatCareState(
-				state.hunger(),
-				state.happiness() + 8,
-				state.cleanliness() + 35,
-				state.affection() + 1,
-				state.walkCooldown(),
-				state.walkTicks()
-		));
+		setState(cat, state.adjust(0, 8, 35, 1).adjustWater(0, CatCareState.MAX_STAT));
 		cat.playSound(SoundEvents.SAND_STEP, 0.6f, 1.2f);
 	}
 
-	public static void onUsedFurniture(Cat cat, boolean scratchingPost) {
-		CatCareState state = getState(cat);
-		setState(cat, new CatCareState(
-				state.hunger(),
-				state.happiness() + (scratchingPost ? 18 : 22),
-				state.cleanliness() + (scratchingPost ? 4 : 0),
-				state.affection() + 3,
-				state.walkCooldown(),
-				state.walkTicks()
-		));
+	public static void onUsedFurniture(Cat cat, CatFurnitureBlock.Kind kind) {
+		setState(cat, getState(cat).adjust(0, kind.happiness(), kind.cleanliness(), 3));
 		cat.playSound(SoundEvents.CAT_SOUNDS.get(CatSoundVariants.SoundSet.CLASSIC).adultSounds().purrSound().value(), 0.8f, 1.0f);
 		if (cat.level() instanceof ServerLevel serverLevel) {
 			serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER, cat.getX(), cat.getY() + 0.5, cat.getZ(), 4, 0.25, 0.2, 0.25, 0.02);
@@ -169,9 +178,39 @@ public final class CatCareHelper {
 	}
 
 	/**
+	 * Single entry point for items used directly on a cat: care tools, medicine, stray rescue feeding, then fresh fish.
+	 * It runs before {@code Cat#mobInteract}, which would otherwise spend every click by the owner on sit/stand.
+	 */
+	public static InteractionResult interact(Cat cat, Player player, InteractionHand hand) {
+		ItemStack stack = player.getItemInHand(hand);
+		if (stack.is(HomesteadItems.CAT_BRUSH) || stack.is(HomesteadItems.CAT_HARNESS)
+				|| stack.is(HomesteadItems.PET_JOURNAL) || stack.is(HomesteadItems.FEATHER_WAND)
+				|| stack.is(HomesteadItems.CAT_COLLAR)) {
+			return stack.interactLivingEntity(player, cat, hand);
+		}
+		if (stack.getItem() instanceof CatMedicineItem medicine) {
+			return medicine.treat(cat, player, stack);
+		}
+		InteractionResult strayResult = CatStrays.tryFeed(cat, player, stack);
+		if (strayResult != InteractionResult.PASS) {
+			return strayResult;
+		}
+		InteractionResult collarResult = CatCollars.tryTakeOff(cat, player, stack);
+		if (collarResult != InteractionResult.PASS) {
+			return collarResult;
+		}
+		InteractionResult treatResult = CatTricks.tryTreat(cat, player, stack);
+		if (treatResult != InteractionResult.PASS) {
+			return treatResult;
+		}
+		InteractionResult breedingResult = CatBreeding.tryRefuse(cat, player, stack);
+		return breedingResult != InteractionResult.PASS ? breedingResult : tryFeedFreshCookedFish(cat, player, stack);
+	}
+
+	/**
 	 * Lightweight Cat Care bonus when hand-feeding a tamed cat fresh cooked fish or Herb-Basted Fish.
 	 */
-	public static InteractionResult tryFeedFreshCookedFish(Cat cat, Player player, ItemStack stack) {
+	private static InteractionResult tryFeedFreshCookedFish(Cat cat, Player player, ItemStack stack) {
 		if (!cat.isTame() || !isFreshCookedFish(stack)) {
 			return InteractionResult.PASS;
 		}
@@ -198,14 +237,7 @@ public final class CatCareHelper {
 		}
 
 		CatCareState state = getState(cat);
-		CatCareState updated = new CatCareState(
-				state.hunger() + hungerBonus,
-				state.happiness() + happinessBonus,
-				state.cleanliness(),
-				state.affection() + affectionBonus,
-				state.walkCooldown(),
-				state.walkTicks()
-		);
+		CatCareState updated = state.adjust(hungerBonus, happinessBonus, 0, affectionBonus);
 		setState(cat, updated);
 		cat.heal(4.0f);
 		if (!player.getAbilities().instabuild) {
@@ -231,16 +263,31 @@ public final class CatCareHelper {
 		return InteractionResult.SUCCESS;
 	}
 
+	public static void onPlayedWithWand(Cat cat, Player player) {
+		CatCareState updated = getState(cat).adjust(0, 16, 0, 4);
+		setState(cat, updated);
+		if (!cat.isOrderedToSit()) {
+			pounce(cat, player.position());
+		}
+		cat.playSound(SoundEvents.CAT_SOUNDS.get(CatSoundVariants.SoundSet.CLASSIC).adultSounds().ambientSound().value(), 0.8f, 1.25f);
+		if (cat.level() instanceof ServerLevel serverLevel) {
+			serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER, cat.getX(), cat.getY() + 0.6, cat.getZ(), 5, 0.3, 0.2, 0.3, 0.02);
+		}
+		player.sendOverlayMessage(Component.translatable(
+				"message.cozyhomestead.cat.played", cat.getDisplayName(), updated.happiness(), updated.affection()));
+	}
+
+	/** A small hop towards something fun. */
+	static void pounce(Cat cat, Vec3 target) {
+		if (cat.onGround()) {
+			Vec3 direction = target.subtract(cat.position()).multiply(1.0, 0.0, 1.0).normalize().scale(0.18);
+			cat.setDeltaMovement(direction.x, 0.32, direction.z);
+		}
+	}
+
 	public static void onBrushed(Cat cat, Player player) {
 		CatCareState state = getState(cat);
-		CatCareState updated = new CatCareState(
-				state.hunger(),
-				state.happiness() + 14,
-				state.cleanliness() + 20,
-				state.affection() + 7,
-				state.walkCooldown(),
-				state.walkTicks()
-		);
+		CatCareState updated = state.adjust(0, 14, 20, 7);
 		setState(cat, updated);
 		cat.playSound(SoundEvents.CAT_SOUNDS.get(CatSoundVariants.SoundSet.CLASSIC).adultSounds().purrSound().value(), 0.9f, 1.05f);
 		if (cat.level() instanceof ServerLevel serverLevel) {

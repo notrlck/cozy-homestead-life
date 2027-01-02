@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "G": "minecraft:glass_pane",
+    "P": "#minecraft:planks"
+  },
+  "pattern": [
+    "GGG",
+    "P P",
+    "GGG"
+  ],
+  "result": {
+    "count": 4,
+    "id": "cozyhomestead:hamster_tunnel"
+  }
+}

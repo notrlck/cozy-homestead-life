@@ -1,0 +1,154 @@
+{
+  "variants": {
+    "color=classic,facing=north,open=true": {
+      "model": "cozyhomestead:block/window_curtains"
+    },
+    "color=classic,facing=east,open=true": {
+      "model": "cozyhomestead:block/window_curtains",
+      "y": 90
+    },
+    "color=classic,facing=south,open=true": {
+      "model": "cozyhomestead:block/window_curtains",
+      "y": 180
+    },
+    "color=classic,facing=west,open=true": {
+      "model": "cozyhomestead:block/window_curtains",
+      "y": 270
+    },
+    "color=classic,facing=north,open=false": {
+      "model": "cozyhomestead:block/window_curtains_closed"
+    },
+    "color=classic,facing=east,open=false": {
+      "model": "cozyhomestead:block/window_curtains_closed",
+      "y": 90
+    },
+    "color=classic,facing=south,open=false": {
+      "model": "cozyhomestead:block/window_curtains_closed",
+      "y": 180
+    },
+    "color=classic,facing=west,open=false": {
+      "model": "cozyhomestead:block/window_curtains_closed",
+      "y": 270
+    },
+    "color=sage,facing=north,open=true": {
+      "model": "cozyhomestead:block/window_curtains_sage"
+    },
+    "color=sage,facing=east,open=true": {
+      "model": "cozyhomestead:block/window_curtains_sage",
+      "y": 90
+    },
+    "color=sage,facing=south,open=true": {
+      "model": "cozyhomestead:block/window_curtains_sage",
+      "y": 180
+    },
+    "color=sage,facing=west,open=true": {
+      "model": "cozyhomestead:block/window_curtains_sage",
+      "y": 270
+    },
+    "color=sage,facing=north,open=false": {
+      "model": "cozyhomestead:block/window_curtains_closed_sage"
+    },
+    "color=sage,facing=east,open=false": {
+      "model": "cozyhomestead:block/window_curtains_closed_sage",
+      "y": 90
+    },
+    "color=sage,facing=south,open=false": {
+      "model": "cozyhomestead:block/window_curtains_closed_sage",
+      "y": 180
+    },
+    "color=sage,facing=west,open=false": {
+      "model": "cozyhomestead:block/window_curtains_closed_sage",
+      "y": 270
+    },
+    "color=rose,facing=north,open=true": {
+      "model": "cozyhomestead:block/window_curtains_rose"
+    },
+    "color=rose,facing=east,open=true": {
+      "model": "cozyhomestead:block/window_curtains_rose",
+      "y": 90
+    },
+    "color=rose,facing=south,open=true": {
+      "model": "cozyhomestead:block/window_curtains_rose",
+      "y": 180
+    },
+    "color=rose,facing=west,open=true": {
+      "model": "cozyhomestead:block/window_curtains_rose",
+      "y": 270
+    },
+    "color=rose,facing=north,open=false": {
+      "model": "cozyhomestead:block/window_curtains_closed_rose"
+    },
+    "color=rose,facing=east,open=false": {
+      "model": "cozyhomestead:block/window_curtains_closed_rose",
+      "y": 90
+    },
+    "color=rose,facing=south,open=false": {
+      "model": "cozyhomestead:block/window_curtains_closed_rose",
+      "y": 180
+    },
+    "color=rose,facing=west,open=false": {
+      "model": "cozyhomestead:block/window_curtains_closed_rose",
+      "y": 270
+    },
+    "color=sky,facing=north,open=true": {
+      "model": "cozyhomestead:block/window_curtains_sky"
+    },
+    "color=sky,facing=east,open=true": {
+      "model": "cozyhomestead:block/window_curtains_sky",
+      "y": 90
+    },
+    "color=sky,facing=south,open=true": {
+      "model": "cozyhomestead:block/window_curtains_sky",
+      "y": 180
+    },
+    "color=sky,facing=west,open=true": {
+      "model": "cozyhomestead:block/window_curtains_sky",
+      "y": 270
+    },
+    "color=sky,facing=north,open=false": {
+      "model": "cozyhomestead:block/window_curtains_closed_sky"
+    },
+    "color=sky,facing=east,open=false": {
+      "model": "cozyhomestead:block/window_curtains_closed_sky",
+      "y": 90
+    },
+    "color=sky,facing=south,open=false": {
+      "model": "cozyhomestead:block/window_curtains_closed_sky",
+      "y": 180
+    },
+    "color=sky,facing=west,open=false": {
+      "model": "cozyhomestead:block/window_curtains_closed_sky",
+      "y": 270
+    },
+    "color=lavender,facing=north,open=true": {
+      "model": "cozyhomestead:block/window_curtains_lavender"
+    },
+    "color=lavender,facing=east,open=true": {
+      "model": "cozyhomestead:block/window_curtains_lavender",
+      "y": 90
+    },
+    "color=lavender,facing=south,open=true": {
+      "model": "cozyhomestead:block/window_curtains_lavender",
+      "y": 180
+    },
+    "color=lavender,facing=west,open=true": {
+      "model": "cozyhomestead:block/window_curtains_lavender",
+      "y": 270
+    },
+    "color=lavender,facing=north,open=false": {
+      "model": "cozyhomestead:block/window_curtains_closed_lavender"
+    },
+    "color=lavender,facing=east,open=false": {
+      "model": "cozyhomestead:block/window_curtains_closed_lavender",
+      "y": 90
+    },
+    "color=lavender,facing=south,open=false": {
+      "model": "cozyhomestead:block/window_curtains_closed_lavender",
+      "y": 180
+    },
+    "color=lavender,facing=west,open=false": {
+      "model": "cozyhomestead:block/window_curtains_closed_lavender",
+      "y": 270
+    }
+  }
+}

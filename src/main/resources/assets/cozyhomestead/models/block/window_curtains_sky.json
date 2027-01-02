@@ -1,0 +1,7 @@
+{
+  "parent": "cozyhomestead:block/window_curtains",
+  "textures": {
+    "particle": "cozyhomestead:block/window_curtains_sky",
+    "cloth": "cozyhomestead:block/window_curtains_sky"
+  }
+}

@@ -1,0 +1,21 @@
+{
+	"schemaVersion": 1,
+	"id": "cozyhomestead-gametest",
+	"version": "1.0.0",
+	"name": "Cozy Homestead Life Game Tests",
+	"description": "In-game tests. Development only, not part of the release JAR.",
+	"license": "LGPL-3.0-only",
+	"environment": "client",
+	"entrypoints": {
+		"fabric-client-gametest": [
+			"dev.cozyhomestead.gametest.GameTestRunner"
+		]
+	},
+	"mixins": [
+		"cozyhomestead-gametest.mixins.json"
+	],
+	"depends": {
+		"cozyhomestead": "*",
+		"fabric-api": "*"
+	}
+}

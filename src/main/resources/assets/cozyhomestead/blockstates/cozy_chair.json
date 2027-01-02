@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "cozyhomestead:block/cozy_chair"
+    },
+    "facing=east": {
+      "model": "cozyhomestead:block/cozy_chair",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "cozyhomestead:block/cozy_chair",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "cozyhomestead:block/cozy_chair",
+      "y": 270
+    }
+  }
+}

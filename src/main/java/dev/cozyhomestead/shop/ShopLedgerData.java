@@ -39,6 +39,10 @@ public record ShopLedgerData(
 			ShopLedgerData::new
 	);
 
+	public StallTier tier() {
+		return StallTier.forSales(totalItemsSold);
+	}
+
 	public ShopLedgerData recordSale(int quantity, int coins, String itemName) {
 		return new ShopLedgerData(
 				itemsSoldToday + quantity,

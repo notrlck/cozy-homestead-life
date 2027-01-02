@@ -28,17 +28,28 @@ public final class HomesteadCreativeTab {
 						output.accept(HomesteadBlocks.LITTER_BOX);
 						output.accept(HomesteadBlocks.CAT_SCRATCHING_POST);
 						output.accept(HomesteadBlocks.CAT_BED);
+						output.accept(HomesteadBlocks.CAT_WATER_FOUNTAIN);
+						output.accept(HomesteadBlocks.YARN_BALL);
+						output.accept(HomesteadBlocks.CATNIP_MOUSE);
 						output.accept(HomesteadItems.DRY_KIBBLE);
 						output.accept(HomesteadItems.WET_CAT_FOOD);
 						output.accept(HomesteadItems.CAT_BRUSH);
+						output.accept(HomesteadItems.FEATHER_WAND);
 						output.accept(HomesteadItems.CAT_HARNESS);
+						output.accept(HomesteadItems.CAT_COLLAR);
+						output.accept(HomesteadItems.FETCH_BALL);
 						output.accept(HomesteadItems.PET_JOURNAL);
 						output.accept(HomesteadItems.LITTER_SCOOP);
 						output.accept(HomesteadItems.CLEAN_LITTER);
+						output.accept(HomesteadItems.CAT_COLD_DROPS);
+						output.accept(HomesteadItems.CAT_TUMMY_TONIC);
+						output.accept(HomesteadItems.CAT_VITAMIN_PASTE);
+						output.accept(HomesteadItems.PET_FIRST_AID_KIT);
 
 						// Hamsters
 						output.accept(HomesteadBlocks.HAMSTER_CAGE);
 						output.accept(HomesteadBlocks.HAMSTER_WHEEL);
+						output.accept(HomesteadBlocks.HAMSTER_TUNNEL);
 						output.accept(HomesteadItems.HAMSTER_SEED_MIX);
 						output.accept(HomesteadItems.VEGGIE_TREATS);
 						output.accept(HomesteadItems.CARRY_POUCH);
@@ -58,6 +69,7 @@ public final class HomesteadCreativeTab {
 
 						// Cooking
 						output.accept(HomesteadBlocks.COOKING_SKILLET);
+						output.accept(HomesteadBlocks.COZY_STOVE);
 						output.accept(HomesteadItems.TOMATO_BASIL_SOUP);
 						output.accept(HomesteadItems.HOMESTEAD_STEW);
 						output.accept(HomesteadItems.STRAWBERRY_PASTRY);
@@ -67,6 +79,12 @@ public final class HomesteadCreativeTab {
 						output.accept(HomesteadItems.WOODLAND_HUNTERS_STEW);
 						output.accept(HomesteadItems.LAVENDER_GLAZED_POULTRY);
 						output.accept(HomesteadItems.CAMPFIRE_HERB_ROAST);
+						output.accept(HomesteadItems.FLUFFY_PANCAKES);
+						output.accept(HomesteadItems.GARDEN_OMELETTE);
+						output.accept(HomesteadItems.BERRY_OATMEAL);
+						output.accept(HomesteadItems.HERB_BREAD);
+						output.accept(HomesteadItems.LAVENDER_COOKIES);
+						output.accept(HomesteadItems.STRAWBERRY_PIE);
 
 						// Shopkeeping
 						output.accept(HomesteadBlocks.MARKET_STALL);
@@ -74,6 +92,27 @@ public final class HomesteadCreativeTab {
 						output.accept(HomesteadBlocks.SHOP_SIGN);
 						output.accept(HomesteadItems.HOMESTEAD_COIN);
 						output.accept(HomesteadItems.SHOP_LEDGER);
+						output.accept(HomesteadBlocks.STORE_COUNTER);
+						output.accept(HomesteadBlocks.ADOPTION_COUNTER);
+						output.accept(HomesteadBlocks.VET_COUNTER);
+
+						// Home furniture
+						output.accept(HomesteadBlocks.COZY_CHAIR);
+						output.accept(HomesteadBlocks.DINING_TABLE);
+						output.accept(HomesteadBlocks.COZY_SOFA);
+						output.accept(HomesteadBlocks.COZY_RUG);
+						output.accept(HomesteadBlocks.COZY_LAMP);
+						output.accept(HomesteadBlocks.KITCHEN_SINK);
+						output.accept(HomesteadBlocks.BATHTUB);
+						output.accept(HomesteadBlocks.TOILET);
+						output.accept(HomesteadBlocks.COZY_BOOKSHELF);
+						output.accept(HomesteadBlocks.POTTED_PLANT);
+						output.accept(HomesteadBlocks.WINDOW_CURTAINS);
+						output.accept(HomesteadBlocks.WALL_CLOCK);
+						output.accept(HomesteadBlocks.DOORMAT);
+						output.accept(HomesteadBlocks.PHOTO_FRAME);
+						output.accept(HomesteadBlocks.SEASONAL_WREATH);
+						output.accept(HomesteadBlocks.NOTICE_BOARD);
 					})
 					.build()
 	);

@@ -2,7 +2,6 @@ package dev.cozyhomestead.pet.hamster;
 
 import dev.cozyhomestead.HomesteadAdvancements;
 import dev.cozyhomestead.HomesteadComponents;
-import dev.cozyhomestead.HomesteadEntities;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -12,7 +11,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -21,6 +19,8 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Consumer;
 
@@ -73,22 +73,35 @@ public class CarryPouchItem extends Item {
 
 		if (level instanceof ServerLevel serverLevel) {
 			BlockPos spawnPos = context.getClickedPos().relative(context.getClickedFace());
-			HamsterEntity hamster = HomesteadEntities.HAMSTER.create(serverLevel, EntitySpawnReason.SPAWN_ITEM_USE);
-			if (hamster != null) {
-				hamster.setPos(spawnPos.getX() + 0.5, spawnPos.getY() + 0.1, spawnPos.getZ() + 0.5);
-				hamster.applyState(stored);
-				serverLevel.addFreshEntity(hamster);
-				stack.remove(HomesteadComponents.HAMSTER_STATE);
-				serverLevel.playSound(null, spawnPos, SoundEvents.WOOL_BREAK, SoundSource.PLAYERS, 0.8f, 1.2f);
-				if (context.getPlayer() != null) {
-					context.getPlayer().sendOverlayMessage(Component.translatable(
-							"message.cozyhomestead.carry_pouch.released",
-							hamster.getDisplayName()
-					));
-				}
-			}
+			release(serverLevel, stack, stored, Vec3.atBottomCenterOf(spawnPos), context.getPlayer());
 		}
 		return InteractionResult.SUCCESS;
+	}
+
+	/** Used in the air: set the hamster down right where the player stands. */
+	@Override
+	public InteractionResult use(Level level, Player player, InteractionHand hand) {
+		ItemStack stack = player.getItemInHand(hand);
+		HamsterState stored = stack.get(HomesteadComponents.HAMSTER_STATE);
+		if (stored == null) {
+			return InteractionResult.PASS;
+		}
+		if (level instanceof ServerLevel serverLevel) {
+			release(serverLevel, stack, stored, player.position(), player);
+		}
+		return InteractionResult.SUCCESS;
+	}
+
+	private static void release(ServerLevel level, ItemStack stack, HamsterState stored, Vec3 position, @Nullable Player player) {
+		HamsterEntity hamster = HamsterEntity.release(level, stored, position);
+		if (hamster == null) {
+			return;
+		}
+		stack.remove(HomesteadComponents.HAMSTER_STATE);
+		level.playSound(null, hamster.blockPosition(), SoundEvents.WOOL_BREAK, SoundSource.PLAYERS, 0.8f, 1.2f);
+		if (player != null) {
+			player.sendOverlayMessage(Component.translatable("message.cozyhomestead.carry_pouch.released", hamster.getDisplayName()));
+		}
 	}
 
 	@Override

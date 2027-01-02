@@ -1,0 +1,26 @@
+{
+  "parent": "cozyhomestead:cat_care/first_setup",
+  "criteria": {
+    "achieved": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.cozyhomestead.cat_care.first_rescue.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "cozyhomestead:wet_cat_food"
+    },
+    "title": {
+      "translate": "advancement.cozyhomestead.cat_care.first_rescue.title"
+    }
+  },
+  "requirements": [
+    [
+      "achieved"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

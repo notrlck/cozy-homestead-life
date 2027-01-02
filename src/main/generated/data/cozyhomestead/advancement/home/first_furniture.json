@@ -1,0 +1,25 @@
+{
+  "parent": "cozyhomestead:root",
+  "criteria": {
+    "achieved": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.cozyhomestead.home.first_furniture.description"
+    },
+    "icon": {
+      "id": "cozyhomestead:cozy_chair"
+    },
+    "title": {
+      "translate": "advancement.cozyhomestead.home.first_furniture.title"
+    }
+  },
+  "requirements": [
+    [
+      "achieved"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

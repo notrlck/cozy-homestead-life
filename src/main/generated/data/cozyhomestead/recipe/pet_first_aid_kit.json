@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:string",
+    "cozyhomestead:culinary_herbs",
+    "cozyhomestead:dried_lavender"
+  ],
+  "result": {
+    "id": "cozyhomestead:pet_first_aid_kit"
+  }
+}

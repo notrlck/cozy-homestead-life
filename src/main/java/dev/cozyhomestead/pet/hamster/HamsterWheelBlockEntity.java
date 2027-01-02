@@ -16,6 +16,8 @@ import net.minecraft.world.level.storage.ValueOutput;
 import org.jetbrains.annotations.Nullable;
 
 public class HamsterWheelBlockEntity extends BlockEntity {
+	private static final float DEGREES_PER_TICK = 18.0f;
+
 	private int spinTicksRemaining = 0;
 	private float wheelAngle = 0.0f;
 
@@ -32,8 +34,8 @@ public class HamsterWheelBlockEntity extends BlockEntity {
 		setChanged();
 	}
 
-	public float getWheelAngle() {
-		return wheelAngle;
+	public float getWheelAngle(float partialTick) {
+		return getBlockState().getValue(HamsterWheelBlock.SPINNING) ? wheelAngle + DEGREES_PER_TICK * partialTick : wheelAngle;
 	}
 
 	public boolean isSpinning() {
@@ -43,7 +45,7 @@ public class HamsterWheelBlockEntity extends BlockEntity {
 	public static void tick(Level level, BlockPos pos, BlockState state, HamsterWheelBlockEntity wheel) {
 		if (level.isClientSide()) {
 			if (state.getValue(HamsterWheelBlock.SPINNING)) {
-				wheel.wheelAngle = (wheel.wheelAngle + 18.0f) % 360.0f;
+				wheel.wheelAngle = (wheel.wheelAngle + DEGREES_PER_TICK) % 360.0f;
 			}
 			return;
 		}

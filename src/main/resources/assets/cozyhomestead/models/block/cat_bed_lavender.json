@@ -1,0 +1,8 @@
+{
+  "parent": "cozyhomestead:block/cat_bed",
+  "textures": {
+    "particle": "cozyhomestead:block/cat_bed_lavender",
+    "bolster": "cozyhomestead:block/cat_bed_lavender",
+    "cushion": "cozyhomestead:block/cat_bed_cushion_lavender"
+  }
+}

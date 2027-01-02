@@ -56,11 +56,19 @@ public class HomesteadItemTagProvider extends FabricTagsProvider.ItemTagsProvide
 						HomesteadItemIds.HERB_BASTED_FISH,
 						HomesteadItemIds.WOODLAND_HUNTERS_STEW,
 						HomesteadItemIds.LAVENDER_GLAZED_POULTRY,
-						HomesteadItemIds.CAMPFIRE_HERB_ROAST
+						HomesteadItemIds.CAMPFIRE_HERB_ROAST,
+						HomesteadItemIds.FLUFFY_PANCAKES,
+						HomesteadItemIds.GARDEN_OMELETTE,
+						HomesteadItemIds.BERRY_OATMEAL
 				);
 
 		builder(HomesteadTags.Items.SHOP_PASTRIES)
-				.add(HomesteadItemIds.STRAWBERRY_PASTRY);
+				.add(
+						HomesteadItemIds.STRAWBERRY_PASTRY,
+						HomesteadItemIds.HERB_BREAD,
+						HomesteadItemIds.LAVENDER_COOKIES,
+						HomesteadItemIds.STRAWBERRY_PIE
+				);
 
 		builder(HomesteadTags.Items.SHOP_PET_GOODS)
 				.add(
@@ -98,6 +106,15 @@ public class HomesteadItemTagProvider extends FabricTagsProvider.ItemTagsProvide
 						ItemIds.COOKED_CHICKEN,
 						ItemIds.PORKCHOP,
 						ItemIds.COOKED_PORKCHOP
+				);
+
+		builder(HomesteadTags.Items.RAINY_DAY_FAVORITES)
+				.add(
+						HomesteadItemIds.LAVENDER_HERBAL_TEA,
+						HomesteadItemIds.TOMATO_BASIL_SOUP,
+						HomesteadItemIds.HOMESTEAD_STEW,
+						HomesteadItemIds.WOODLAND_HUNTERS_STEW,
+						HomesteadItemIds.BERRY_OATMEAL
 				);
 
 		builder(ItemTags.BEE_FOOD)

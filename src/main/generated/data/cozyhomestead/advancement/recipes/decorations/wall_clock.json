@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_cozy_sunflower": {
+      "conditions": {
+        "items": [
+          {
+            "items": "cozyhomestead:cozy_sunflower"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "cozyhomestead:wall_clock"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_cozy_sunflower"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "cozyhomestead:wall_clock"
+    ]
+  }
+}

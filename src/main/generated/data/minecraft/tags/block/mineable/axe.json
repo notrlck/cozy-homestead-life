@@ -4,7 +4,20 @@
     "cozyhomestead:cat_scratching_post",
     "cozyhomestead:hamster_cage",
     "cozyhomestead:hamster_wheel",
+    "cozyhomestead:hamster_tunnel",
     "cozyhomestead:market_stall",
-    "cozyhomestead:shop_sign"
+    "cozyhomestead:shop_sign",
+    "cozyhomestead:store_counter",
+    "cozyhomestead:adoption_counter",
+    "cozyhomestead:vet_counter",
+    "cozyhomestead:cozy_chair",
+    "cozyhomestead:dining_table",
+    "cozyhomestead:cozy_sofa",
+    "cozyhomestead:cozy_lamp",
+    "cozyhomestead:kitchen_sink",
+    "cozyhomestead:cozy_bookshelf",
+    "cozyhomestead:wall_clock",
+    "cozyhomestead:photo_frame",
+    "cozyhomestead:notice_board"
   ]
 }

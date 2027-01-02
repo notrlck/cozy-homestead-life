@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "cozyhomestead:block/toilet"
+    },
+    "facing=east": {
+      "model": "cozyhomestead:block/toilet",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "cozyhomestead:block/toilet",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "cozyhomestead:block/toilet",
+      "y": 270
+    }
+  }
+}

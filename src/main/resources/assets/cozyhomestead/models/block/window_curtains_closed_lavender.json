@@ -1,0 +1,7 @@
+{
+  "parent": "cozyhomestead:block/window_curtains_closed",
+  "textures": {
+    "particle": "cozyhomestead:block/window_curtains_lavender",
+    "cloth": "cozyhomestead:block/window_curtains_lavender"
+  }
+}

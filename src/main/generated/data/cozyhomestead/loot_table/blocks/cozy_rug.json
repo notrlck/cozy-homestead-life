@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "block": "cozyhomestead:cozy_rug",
+              "conditions": [
+                {
+                  "condition": "minecraft:inverted",
+                  "term": {
+                    "block": "cozyhomestead:cozy_rug",
+                    "condition": "minecraft:block_state_property",
+                    "properties": {
+                      "color": "classic"
+                    }
+                  }
+                }
+              ],
+              "function": "minecraft:copy_state",
+              "properties": [
+                "color"
+              ]
+            }
+          ],
+          "name": "cozyhomestead:cozy_rug"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ]
+}

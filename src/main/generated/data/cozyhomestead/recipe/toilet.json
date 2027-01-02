@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "minecraft:brick"
+  },
+  "pattern": [
+    "  B",
+    "BBB",
+    " B "
+  ],
+  "result": {
+    "id": "cozyhomestead:toilet"
+  }
+}

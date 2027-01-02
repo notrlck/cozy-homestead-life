@@ -1,0 +1,25 @@
+{
+  "parent": "cozyhomestead:root",
+  "criteria": {
+    "achieved": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.cozyhomestead.village.first_friend.description"
+    },
+    "icon": {
+      "id": "cozyhomestead:lavender_cookies"
+    },
+    "title": {
+      "translate": "advancement.cozyhomestead.village.first_friend.title"
+    }
+  },
+  "requirements": [
+    [
+      "achieved"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

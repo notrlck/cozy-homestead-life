@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "cozyhomestead:block/doormat"
+    },
+    "facing=east": {
+      "model": "cozyhomestead:block/doormat",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "cozyhomestead:block/doormat",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "cozyhomestead:block/doormat",
+      "y": 270
+    }
+  }
+}

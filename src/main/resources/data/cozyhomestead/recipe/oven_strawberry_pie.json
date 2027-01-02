@@ -1,0 +1,15 @@
+{
+	"type": "cozyhomestead:skillet_cooking",
+	"ingredients": [
+		"cozyhomestead:strawberry",
+		"minecraft:wheat",
+		"#minecraft:eggs"
+	],
+	"result": {
+		"id": "cozyhomestead:strawberry_pie",
+		"count": 1
+	},
+	"cook_time": 240,
+	"artisanal_eligible": true,
+	"oven": true
+}

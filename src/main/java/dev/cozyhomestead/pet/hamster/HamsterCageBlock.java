@@ -6,6 +6,7 @@ import dev.cozyhomestead.HomesteadComponents;
 import dev.cozyhomestead.HomesteadItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -41,7 +42,7 @@ public class HamsterCageBlock extends Block implements EntityBlock {
 		super(properties);
 		this.registerDefaultState(this.stateDefinition.any()
 				.setValue(OCCUPIED, false)
-				.setValue(HAS_BEDDING, true));
+				.setValue(HAS_BEDDING, false));
 	}
 
 	@Override
@@ -107,6 +108,9 @@ public class HamsterCageBlock extends Block implements EntityBlock {
 				}
 				return InteractionResult.SUCCESS;
 			}
+			if (inPouch != null) {
+				player.sendOverlayMessage(Component.translatable("message.cozyhomestead.hamster_cage.occupied"));
+			}
 			return InteractionResult.CONSUME;
 		}
 
@@ -121,6 +125,8 @@ public class HamsterCageBlock extends Block implements EntityBlock {
 				}
 				level.playSound(null, pos, SoundEvents.GRASS_PLACE, SoundSource.BLOCKS, 0.6f, 1.2f);
 				player.sendOverlayMessage(Component.translatable("message.cozyhomestead.hamster_cage.bedding_refilled"));
+			} else {
+				player.sendOverlayMessage(Component.translatable("message.cozyhomestead.hamster_cage.bedding_full"));
 			}
 			return InteractionResult.SUCCESS;
 		}
@@ -140,6 +146,8 @@ public class HamsterCageBlock extends Block implements EntityBlock {
 				}
 				level.playSound(null, pos, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 0.7f, 1.1f);
 				player.sendOverlayMessage(Component.translatable("message.cozyhomestead.hamster_cage.water_refilled"));
+			} else {
+				player.sendOverlayMessage(Component.translatable("message.cozyhomestead.hamster_cage.water_full"));
 			}
 			return InteractionResult.SUCCESS;
 		}
@@ -155,6 +163,8 @@ public class HamsterCageBlock extends Block implements EntityBlock {
 				}
 				level.playSound(null, pos, SoundEvents.GENERIC_EAT.value(), SoundSource.BLOCKS, 0.5f, 1.3f);
 				player.sendOverlayMessage(Component.translatable("message.cozyhomestead.hamster_cage.food_refilled"));
+			} else {
+				player.sendOverlayMessage(Component.translatable("message.cozyhomestead.hamster_cage.food_full"));
 			}
 			return InteractionResult.SUCCESS;
 		}
@@ -173,6 +183,11 @@ public class HamsterCageBlock extends Block implements EntityBlock {
 						cage.getWaterLevel(),
 						cage.getFoodLevel()
 				));
+			} else if (player.isSecondaryUseActive() && level instanceof ServerLevel serverLevel) {
+				HamsterEntity hamster = cage.releaseOccupant(serverLevel);
+				if (hamster != null) {
+					player.sendOverlayMessage(Component.translatable("message.cozyhomestead.hamster_cage.let_out", hamster.getDisplayName()));
+				}
 			} else {
 				String display = occupant.customName().isEmpty()
 						? occupant.variant().getSerializedName()

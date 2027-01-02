@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "F": "minecraft:flower_pot",
+    "L": "#minecraft:saplings"
+  },
+  "pattern": [
+    "L",
+    "F"
+  ],
+  "result": {
+    "id": "cozyhomestead:potted_plant"
+  }
+}

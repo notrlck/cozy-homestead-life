@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "color=classic": {
       "model": "cozyhomestead:block/cat_bed"
+    },
+    "color=sage": {
+      "model": "cozyhomestead:block/cat_bed_sage"
+    },
+    "color=rose": {
+      "model": "cozyhomestead:block/cat_bed_rose"
+    },
+    "color=sky": {
+      "model": "cozyhomestead:block/cat_bed_sky"
+    },
+    "color=lavender": {
+      "model": "cozyhomestead:block/cat_bed_lavender"
     }
   }
 }

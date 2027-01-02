@@ -30,6 +30,13 @@ fabricApi {
 	configureDataGeneration {
 		client = true
 	}
+	// In-game tests in src/gametest, run by scripts/run-gametests.sh. They are not part of the release or sources JAR.
+	configureTests {
+		createSourceSet = true
+		modId = "cozyhomestead-gametest"
+		enableGameTests = false
+		enableClientGameTests = true
+	}
 }
 
 dependencies {
@@ -68,6 +75,22 @@ jar {
 	}
 	from("COPYING") {
 		rename { "${it}_${archiveName}" }
+	}
+}
+
+// Compiles everything and writes the classpath that scripts/run-gametests.sh starts the game with.
+tasks.register("prepareGameTests") {
+	group = "homestead"
+	description = "Compiles the in-game tests and writes their classpath to build/gametest/classpath.txt."
+	dependsOn(tasks.named("gametestClasses"), tasks.named("configureClientLaunch"))
+
+	def runtimeClasspath = sourceSets.gametest.runtimeClasspath
+	def classpathFile = layout.buildDirectory.file("gametest/classpath.txt")
+	inputs.files(runtimeClasspath)
+	outputs.file(classpathFile)
+
+	doLast {
+		classpathFile.get().asFile.text = runtimeClasspath.files.findAll { it.exists() }.join(File.pathSeparator)
 	}
 }
 

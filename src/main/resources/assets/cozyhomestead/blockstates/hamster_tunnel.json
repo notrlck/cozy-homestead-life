@@ -1,0 +1,73 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "cozyhomestead:block/hamster_tunnel_core"
+      }
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "cozyhomestead:block/hamster_tunnel_arm"
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "cozyhomestead:block/hamster_tunnel_arm",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "cozyhomestead:block/hamster_tunnel_arm",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "cozyhomestead:block/hamster_tunnel_arm",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "up": "true"
+      },
+      "apply": {
+        "model": "cozyhomestead:block/hamster_tunnel_arm",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "down": "true",
+        "on_cage": "false"
+      },
+      "apply": {
+        "model": "cozyhomestead:block/hamster_tunnel_arm",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "down": "true",
+        "on_cage": "true"
+      },
+      "apply": {
+        "model": "cozyhomestead:block/hamster_tunnel_arm_cage",
+        "x": 90
+      }
+    }
+  ]
+}

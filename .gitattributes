@@ -8,3 +8,4 @@
 *.jar binary
 *.png binary
 *.ico binary
+*.nbt binary

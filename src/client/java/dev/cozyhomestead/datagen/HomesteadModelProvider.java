@@ -37,10 +37,17 @@ public class HomesteadModelProvider extends FabricModelProvider {
 		itemModels.generateFlatItem(HomesteadItems.DRY_KIBBLE, ModelTemplates.FLAT_ITEM);
 		itemModels.generateFlatItem(HomesteadItems.WET_CAT_FOOD, ModelTemplates.FLAT_ITEM);
 		itemModels.generateFlatItem(HomesteadItems.CAT_BRUSH, ModelTemplates.FLAT_ITEM);
+		itemModels.generateFlatItem(HomesteadItems.FEATHER_WAND, ModelTemplates.FLAT_HANDHELD_ITEM);
 		itemModels.generateFlatItem(HomesteadItems.CAT_HARNESS, ModelTemplates.FLAT_ITEM);
+		itemModels.generateFlatItem(HomesteadItems.CAT_COLLAR, ModelTemplates.FLAT_ITEM);
+		itemModels.generateFlatItem(HomesteadItems.FETCH_BALL, ModelTemplates.FLAT_ITEM);
 		itemModels.generateFlatItem(HomesteadItems.PET_JOURNAL, ModelTemplates.FLAT_ITEM);
 		itemModels.generateFlatItem(HomesteadItems.LITTER_SCOOP, ModelTemplates.FLAT_ITEM);
 		itemModels.generateFlatItem(HomesteadItems.CLEAN_LITTER, ModelTemplates.FLAT_ITEM);
+		itemModels.generateFlatItem(HomesteadItems.CAT_COLD_DROPS, ModelTemplates.FLAT_ITEM);
+		itemModels.generateFlatItem(HomesteadItems.CAT_TUMMY_TONIC, ModelTemplates.FLAT_ITEM);
+		itemModels.generateFlatItem(HomesteadItems.CAT_VITAMIN_PASTE, ModelTemplates.FLAT_ITEM);
+		itemModels.generateFlatItem(HomesteadItems.PET_FIRST_AID_KIT, ModelTemplates.FLAT_ITEM);
 
 		// Hamsters (carry_pouch uses custom component-dispatched model in resources)
 		itemModels.generateFlatItem(HomesteadItems.HAMSTER_SEED_MIX, ModelTemplates.FLAT_ITEM);

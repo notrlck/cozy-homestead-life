@@ -85,14 +85,59 @@ public class HamsterModel extends EntityModel<HamsterRenderState> {
 	@Override
 	public void setupAnim(HamsterRenderState state) {
 		super.setupAnim(state);
+		this.frontLeftLeg.visible = true;
+		this.frontRightLeg.visible = true;
+		this.backLeftLeg.visible = true;
+		this.backRightLeg.visible = true;
 		this.head.yRot = state.yRot * Mth.DEG_TO_RAD;
 		this.head.xRot = state.xRot * Mth.DEG_TO_RAD;
 
-		float swing = Mth.cos(state.walkAnimationPos * 1.1f) * 1.2f * state.walkAnimationSpeed;
+		float swing = state.running
+				? Mth.cos(state.ageInTicks * 1.6f) * 1.1f
+				: Mth.cos(state.walkAnimationPos * 1.1f) * 1.2f * state.walkAnimationSpeed;
 		this.frontLeftLeg.xRot = swing;
 		this.backRightLeg.xRot = swing;
 		this.frontRightLeg.xRot = -swing;
 		this.backLeftLeg.xRot = -swing;
-		this.body.y = state.sitting ? 23.4f : 23.0f;
+
+		if (state.sleeping) {
+			// Curled up flat on the belly, breathing slowly with the nose tucked down
+			float breath = Mth.sin(state.ageInTicks * 0.09f) * 0.04f;
+			this.body.y = 24.0f;
+			this.body.yScale = 0.9f + breath;
+			this.body.xScale = 1.06f + breath * 0.5f;
+			this.head.y = 24.0f;
+			this.head.z = -2.2f;
+			this.head.xRot = 0.15f;
+			this.head.yRot = 0.45f;
+			tuckLegs();
+		} else if (state.sitting) {
+			// Upright on the haunches, washing its face now and then
+			float wash = Math.max(0.0f, Mth.sin(state.ageInTicks * 0.05f)) * Mth.sin(state.ageInTicks * 0.8f) * 0.25f;
+			this.body.xRot = -0.5f;
+			this.body.y = 24.0f;
+			this.head.y -= 1.9f;
+			this.head.z += 0.8f;
+			this.head.xRot += wash;
+			this.frontLeftLeg.y -= 2.2f;
+			this.frontRightLeg.y -= 2.2f;
+			this.frontLeftLeg.z -= 1.0f;
+			this.frontRightLeg.z -= 1.0f;
+			this.frontLeftLeg.xRot = -1.2f + wash;
+			this.frontRightLeg.xRot = -1.2f + wash;
+		} else if (state.eating) {
+			this.head.xRot = 0.35f + Mth.sin(state.ageInTicks * 0.9f) * 0.12f;
+		} else if (state.running) {
+			this.body.y += Mth.sin(state.ageInTicks * 1.6f) * 0.2f;
+			this.head.xRot = -0.1f;
+			this.head.yRot = 0.0f;
+		}
+	}
+
+	private void tuckLegs() {
+		this.frontLeftLeg.visible = false;
+		this.frontRightLeg.visible = false;
+		this.backLeftLeg.visible = false;
+		this.backRightLeg.visible = false;
 	}
 }

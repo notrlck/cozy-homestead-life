@@ -73,6 +73,39 @@ public class HomesteadAdvancementProvider extends FabricAdvancementProvider {
 				AdvancementType.GOAL
 		);
 
+		child(
+				consumer,
+				catSetup,
+				HomesteadAdvancements.CAT_FIRST_ADOPTION,
+				HomesteadBlocks.ADOPTION_COUNTER,
+				"cat_care.first_adoption",
+				AdvancementType.TASK
+		);
+		child(
+				consumer,
+				catSetup,
+				HomesteadAdvancements.CAT_FIRST_RESCUE,
+				HomesteadItems.WET_CAT_FOOD,
+				"cat_care.first_rescue",
+				AdvancementType.GOAL
+		);
+		child(
+				consumer,
+				catSetup,
+				HomesteadAdvancements.DOG_FIRST_FETCH,
+				HomesteadItems.FETCH_BALL,
+				"cat_care.first_fetch",
+				AdvancementType.TASK
+		);
+		child(
+				consumer,
+				catSetup,
+				HomesteadAdvancements.CAT_FIRST_CURE,
+				HomesteadItems.PET_FIRST_AID_KIT,
+				"cat_care.first_cure",
+				AdvancementType.GOAL
+		);
+
 		// Hamsters branch
 		AdvancementHolder hamsterTame = child(
 				consumer,
@@ -149,6 +182,34 @@ public class HomesteadAdvancementProvider extends FabricAdvancementProvider {
 				HomesteadItems.SHOP_LEDGER,
 				"shopkeeping.dusk_summary",
 				AdvancementType.CHALLENGE
+		);
+
+		// Home branch
+		child(
+				consumer,
+				root,
+				HomesteadAdvancements.HOME_FIRST_FURNITURE,
+				HomesteadBlocks.COZY_CHAIR,
+				"home.first_furniture",
+				AdvancementType.TASK
+		);
+
+		// Village branch
+		AdvancementHolder firstFriend = child(
+				consumer,
+				root,
+				HomesteadAdvancements.VILLAGE_FIRST_FRIEND,
+				HomesteadItems.LAVENDER_COOKIES,
+				"village.first_friend",
+				AdvancementType.TASK
+		);
+		child(
+				consumer,
+				firstFriend,
+				HomesteadAdvancements.VILLAGE_CONTEST_WINNER,
+				HomesteadBlocks.NOTICE_BOARD,
+				"village.contest_winner",
+				AdvancementType.GOAL
 		);
 	}
 

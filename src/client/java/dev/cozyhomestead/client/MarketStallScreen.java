@@ -1,8 +1,12 @@
 package dev.cozyhomestead.client;
 
+import dev.cozyhomestead.HomesteadAttachments;
 import dev.cozyhomestead.network.OpenMarketStallPayload;
 import dev.cozyhomestead.network.SetStallPricePayload;
 import dev.cozyhomestead.network.ToggleShopPayload;
+import dev.cozyhomestead.shop.DemandCategory;
+import dev.cozyhomestead.shop.ShopLedgerData;
+import dev.cozyhomestead.shop.ShopLedgerItem;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
@@ -16,6 +20,9 @@ import java.util.List;
  * Blaze3D Market Stall pricing & open/close control screen.
  */
 public class MarketStallScreen extends Screen {
+	private static final int PANEL_W = 246;
+	private static final int PANEL_H = 204;
+
 	private final OpenMarketStallPayload initial;
 	private boolean open;
 	private final List<Integer> prices;
@@ -30,10 +37,8 @@ public class MarketStallScreen extends Screen {
 
 	@Override
 	protected void init() {
-		int panelW = 246;
-		int panelH = 176;
-		int left = (this.width - panelW) / 2;
-		int top = (this.height - panelH) / 2;
+		int left = (this.width - PANEL_W) / 2;
+		int top = (this.height - PANEL_H) / 2;
 
 		openToggleButton = addRenderableWidget(Button.builder(openLabel(), btn -> {
 			this.open = !this.open;
@@ -56,7 +61,7 @@ public class MarketStallScreen extends Screen {
 		}
 
 		addRenderableWidget(Button.builder(Component.translatable("gui.done"), btn -> onClose())
-				.bounds(left + (panelW - 80) / 2, top + panelH - 24, 80, 18)
+				.bounds(left + (PANEL_W - 80) / 2, top + PANEL_H - 24, 80, 18)
 				.build());
 	}
 
@@ -79,13 +84,11 @@ public class MarketStallScreen extends Screen {
 
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		int panelW = 246;
-		int panelH = 176;
-		int left = (this.width - panelW) / 2;
-		int top = (this.height - panelH) / 2;
+		int left = (this.width - PANEL_W) / 2;
+		int top = (this.height - PANEL_H) / 2;
 
-		graphics.fill(left, top, left + panelW, top + panelH, 0xEE261E18);
-		graphics.outline(left, top, panelW, panelH, 0xFFD9AE6E);
+		graphics.fill(left, top, left + PANEL_W, top + PANEL_H, 0xEE261E18);
+		graphics.outline(left, top, PANEL_W, PANEL_H, 0xFFD9AE6E);
 
 		graphics.text(this.font, this.title, left + 12, top + 8, 0xFFFFE9C6, true);
 		graphics.text(this.font, "Drawer Coins: " + initial.storedCoins(), left + 132, top + 30, 0xFFFFD866, false);
@@ -100,6 +103,16 @@ public class MarketStallScreen extends Screen {
 			}
 			graphics.text(this.font, row, left + 12, rowY, 0xFFEAE0D5, false);
 			graphics.text(this.font, prices.get(i) + "c", left + 132, rowY, 0xFFFFD866, true);
+		}
+
+		DemandCategory featured = DemandCategory.byOrdinal(initial.featured());
+		if (featured != null) {
+			graphics.text(this.font, Component.translatable("screen.cozyhomestead.demand.today",
+					Component.translatable(featured.translationKey())), left + 12, top + 153, 0xFF9AD98A, false);
+		}
+		if (this.minecraft.player != null) {
+			ShopLedgerData ledger = this.minecraft.player.getAttachedOrCreate(HomesteadAttachments.SHOP_LEDGER);
+			graphics.text(this.font, ShopLedgerItem.reputationLine(ledger), left + 12, top + 165, 0xFFF2C84B, false);
 		}
 
 		super.extractRenderState(graphics, mouseX, mouseY, partialTick);

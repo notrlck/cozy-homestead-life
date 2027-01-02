@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "minecraft:barrel",
+    "P": "#minecraft:planks",
+    "W": "#minecraft:wool"
+  },
+  "pattern": [
+    "WWW",
+    "PBP",
+    "PPP"
+  ],
+  "result": {
+    "id": "cozyhomestead:store_counter"
+  }
+}

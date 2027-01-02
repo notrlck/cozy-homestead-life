@@ -1,0 +1,7 @@
+{
+  "parent": "cozyhomestead:block/cozy_rug",
+  "textures": {
+    "particle": "cozyhomestead:block/cozy_rug_sage",
+    "rug": "cozyhomestead:block/cozy_rug_sage"
+  }
+}

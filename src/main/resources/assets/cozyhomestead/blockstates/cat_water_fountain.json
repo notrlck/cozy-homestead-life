@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "cozyhomestead:block/cat_water_fountain"
+    },
+    "facing=east": {
+      "model": "cozyhomestead:block/cat_water_fountain",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "cozyhomestead:block/cat_water_fountain",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "cozyhomestead:block/cat_water_fountain",
+      "y": 270
+    }
+  }
+}

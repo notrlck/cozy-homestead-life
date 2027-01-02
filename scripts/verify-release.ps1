@@ -38,20 +38,30 @@ try {
     $blockIds = @(
         'cat_bowl','litter_box','cat_scratching_post','cat_bed',
         'hamster_cage','hamster_wheel','tomato_crop','strawberry_crop','herb_crop',
-        'lavender','cozy_sunflower','cooking_skillet','market_stall','tip_register','shop_sign'
+        'lavender','cozy_sunflower','cooking_skillet','cozy_stove','market_stall','tip_register','shop_sign',
+        'cat_water_fountain','yarn_ball','catnip_mouse','store_counter','adoption_counter','vet_counter',
+        'cozy_chair','dining_table','cozy_sofa','cozy_rug','cozy_lamp','kitchen_sink','bathtub','toilet',
+        'cozy_bookshelf','potted_plant','window_curtains','wall_clock','doormat',
+        'photo_frame','seasonal_wreath','notice_board','hamster_tunnel'
     )
     $blockItemIds = @(
         'cat_bowl','litter_box','cat_scratching_post','cat_bed',
         'hamster_cage','hamster_wheel','lavender','cozy_sunflower',
-        'cooking_skillet','market_stall','tip_register','shop_sign'
+        'cooking_skillet','cozy_stove','market_stall','tip_register','shop_sign',
+        'cat_water_fountain','yarn_ball','catnip_mouse','store_counter','adoption_counter','vet_counter',
+        'cozy_chair','dining_table','cozy_sofa','cozy_rug','cozy_lamp','kitchen_sink','bathtub','toilet',
+        'cozy_bookshelf','potted_plant','window_curtains','wall_clock','doormat',
+        'photo_frame','seasonal_wreath','notice_board','hamster_tunnel'
     )
     $standaloneItemIds = @(
-        'dry_kibble','wet_cat_food','cat_brush','cat_harness','pet_journal','litter_scoop','clean_litter',
+        'dry_kibble','wet_cat_food','cat_brush','feather_wand','cat_harness','pet_journal','litter_scoop','clean_litter',
+        'cat_cold_drops','cat_tummy_tonic','cat_vitamin_paste','pet_first_aid_kit',
         'hamster_seed_mix','veggie_treats','carry_pouch','hamster_bedding','hamster_spawn_egg',
         'tomato_seeds','tomato','strawberry_seeds','strawberry','herb_seeds','culinary_herbs','dried_lavender',
         'tomato_basil_soup','homestead_stew','strawberry_pastry','lavender_herbal_tea','artisan_pet_treats',
         'herb_basted_fish','woodland_hunters_stew','lavender_glazed_poultry','campfire_herb_roast',
-        'homestead_coin','shop_ledger','homestead_guide'
+        'fluffy_pancakes','garden_omelette','berry_oatmeal','herb_bread','lavender_cookies','strawberry_pie',
+        'cat_collar','fetch_ball','homestead_coin','shop_ledger','homestead_guide'
     )
     $allItemIds = @($blockItemIds + $standaloneItemIds)
     $validItemSet = [System.Collections.Generic.HashSet[string]]::new([string[]]$allItemIds)
@@ -77,14 +87,16 @@ try {
         $jtxt = [System.IO.File]::ReadAllText($jf.FullName)
         foreach ($km in [regex]::Matches($jtxt, 'Component\.translatable\(\s*"([a-z0-9_]+\.cozyhomestead\.[a-z0-9_.]+)"')) {
             $k = $km.Groups[1].Value
-            if (-not $lang.ContainsKey($k)) { $errors.Add("Missing lang key '$k' referenced in $($jf.Name)") }
+            # A key that ends with a dot is completed in code, e.g. with the name of a season
+            $known = if ($k.EndsWith('.')) { @($lang.Keys | Where-Object { $_.StartsWith($k) }).Count -gt 0 } else { $lang.ContainsKey($k) }
+            if (-not $known) { $errors.Add("Missing lang key '$k' referenced in $($jf.Name)") }
         }
     }
 
     # 2. Advancements validation
     $advKeys = @($entries.Keys | Where-Object { $_ -like 'data/cozyhomestead/advancement/*.json' -and $_ -notlike 'data/cozyhomestead/advancement/recipes/*' } | Sort-Object)
-    if ($advKeys.Count -lt 13) {
-        $errors.Add("Expected at least 13 custom advancements, found $($advKeys.Count)")
+    if ($advKeys.Count -lt 20) {
+        $errors.Add("Expected at least 20 custom advancements, found $($advKeys.Count)")
     }
     foreach ($ak in $advKeys) {
         $txt = Read-JarText $ak
@@ -145,7 +157,7 @@ try {
             if (-not $validItemSet.Contains($rid)) { $errors.Add("Recipe $rk produces unknown item cozyhomestead:$rid") }
         }
     }
-    if ($skilletCount -lt 12) { $errors.Add("Expected at least 12 skillet_cooking recipes, found $skilletCount") }
+    if ($skilletCount -lt 18) { $errors.Add("Expected at least 18 skillet_cooking recipes, found $skilletCount") }
 
     # 4b. Villager trades validation (26.2 data-driven villager_trade + tags)
     $tradeKeys = @($entries.Keys | Where-Object { $_ -like 'data/cozyhomestead/villager_trade/*.json' })
@@ -158,6 +170,60 @@ try {
                 $tid = $obj[$side]['id'].Substring(14)
                 if (-not $validItemSet.Contains($tid)) { $errors.Add("Villager trade $tk references unknown item cozyhomestead:$tid") }
             }
+        }
+    }
+
+    # 4c. Cat breeds: custom variants need both coats, and every breed listed in CatBreeds needs a name
+    $breedKeys = @($entries.Keys | Where-Object { $_ -like 'data/cozyhomestead/cat_variant/*.json' })
+    foreach ($bk in $breedKeys) {
+        try { $obj = (Read-JarText $bk) | ConvertFrom-Json -AsHashtable } catch { $errors.Add("Invalid cat_variant JSON: $bk"); continue }
+        foreach ($field in @('asset_id','baby_asset_id')) {
+            $coat = "assets/cozyhomestead/textures/$(([string]$obj[$field]) -replace '^cozyhomestead:', '').png"
+            if (-not $entries.ContainsKey($coat)) { $errors.Add("Missing cat coat $coat referenced by $bk") }
+        }
+    }
+    $breedSource = [System.IO.File]::ReadAllText((Resolve-Path './src/main/java/dev/cozyhomestead/pet/cat/CatBreeds.java').Path)
+    $breedMatches = [regex]::Matches($breedSource, '(vanilla|cozy)\("([a-z_]+)", \d+\)')
+    foreach ($m in $breedMatches) {
+        $breed = $m.Groups[2].Value
+        if (-not $lang.ContainsKey("breed.cozyhomestead.$breed")) { $errors.Add("Missing lang key: breed.cozyhomestead.$breed") }
+        if ($m.Groups[1].Value -eq 'cozy' -and $breedKeys -notcontains "data/cozyhomestead/cat_variant/$breed.json") {
+            $errors.Add("Breed $breed has no cat_variant JSON")
+        }
+    }
+
+    # 4d. NPC shop professions: claimable job site, name, and both villager overlays
+    $jobSites = Read-JarText 'data/minecraft/tags/point_of_interest_type/acquirable_job_site.json'
+    $professions = @('shopkeeper','cat_breeder','veterinarian')
+    foreach ($prof in $professions) {
+        if (-not $jobSites.Contains("cozyhomestead:$prof")) { $errors.Add("Job site tag missing cozyhomestead:$prof") }
+        if (-not $lang.ContainsKey("entity.cozyhomestead.villager.$prof")) { $errors.Add("Missing lang key: entity.cozyhomestead.villager.$prof") }
+        foreach ($kind in @('villager','zombie_villager')) {
+            $op = "assets/cozyhomestead/textures/entity/$kind/profession/$prof.png"
+            if (-not $entries.ContainsKey($op)) { $errors.Add("Missing villager overlay: $op") }
+        }
+    }
+
+    # 4e. Village shop & cottage houses: one per shop + starter cottage in every vanilla village style
+    $shopHouses = 0
+    foreach ($style in @('plains','desert','savanna','snowy','taiga')) {
+        $houses = @('cottage','store','adoption','vet')
+        if ($style -eq 'desert') { $houses += 'adoption_compact','vet_compact' }
+        foreach ($house in $houses) {
+            $hp = "data/cozyhomestead/structure/village/$style/$house.nbt"
+            if ($entries.ContainsKey($hp)) { $shopHouses++ } else { $errors.Add("Missing village shop house: $hp") }
+        }
+    }
+
+    # 4f. Worldgen: every placed feature needs its configured feature, which must place a known block
+    $placedKeys = @($entries.Keys | Where-Object { $_ -like 'data/cozyhomestead/worldgen/placed_feature/*.json' })
+    if ($placedKeys.Count -lt 2) { $errors.Add("Expected at least 2 placed features, found $($placedKeys.Count)") }
+    foreach ($pfk in $placedKeys) {
+        try { $obj = (Read-JarText $pfk) | ConvertFrom-Json -AsHashtable } catch { $errors.Add("Invalid placed feature JSON: $pfk"); continue }
+        $cfk = "data/cozyhomestead/worldgen/configured_feature/$(([string]$obj['feature']) -replace '^cozyhomestead:', '').json"
+        if (-not $entries.ContainsKey($cfk)) { $errors.Add("Missing configured feature $cfk referenced by $pfk"); continue }
+        foreach ($m in [regex]::Matches((Read-JarText $cfk), '"Name"\s*:\s*"cozyhomestead:([^"]+)"')) {
+            if ($blockIds -notcontains $m.Groups[1].Value) { $errors.Add("$cfk places unknown block cozyhomestead:$($m.Groups[1].Value)") }
         }
     }
 
@@ -208,6 +274,13 @@ try {
         $img = [System.Drawing.Image]::FromStream($ms)
         if ($pk -like 'assets/cozyhomestead/textures/entity/hamster/*.png') {
             if ($img.Width -ne 64 -or $img.Height -ne 32) { $errors.Add("Hamster texture $pk has size $($img.Width)x$($img.Height), expected 64x32") }
+        } elseif ($pk -like '*/entity/hamster_wheel.png') {
+            if ($img.Width -ne 32 -or $img.Height -ne 16) { $errors.Add("Wheel texture $pk has size $($img.Width)x$($img.Height), expected 32x16") }
+        } elseif ($pk -like 'assets/cozyhomestead/textures/entity/cat/*.png') {
+            $expected = if ($pk -like '*_baby.png') { '32x32' } else { '64x32' }
+            if ("$($img.Width)x$($img.Height)" -ne $expected) { $errors.Add("Cat coat $pk has size $($img.Width)x$($img.Height), expected $expected") }
+        } elseif ($pk -like 'assets/cozyhomestead/textures/entity/*villager/*.png') {
+            if ($img.Width -ne 64 -or $img.Height -ne 64) { $errors.Add("Villager overlay $pk has size $($img.Width)x$($img.Height), expected 64x64") }
         } elseif ($entries.ContainsKey("$pk.mcmeta")) {
             if ($img.Width -ne 16 -or $img.Height -lt 16 -or ($img.Height % 16) -ne 0) {
                 $errors.Add("Animated texture $pk has size $($img.Width)x$($img.Height), expected 16x(16*N)")
@@ -236,6 +309,7 @@ try {
     Write-Host ("JAR: ./build/libs/$($jar.Name) ($($jar.Length) bytes)")
     Write-Host ("Advancements: $($advKeys.Count) | Loot Tables: $($lootKeys.Count) | Recipes: $($recipeKeys.Count) ($skilletCount skillet) | Villager Trades: $($tradeKeys.Count)")
     Write-Host ("Blocks: $($blockIds.Count) | Items: $($allItemIds.Count) | Models: $($modelKeys.Count) | Textures: $($pngKeys.Count) | Lang keys: $($lang.Count)")
+    Write-Host ("Cat breeds: $($breedMatches.Count) ($($breedKeys.Count) custom coats) | NPC shop professions: $($professions.Count) | Village shop houses: $shopHouses | Placed features: $($placedKeys.Count)")
     Write-Host ("LF text files checked: $($repoText.Count) | CRLF violations: $crlfCount")
 
     if ($errors.Count -gt 0) {

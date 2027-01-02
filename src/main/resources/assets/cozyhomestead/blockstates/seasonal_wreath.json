@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,season=spring": {
+      "model": "cozyhomestead:block/seasonal_wreath_spring"
+    },
+    "facing=north,season=summer": {
+      "model": "cozyhomestead:block/seasonal_wreath_summer"
+    },
+    "facing=north,season=autumn": {
+      "model": "cozyhomestead:block/seasonal_wreath_autumn"
+    },
+    "facing=north,season=winter": {
+      "model": "cozyhomestead:block/seasonal_wreath_winter"
+    },
+    "facing=east,season=spring": {
+      "model": "cozyhomestead:block/seasonal_wreath_spring",
+      "y": 90
+    },
+    "facing=east,season=summer": {
+      "model": "cozyhomestead:block/seasonal_wreath_summer",
+      "y": 90
+    },
+    "facing=east,season=autumn": {
+      "model": "cozyhomestead:block/seasonal_wreath_autumn",
+      "y": 90
+    },
+    "facing=east,season=winter": {
+      "model": "cozyhomestead:block/seasonal_wreath_winter",
+      "y": 90
+    },
+    "facing=south,season=spring": {
+      "model": "cozyhomestead:block/seasonal_wreath_spring",
+      "y": 180
+    },
+    "facing=south,season=summer": {
+      "model": "cozyhomestead:block/seasonal_wreath_summer",
+      "y": 180
+    },
+    "facing=south,season=autumn": {
+      "model": "cozyhomestead:block/seasonal_wreath_autumn",
+      "y": 180
+    },
+    "facing=south,season=winter": {
+      "model": "cozyhomestead:block/seasonal_wreath_winter",
+      "y": 180
+    },
+    "facing=west,season=spring": {
+      "model": "cozyhomestead:block/seasonal_wreath_spring",
+      "y": 270
+    },
+    "facing=west,season=summer": {
+      "model": "cozyhomestead:block/seasonal_wreath_summer",
+      "y": 270
+    },
+    "facing=west,season=autumn": {
+      "model": "cozyhomestead:block/seasonal_wreath_autumn",
+      "y": 270
+    },
+    "facing=west,season=winter": {
+      "model": "cozyhomestead:block/seasonal_wreath_winter",
+      "y": 270
+    }
+  }
+}

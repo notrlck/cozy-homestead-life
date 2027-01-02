@@ -28,6 +28,14 @@
       "apply": {
         "model": "cozyhomestead:block/cat_bowl_fill_milk"
       }
+    },
+    {
+      "when": {
+        "food_type": "water"
+      },
+      "apply": {
+        "model": "cozyhomestead:block/cat_bowl_fill_water"
+      }
     }
   ]
 }

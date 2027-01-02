@@ -4,6 +4,7 @@ import dev.cozyhomestead.HomesteadAttachments;
 import dev.cozyhomestead.HomesteadItems;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
@@ -67,8 +68,23 @@ public class ShopLedgerItem extends Item {
 					ledger.totalItemsSold(),
 					ledger.totalCoinsEarned()
 			).withStyle(ChatFormatting.GOLD));
+			serverPlayer.sendSystemMessage(reputationLine(ledger).withStyle(ChatFormatting.YELLOW));
+			serverPlayer.sendSystemMessage(Component.translatable(
+					"screen.cozyhomestead.demand.today",
+					Component.translatable(MarketDemand.featured(serverPlayer.level().getServer()).translationKey())
+			).withStyle(ChatFormatting.GREEN));
 		}
 		return InteractionResult.SUCCESS;
+	}
+
+	/** For example "Tier 2: Village Favorite (93 sales to the next tier)". */
+	public static MutableComponent reputationLine(ShopLedgerData ledger) {
+		StallTier tier = ledger.tier();
+		int remaining = tier.salesToNext(ledger.totalItemsSold());
+		Component name = Component.translatable(tier.translationKey());
+		return remaining > 0
+				? Component.translatable("screen.cozyhomestead.stall_tier.progress", tier.number(), name, remaining)
+				: Component.translatable("screen.cozyhomestead.stall_tier.top", tier.number(), name);
 	}
 
 	@Override

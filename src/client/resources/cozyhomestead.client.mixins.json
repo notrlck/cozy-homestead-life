@@ -1,0 +1,12 @@
+{
+	"required": true,
+	"package": "dev.cozyhomestead.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"AdultFelineModelMixin",
+		"CatRendererMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

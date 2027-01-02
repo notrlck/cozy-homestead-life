@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_culinary_herbs": {
+      "conditions": {
+        "items": [
+          {
+            "items": "cozyhomestead:culinary_herbs"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "cozyhomestead:catnip_mouse"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_culinary_herbs"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "cozyhomestead:catnip_mouse"
+    ]
+  }
+}

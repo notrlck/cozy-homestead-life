@@ -1,0 +1,42 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "cozyhomestead:block/cozy_rug",
+    "rug": "cozyhomestead:block/cozy_rug"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        1,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#rug",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#rug"
+        },
+        "north": {
+          "texture": "#rug"
+        },
+        "south": {
+          "texture": "#rug"
+        },
+        "west": {
+          "texture": "#rug"
+        },
+        "east": {
+          "texture": "#rug"
+        }
+      }
+    }
+  ]
+}

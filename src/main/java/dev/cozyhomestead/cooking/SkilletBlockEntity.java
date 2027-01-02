@@ -1,6 +1,7 @@
 package dev.cozyhomestead.cooking;
 
 import dev.cozyhomestead.HomesteadBlockEntities;
+import dev.cozyhomestead.HomesteadBlocks;
 import dev.cozyhomestead.HomesteadComponents;
 import dev.cozyhomestead.HomesteadItems;
 import dev.cozyhomestead.HomesteadRecipes;
@@ -17,6 +18,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
@@ -24,6 +26,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.storage.ValueInput;
@@ -44,7 +47,26 @@ public class SkilletBlockEntity extends BlockEntity {
 	private int cookTotalTime = 120;
 
 	public SkilletBlockEntity(BlockPos pos, BlockState state) {
-		super(HomesteadBlockEntities.SKILLET, pos, state);
+		this(HomesteadBlockEntities.SKILLET, pos, state);
+	}
+
+	protected SkilletBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+		super(type, pos, state);
+	}
+
+	protected boolean isOven() {
+		return false;
+	}
+
+	/** Runs while the block entity still exists; the block's own removal hook is too late for its contents. */
+	@Override
+	public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+		super.preRemoveSideEffects(pos, state);
+		if (level != null) {
+			for (ItemStack stack : drainAllItems()) {
+				Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, stack);
+			}
+		}
 	}
 
 	public boolean hasFinishedDish() {
@@ -143,9 +165,12 @@ public class SkilletBlockEntity extends BlockEntity {
 		return below.is(Blocks.MAGMA_BLOCK) || below.is(Blocks.FIRE) || below.is(Blocks.SOUL_FIRE);
 	}
 
-	private boolean hasCozyHeatSource(Level level) {
+	protected boolean hasCozyHeatSource(Level level) {
 		BlockState below = level.getBlockState(worldPosition.below());
-		return below.is(Blocks.CAMPFIRE) || below.is(Blocks.SOUL_CAMPFIRE) || below.is(Blocks.SMOKER);
+		return below.is(HomesteadBlocks.COZY_STOVE)
+				|| below.is(Blocks.CAMPFIRE)
+				|| below.is(Blocks.SOUL_CAMPFIRE)
+				|| below.is(Blocks.SMOKER);
 	}
 
 	public boolean hasAromaticIngredient() {
@@ -183,7 +208,7 @@ public class SkilletBlockEntity extends BlockEntity {
 				skillet.items.get(0),
 				skillet.items.get(1),
 				skillet.items.get(2)
-		));
+		), skillet.isOven());
 		Optional<RecipeHolder<SkilletRecipe>> match = serverLevel.recipeAccess()
 				.getRecipeFor(HomesteadRecipes.SKILLET_TYPE, input, serverLevel);
 

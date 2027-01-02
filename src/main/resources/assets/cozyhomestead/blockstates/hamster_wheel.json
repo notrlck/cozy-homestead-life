@@ -1,10 +1,7 @@
 {
-  "variants": {
-    "spinning=false": {
-      "model": "cozyhomestead:block/hamster_wheel"
-    },
-    "spinning=true": {
-      "model": "cozyhomestead:block/hamster_wheel_spinning"
-    }
-  }
+	"variants": {
+		"": {
+			"model": "cozyhomestead:block/hamster_wheel"
+		}
+	}
 }

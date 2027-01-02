@@ -2,11 +2,17 @@ package dev.cozyhomestead;
 
 import dev.cozyhomestead.cooking.CozyMealItem;
 import dev.cozyhomestead.cooking.FoodQuality;
+import dev.cozyhomestead.pet.cat.CatAilment;
 import dev.cozyhomestead.pet.cat.CatBrushItem;
+import dev.cozyhomestead.pet.cat.CatCollarItem;
 import dev.cozyhomestead.pet.cat.CatHarnessItem;
+import dev.cozyhomestead.pet.cat.CatMedicineItem;
+import dev.cozyhomestead.pet.cat.FeatherWandItem;
 import dev.cozyhomestead.pet.cat.PetJournalItem;
+import dev.cozyhomestead.pet.dog.FetchBallItem;
 import dev.cozyhomestead.pet.hamster.CarryPouchItem;
 import dev.cozyhomestead.pet.hamster.HamsterTreatItem;
+import dev.cozyhomestead.shop.HomesteadCoinItem;
 import dev.cozyhomestead.shop.ShopLedgerItem;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -24,10 +30,33 @@ public final class HomesteadItems {
 	public static final Item DRY_KIBBLE = register(HomesteadItemIds.DRY_KIBBLE, Item::new, new Item.Properties());
 	public static final Item WET_CAT_FOOD = register(HomesteadItemIds.WET_CAT_FOOD, Item::new, new Item.Properties());
 	public static final CatBrushItem CAT_BRUSH = register(HomesteadItemIds.CAT_BRUSH, CatBrushItem::new, new Item.Properties().stacksTo(1));
+	public static final FeatherWandItem FEATHER_WAND = register(HomesteadItemIds.FEATHER_WAND, FeatherWandItem::new, new Item.Properties().stacksTo(1));
 	public static final CatHarnessItem CAT_HARNESS = register(HomesteadItemIds.CAT_HARNESS, CatHarnessItem::new, new Item.Properties().stacksTo(1));
+	public static final FetchBallItem FETCH_BALL = register(HomesteadItemIds.FETCH_BALL, FetchBallItem::new, new Item.Properties().stacksTo(16));
+	public static final CatCollarItem CAT_COLLAR = register(HomesteadItemIds.CAT_COLLAR, CatCollarItem::new, new Item.Properties().stacksTo(16));
 	public static final PetJournalItem PET_JOURNAL = register(HomesteadItemIds.PET_JOURNAL, PetJournalItem::new, new Item.Properties().stacksTo(1));
 	public static final Item LITTER_SCOOP = register(HomesteadItemIds.LITTER_SCOOP, Item::new, new Item.Properties().stacksTo(1));
 	public static final Item CLEAN_LITTER = register(HomesteadItemIds.CLEAN_LITTER, Item::new, new Item.Properties());
+	public static final CatMedicineItem CAT_COLD_DROPS = register(
+			HomesteadItemIds.CAT_COLD_DROPS,
+			props -> new CatMedicineItem(props, CatAilment.COLD),
+			new Item.Properties()
+	);
+	public static final CatMedicineItem CAT_TUMMY_TONIC = register(
+			HomesteadItemIds.CAT_TUMMY_TONIC,
+			props -> new CatMedicineItem(props, CatAilment.TUMMY_ACHE),
+			new Item.Properties()
+	);
+	public static final CatMedicineItem CAT_VITAMIN_PASTE = register(
+			HomesteadItemIds.CAT_VITAMIN_PASTE,
+			props -> new CatMedicineItem(props, CatAilment.LOW_ENERGY),
+			new Item.Properties()
+	);
+	public static final CatMedicineItem PET_FIRST_AID_KIT = register(
+			HomesteadItemIds.PET_FIRST_AID_KIT,
+			props -> new CatMedicineItem(props, null),
+			new Item.Properties()
+	);
 
 	// Hamsters
 	public static final HamsterTreatItem HAMSTER_SEED_MIX = register(
@@ -124,8 +153,39 @@ public final class HomesteadItems {
 			mealProperties(11, 0.9f)
 	);
 
+	public static final CozyMealItem FLUFFY_PANCAKES = register(
+			HomesteadItemIds.FLUFFY_PANCAKES,
+			props -> new CozyMealItem(props, MobEffects.SPEED, 9),
+			mealProperties(7, 0.7f)
+	);
+	public static final CozyMealItem GARDEN_OMELETTE = register(
+			HomesteadItemIds.GARDEN_OMELETTE,
+			props -> new CozyMealItem(props, MobEffects.REGENERATION, 9),
+			mealProperties(8, 0.75f)
+	);
+	public static final CozyMealItem BERRY_OATMEAL = register(
+			HomesteadItemIds.BERRY_OATMEAL,
+			props -> new CozyMealItem(props, MobEffects.SATURATION, 7),
+			mealProperties(6, 0.6f)
+	);
+	public static final CozyMealItem HERB_BREAD = register(
+			HomesteadItemIds.HERB_BREAD,
+			props -> new CozyMealItem(props, MobEffects.RESISTANCE, 5),
+			mealProperties(6, 0.7f)
+	);
+	public static final CozyMealItem LAVENDER_COOKIES = register(
+			HomesteadItemIds.LAVENDER_COOKIES,
+			props -> new CozyMealItem(props, MobEffects.LUCK, 4),
+			mealProperties(3, 0.4f)
+	);
+	public static final CozyMealItem STRAWBERRY_PIE = register(
+			HomesteadItemIds.STRAWBERRY_PIE,
+			props -> new CozyMealItem(props, MobEffects.SPEED, 11),
+			mealProperties(8, 0.7f)
+	);
+
 	// Shopkeeping & Guide
-	public static final Item HOMESTEAD_COIN = register(HomesteadItemIds.HOMESTEAD_COIN, Item::new, new Item.Properties());
+	public static final Item HOMESTEAD_COIN = register(HomesteadItemIds.HOMESTEAD_COIN, HomesteadCoinItem::new, new Item.Properties());
 	public static final ShopLedgerItem SHOP_LEDGER = register(HomesteadItemIds.SHOP_LEDGER, ShopLedgerItem::new, new Item.Properties().stacksTo(1));
 	public static final HomesteadGuideItem HOMESTEAD_GUIDE = register(HomesteadItemIds.HOMESTEAD_GUIDE, HomesteadGuideItem::new, new Item.Properties().stacksTo(1));
 

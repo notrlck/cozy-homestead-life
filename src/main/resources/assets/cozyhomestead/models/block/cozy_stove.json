@@ -1,0 +1,96 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "top": "cozyhomestead:block/cozy_stove_top",
+    "front": "cozyhomestead:block/cozy_stove_front",
+    "side": "cozyhomestead:block/cozy_stove_side",
+    "particle": "cozyhomestead:block/cozy_stove_side"
+  },
+  "elements": [
+    {
+      "name": "stove_body",
+      "from": [1, 1, 1],
+      "to": [15, 14, 15],
+      "faces": {
+        "north": { "texture": "#front", "uv": [1, 2, 15, 15] },
+        "south": { "texture": "#side", "uv": [1, 2, 15, 15] },
+        "east": { "texture": "#side", "uv": [1, 2, 15, 15] },
+        "west": { "texture": "#side", "uv": [1, 2, 15, 15] },
+        "down": { "texture": "#side", "uv": [1, 1, 15, 15] }
+      }
+    },
+    {
+      "name": "cooktop",
+      "from": [0, 14, 0],
+      "to": [16, 16, 16],
+      "faces": {
+        "up": { "texture": "#top", "uv": [0, 0, 16, 16] },
+        "down": { "texture": "#top", "uv": [0, 0, 16, 16] },
+        "north": { "texture": "#front", "uv": [0, 0, 16, 2] },
+        "south": { "texture": "#side", "uv": [0, 0, 16, 2] },
+        "east": { "texture": "#side", "uv": [0, 0, 16, 2] },
+        "west": { "texture": "#side", "uv": [0, 0, 16, 2] }
+      }
+    },
+    {
+      "name": "leg_nw",
+      "from": [1, 0, 1],
+      "to": [3, 1, 3],
+      "faces": {
+        "north": { "texture": "#top", "uv": [0, 0, 2, 1] },
+        "south": { "texture": "#top", "uv": [0, 0, 2, 1] },
+        "east": { "texture": "#top", "uv": [0, 0, 2, 1] },
+        "west": { "texture": "#top", "uv": [0, 0, 2, 1] },
+        "down": { "texture": "#top", "uv": [0, 0, 2, 2] }
+      }
+    },
+    {
+      "name": "leg_ne",
+      "from": [13, 0, 1],
+      "to": [15, 1, 3],
+      "faces": {
+        "north": { "texture": "#top", "uv": [0, 0, 2, 1] },
+        "south": { "texture": "#top", "uv": [0, 0, 2, 1] },
+        "east": { "texture": "#top", "uv": [0, 0, 2, 1] },
+        "west": { "texture": "#top", "uv": [0, 0, 2, 1] },
+        "down": { "texture": "#top", "uv": [0, 0, 2, 2] }
+      }
+    },
+    {
+      "name": "leg_sw",
+      "from": [1, 0, 13],
+      "to": [3, 1, 15],
+      "faces": {
+        "north": { "texture": "#top", "uv": [0, 0, 2, 1] },
+        "south": { "texture": "#top", "uv": [0, 0, 2, 1] },
+        "east": { "texture": "#top", "uv": [0, 0, 2, 1] },
+        "west": { "texture": "#top", "uv": [0, 0, 2, 1] },
+        "down": { "texture": "#top", "uv": [0, 0, 2, 2] }
+      }
+    },
+    {
+      "name": "leg_se",
+      "from": [13, 0, 13],
+      "to": [15, 1, 15],
+      "faces": {
+        "north": { "texture": "#top", "uv": [0, 0, 2, 1] },
+        "south": { "texture": "#top", "uv": [0, 0, 2, 1] },
+        "east": { "texture": "#top", "uv": [0, 0, 2, 1] },
+        "west": { "texture": "#top", "uv": [0, 0, 2, 1] },
+        "down": { "texture": "#top", "uv": [0, 0, 2, 2] }
+      }
+    },
+    {
+      "name": "oven_handle",
+      "from": [4, 11, 0.2],
+      "to": [12, 12, 1],
+      "faces": {
+        "north": { "texture": "#top", "uv": [4, 0, 12, 1] },
+        "up": { "texture": "#top", "uv": [4, 0, 12, 1] },
+        "down": { "texture": "#top", "uv": [4, 0, 12, 1] },
+        "east": { "texture": "#top", "uv": [0, 0, 1, 1] },
+        "west": { "texture": "#top", "uv": [0, 0, 1, 1] }
+      }
+    }
+  ]
+}

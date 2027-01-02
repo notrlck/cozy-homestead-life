@@ -10,6 +10,27 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "functions": [
+            {
+              "block": "cozyhomestead:cat_bed",
+              "conditions": [
+                {
+                  "condition": "minecraft:inverted",
+                  "term": {
+                    "block": "cozyhomestead:cat_bed",
+                    "condition": "minecraft:block_state_property",
+                    "properties": {
+                      "color": "classic"
+                    }
+                  }
+                }
+              ],
+              "function": "minecraft:copy_state",
+              "properties": [
+                "color"
+              ]
+            }
+          ],
           "name": "cozyhomestead:cat_bed"
         }
       ],

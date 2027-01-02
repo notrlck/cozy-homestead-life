@@ -1,0 +1,15 @@
+{
+	"type": "cozyhomestead:skillet_cooking",
+	"ingredients": [
+		"minecraft:wheat",
+		"minecraft:wheat",
+		"cozyhomestead:culinary_herbs"
+	],
+	"result": {
+		"id": "cozyhomestead:herb_bread",
+		"count": 2
+	},
+	"cook_time": 200,
+	"artisanal_eligible": true,
+	"oven": true
+}

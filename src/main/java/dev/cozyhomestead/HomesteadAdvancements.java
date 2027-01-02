@@ -17,6 +17,10 @@ public final class HomesteadAdvancements {
 	public static final Identifier CAT_FIRST_SETUP = HomesteadConstants.id("cat_care/first_setup");
 	public static final Identifier CAT_GROOM_AND_WALK = HomesteadConstants.id("cat_care/groom_and_walk");
 	public static final Identifier CAT_COZY_BOND = HomesteadConstants.id("cat_care/cozy_bond");
+	public static final Identifier DOG_FIRST_FETCH = HomesteadConstants.id("cat_care/first_fetch");
+	public static final Identifier CAT_FIRST_ADOPTION = HomesteadConstants.id("cat_care/first_adoption");
+	public static final Identifier CAT_FIRST_RESCUE = HomesteadConstants.id("cat_care/first_rescue");
+	public static final Identifier CAT_FIRST_CURE = HomesteadConstants.id("cat_care/first_cure");
 
 	// Hamsters branch
 	public static final Identifier HAMSTER_FIRST_TAME = HomesteadConstants.id("hamsters/first_tame");
@@ -33,11 +37,22 @@ public final class HomesteadAdvancements {
 	public static final Identifier SHOP_FIRST_SALE = HomesteadConstants.id("shopkeeping/first_sale");
 	public static final Identifier SHOP_DUSK_SUMMARY = HomesteadConstants.id("shopkeeping/dusk_summary");
 
+	// Home branch
+	public static final Identifier HOME_FIRST_FURNITURE = HomesteadConstants.id("home/first_furniture");
+
+	// Village branch
+	public static final Identifier VILLAGE_FIRST_FRIEND = HomesteadConstants.id("village/first_friend");
+	public static final Identifier VILLAGE_CONTEST_WINNER = HomesteadConstants.id("village/contest_winner");
+
 	public static final List<Identifier> ALL = List.of(
 			ROOT,
 			CAT_FIRST_SETUP,
 			CAT_GROOM_AND_WALK,
 			CAT_COZY_BOND,
+			CAT_FIRST_ADOPTION,
+			DOG_FIRST_FETCH,
+			CAT_FIRST_RESCUE,
+			CAT_FIRST_CURE,
 			HAMSTER_FIRST_TAME,
 			HAMSTER_CARRY_POUCH,
 			HAMSTER_CAGE_AND_WHEEL,
@@ -46,7 +61,10 @@ public final class HomesteadAdvancements {
 			KITCHEN_ARTISANAL_DISH,
 			SHOP_OPEN_SHOP,
 			SHOP_FIRST_SALE,
-			SHOP_DUSK_SUMMARY
+			SHOP_DUSK_SUMMARY,
+			HOME_FIRST_FURNITURE,
+			VILLAGE_FIRST_FRIEND,
+			VILLAGE_CONTEST_WINNER
 	);
 
 	private HomesteadAdvancements() {

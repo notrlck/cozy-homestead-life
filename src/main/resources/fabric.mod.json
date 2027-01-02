@@ -8,7 +8,7 @@
 		"Cozy Homestead Contributors"
 	],
 	"contact": {
-		"homepage": "https://modrinth.com/mod/cozy-homestead-life",
+		"homepage": "https://github.com/notrlck/cozy-homestead-life",
 		"sources": "https://github.com/notrlck/cozy-homestead-life",
 		"issues": "https://github.com/notrlck/cozy-homestead-life/issues"
 	},
@@ -27,7 +27,11 @@
 		]
 	},
 	"mixins": [
-		"cozyhomestead.mixins.json"
+		"cozyhomestead.mixins.json",
+		{
+			"config": "cozyhomestead.client.mixins.json",
+			"environment": "client"
+		}
 	],
 	"depends": {
 		"fabricloader": ">=0.19.0",
